@@ -106,7 +106,7 @@
                         </svg>
                     </button>
                     <div class="min-w-0">
-                        <h1 id="mainSiteTitle" class="text-base sm:text-xl lg:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">עץ יוחסין פנחס ואלטה־חנה <span class="font-normal">(ליפסקר)</span> פירר</h1>
+                        <h1 id="mainSiteTitle" class="text-base sm:text-xl lg:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">עץ יוחסין<br>פנחס ואלטה־חנה <span class="font-normal">(ליפסקר)</span> פירר</h1>
                     </div>
                 </div>
 
@@ -291,19 +291,19 @@
             <!-- Bottom Row: Lineage, Last Updated & Contact Aligned Far Left -->
             <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <!-- Language Toggle Button (Pinned to Far Right in RTL) -->
+                    <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200/90 text-xs font-bold transition shadow-2xs cursor-pointer" title="Switch to English / החלף לעברית">
+                        <span aria-hidden="true">🌐</span>
+                        <span id="langToggleBtnText">English</span>
+                    </button>
+                    <span class="text-slate-300 select-none hidden sm:inline">•</span>
                     <span id="footerLineageText" class="font-semibold text-slate-700">אילן היוחסין של משפחת פירר — צאצאי פנחס ואלטה־חנה פירר ז"ל</span>
                     <span class="text-slate-300 select-none hidden sm:inline">•</span>
                     <span id="footerUpdatedText">עודכן לאחרונה: נובמבר 2026</span>
                 </div>
 
-                <!-- Language Toggle, Backup & Contact Group -->
+                <!-- Backup & Contact Group -->
                 <div class="flex flex-wrap items-center gap-2 ms-auto">
-                    <!-- Language Toggle Button -->
-                    <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200/90 text-xs font-bold transition shadow-2xs cursor-pointer" title="Switch to English / החלף לעברית">
-                        <span aria-hidden="true">🌐</span>
-                        <span id="langToggleBtnText">English</span>
-                    </button>
-
                     <!-- Subtle Data Export Controls -->
                     <div id="exportControlsGroup" class="hidden sm:flex items-center gap-0.5 bg-slate-50 border border-slate-200/90 rounded-full px-2 py-0.5" title="ייצוא נתוני העץ">
                         <span class="text-slate-500 font-semibold me-0.5 flex items-center" aria-hidden="true">
@@ -1717,7 +1717,7 @@
             if (mainTitleEl) {
                 mainTitleEl.innerHTML = currentLang === "en"
                     ? 'Pinhas &amp; Alte-Chana <span class="font-normal">(Lipsker)</span> Fuhrer Family Tree'
-                    : 'עץ יוחסין פנחס ואלטה־חנה <span class="font-normal">(ליפסקר)</span> פירר';
+                    : 'עץ יוחסין<br>פנחס ואלטה־חנה <span class="font-normal">(ליפסקר)</span> פירר';
             }
             setAttr("homeLogoBtn", "title", t("homeTitle"));
             setAttr("rootPortraitBtn", "title", t("portraitTitle"));
@@ -3072,6 +3072,9 @@
         // =====================================================================
         function switchViewMode(mode) {
             currentViewMode = (mode === "flow" || mode === "map") ? mode : "list";
+            if (currentViewMode === "flow") {
+                isToldotExpanded = false;
+            }
             const viewListBtn = document.getElementById("viewListBtn");
             const viewFlowBtn = document.getElementById("viewFlowBtn");
             const viewMapBtn = document.getElementById("viewMapBtn");
