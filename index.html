@@ -162,7 +162,7 @@
                     </button>
                     <button type="button" id="viewYahrzeitBtn" class="justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-semibold rounded-md text-slate-600 hover:text-slate-900 flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap" title="לוח ימי זיכרון (יארצייט) לפי חודשי השנה">
                         <span aria-hidden="true">🕯️</span>
-                        <span id="viewYahrzeitBtnText">לוח יארצייט</span>
+                        <span id="viewYahrzeitBtnText">ימי זכרון</span>
                     </button>
                 </div>
 
@@ -1010,28 +1010,64 @@
                                         dates: "אסתר: 1967",
                                         location: "ירושלים",
                                         children: [
-                                            { id: "sara_chaya_lior_somech_p8", name: "שרה־חיה וליאור סומך", gen: 4 },
-                                            { id: "tzofia_edri_p8", name: "צופיה", gen: 4 },
-                                            { id: "shilo_reuven_edri_p8", name: "שילה־ראובן", gen: 4 },
-                                            { id: "eli_yechiel_edri_p8", name: "אליה־יחיאל", gen: 4 },
-                                            { id: "nave_edri_p8", name: "נווה", gen: 4 },
-                                            { id: "david_edri_p8", name: "דוד", gen: 4 },
-                                            { id: "talya_miryam_edri_p8", name: "טליה־מרים", gen: 4 },
-                                            { id: "yehuda_chaim_avital_edri_p8", name: "יהודה־חיים ואביטל אדרי", gen: 4 },
-                                            { id: "roni_edri_p8", name: "רוני", gen: 4 },
-                                            { id: "yahli_miryam_edri_p8", name: "יהלי־מרים", gen: 4 },
-                                            { id: "ari_mayan_edri_p8", name: "ארי־מעיין", gen: 4 },
-                                            { id: "hadasa_chana_tom_matityahu_p8", name: "הדסה־חנה ותום מתתיהו", gen: 4 },
-                                            { id: "lavi_matityahu_p8", name: "לביא", gen: 4 },
-                                            { id: "shachar_matityahu_p8", name: "שחר", gen: 4 },
-                                            { id: "rachel_tzofia_ori_matanya_orgad_p8", name: "רחל־צופיה ואורי־מתניה אורגד", gen: 4 },
-                                            { id: "lilach_yiska_orgad_p8", name: "לילך־יסכה", gen: 4 },
-                                            { id: "chanan_yisrael_revital_edri_p8", name: "חנן־ישראל ורויטל אדרי", gen: 4 },
-                                            { id: "shoham_efrat_edri_p8", name: "שוהם־אפרת", gen: 4 },
-                                            { id: "yael_edri_p8", name: "יעל", gen: 4 },
-                                            { id: "ariel_yechiel_edri_p9", name: "אריאל־יחיאל", gen: 4 },
-                                            { id: "hodaya_amitai_cohen_p9", name: "הודיה ואמיתי כהן", gen: 4 },
-                                            { id: "menachem_shalom_cohen_p9", name: "מנחם־שלום", gen: 4 }
+                                            {
+                                                id: "sara_chaya_lior_somech_p8",
+                                                name: "שרה־חיה וליאור סומך",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "tzofia_edri_p8", name: "צופיה", gen: 5 },
+                                                    { id: "shilo_reuven_edri_p8", name: "שילה־ראובן", gen: 5 },
+                                                    { id: "eli_yechiel_edri_p8", name: "אליה־יחיאל", gen: 5 },
+                                                    { id: "nave_edri_p8", name: "נווה", gen: 5 },
+                                                    { id: "david_edri_p8", name: "דוד", gen: 5 },
+                                                    { id: "talya_miryam_edri_p8", name: "טליה־מרים", gen: 5 }
+                                                ]
+                                            },
+                                            {
+                                                id: "yehuda_chaim_avital_edri_p8",
+                                                name: "יהודה־חיים ואביטל אדרי",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "roni_edri_p8", name: "רוני", gen: 5 },
+                                                    { id: "yahli_miryam_edri_p8", name: "יהלי־מרים", gen: 5 },
+                                                    { id: "ari_mayan_edri_p8", name: "ארי־מעיין", gen: 5 }
+                                                ]
+                                            },
+                                            {
+                                                id: "hadasa_chana_tom_matityahu_p8",
+                                                name: "הדסה־חנה ותום מתתיהו",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "lavi_matityahu_p8", name: "לביא", gen: 5 },
+                                                    { id: "shachar_matityahu_p8", name: "שחר", gen: 5 }
+                                                ]
+                                            },
+                                            {
+                                                id: "rachel_tzofia_ori_matanya_orgad_p8",
+                                                name: "רחל־צופיה ואורי־מתניה אורגד",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "lilach_yiska_orgad_p8", name: "לילך־יסכה", gen: 5 }
+                                                ]
+                                            },
+                                            {
+                                                id: "chanan_yisrael_revital_edri_p8",
+                                                name: "חנן־ישראל ורויטל אדרי",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "shoham_efrat_edri_p8", name: "שוהם־אפרת", gen: 5 },
+                                                    { id: "yael_edri_p8", name: "יעל", gen: 5 },
+                                                    { id: "ariel_yechiel_edri_p9", name: "אריאל־יחיאל", gen: 5 }
+                                                ]
+                                            },
+                                            {
+                                                id: "hodaya_amitai_cohen_p9",
+                                                name: "רות־הודיה ואמיתי כהן",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "menachem_shalom_cohen_p9", name: "מנחם־שלום", gen: 5 }
+                                                ]
+                                            }
                                         ]
                                     },
                                     {
@@ -1041,7 +1077,7 @@
                                         dates: "1968",
                                         location: "מודיעין",
                                         children: [
-                                            { id: "noa_tehila_kfir_p9", name: "נועה־תהילה ז\"ל", gen: 4 },
+                                            { id: "noa_tehila_kfir_p9", name: "נועה־תהילה ז\"ל", gen: 4, dates: "פטירה: 24/9/2014 (כ\"ט אלול התשע\"ד)" },
                                             { id: "gilad_kfir_p9", name: "גלעד", gen: 4 },
                                             { id: "dafna_kfir_p9", name: "דפנה", gen: 4 },
                                             { id: "moria_kfir_p9", name: "מוריה", gen: 4 },
@@ -1054,10 +1090,67 @@
                                         gen: 3,
                                         location: "תקומה",
                                         children: [
-                                            { id: "meitar_eliyahu_baruch_tzuri_noked_p9", name: "מיתר (אליהו) וברוך־צורי נוקד", gen: 4 },
-                                            { id: "maor_ziva_noked_p9", name: "מאור־זיוה", gen: 4 },
-                                            { id: "avigail_noked_p9", name: "אביגיל", gen: 4 },
-                                            { id: "porat_aviya_eliyahu_noked_p9", name: "פורת־אביה (אליהו)", gen: 4 },
+                                            {
+                                                id: "meitar_eliyahu_baruch_tzuri_noked_p9",
+                                                name: "מיתר (אליהו) וברוך־צורי נוקד",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "maor_ziva_noked_p9", name: "מאור־זיוה", gen: 5 },
+                                                    { id: "avigail_noked_p9", name: "אביגיל", gen: 5 },
+                                                    { id: "porat_aviya_eliyahu_noked_p9", name: "פורת־אביה (אליהו)", gen: 5 },
+                                                    { id: "eyal_shachar_noked_p9", name: "אייל־שחר", gen: 5 }
+                                                ]
+                                            },
+                                            {
+                                                id: "lotem_david_chai_hadad_p9",
+                                                name: "לוטם ודוד־חי חדד",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "noga_hadad_p9", name: "נוגה", gen: 5 }
+                                                ]
+                                            },
+                                            {
+                                                id: "magen_rachel_kfir_p9",
+                                                name: "מגן ורחל כפיר",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "gilat_kfir_p9", name: "גילת", gen: 5 },
+                                                    { id: "yaara_kfir_p9", name: "יערה", gen: 5 }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "eliezer_eli_michal_shelly_kfir_p9",
+                                        name: "אליעזר (אלי) ומיכל־שלי כפיר",
+                                        gen: 3,
+                                        dates: "1968",
+                                        location: "מודיעין",
+                                        children: [
+                                            { id: "noa_tehila_kfir_p9", name: "נועה־תהילה ז\"ל", gen: 4, dates: "פטירה: 24/9/2014 (כ\"ט אלול התשע\"ד)" },
+                                            { id: "gilad_kfir_p9", name: "גלעד", gen: 4 },
+                                            { id: "dafna_kfir_p9", name: "דפנה", gen: 4 },
+                                            { id: "moria_kfir_p9", name: "מוריה", gen: 4 },
+                                            { id: "boaz_kfir_p9", name: "בועז", gen: 4 }
+                                        ]
+                                    },
+                                    {
+                                        id: "binyamin_zeev_bini_shulamit_avigail_shula_kfir_p9",
+                                        name: "בנימין־זאב (ביני) ושולמית־אביגיל (שולה) כפיר",
+                                        gen: 3,
+                                        location: "תקומה",
+                                        children: [
+                                            {
+                                                id: "meitar_eliyahu_baruch_tzuri_noked_p9",
+                                                name: "מיתר (אליהו) וברוך־צורי נוקד",
+                                                gen: 4,
+                                                children: [
+                                                    { id: "maor_ziva_noked_p9", name: "מאור־זיוה", gen: 5 },
+                                                    { id: "avigail_noked_p9", name: "אביגיל", gen: 5 },
+                                                    { id: "porat_aviya_eliyahu_noked_p9", name: "פורת־אביה (אליהו)", gen: 5 },
+                                                    { id: "yiska_noked_p9", name: "יסכה", gen: 5 }
+                                                ]
+                                            },
                                             { id: "eyal_shachar_noked_p9", name: "אייל־שחר", gen: 4 },
                                             { id: "lotem_david_chai_hadad_p9", name: "לוטם ודוד־חי חדד", gen: 4 },
                                             { id: "noga_hadad_p9", name: "נוגה", gen: 4 },
@@ -1282,12 +1375,22 @@
                             },
                             {
                                 id: "itamar_liora_pitovsky",
-                                name: "איתמר וליאורה פיטובסקי",
+                                name: "איתמר וליאורה (לוריא) פיטובסקי",
                                 gen: 2,
-                                dates: "איתמר: 1950–2010",
+                                dates: "איתמר: 1950–2010 (כ\"ז שבט תש\"ע)",
                                 location: "ירושלים",
                                 children: [
-                                    { id: "michal_pitovsky", name: "מיכל פיטובסקי", gen: 3, dates: "1984" }
+                                    {
+                                        id: "noga_pitovsky_nave",
+                                        name: "נוגה פיטובסקי־נוה",
+                                        gen: 3,
+                                        children: [
+                                            { id: "unknown_pitovsky_nave_1", name: "?", gen: 4 },
+                                            { id: "unknown_pitovsky_nave_2", name: "?", gen: 4 },
+                                            { id: "unknown_pitovsky_nave_3", name: "?", gen: 4 }
+                                        ]
+                                    },
+                                    { id: "michal_pitovsky", name: "מיכל פיטובסקי", gen: 3 }
                                 ]
                             }
                         ]
@@ -1419,7 +1522,7 @@
             "חדד": "Hadad", "ברונפמן": "Bronfman", "מושכל": "Mushkal", "גלזר": "Glazer",
             "נאמן": "Neeman", "כץ": "Katz", "דויטש": "Deutsch", "כוכבא": "Kochva",
             "וורמשטיין": "Wurmstein", "ניסימי": "Nisimi", "זיסנו": "Zisno", "גולדברג": "Goldberg",
-            "פיטובסקי": "Pitovsky", "נתן": "Natan", "סוויד": "Swid", "לאופר": "Laufer",
+            "פיטובסקי": "Pitovsky", "לוריא": "Luria", "נתן": "Natan", "סוויד": "Swid", "לאופר": "Laufer",
             "וייספלד": "Weisfeld", "ברטיש": "Bartish", "ליבר": "Lieber",
             "פרלמן": "Perlman", "מכטינגר": "Mechtinger", "איידמן": "Eidman",
             "שמואלי": "Shmueli", "גוטליב": "Gottlieb", "ברגמן": "Bergman",
@@ -1464,7 +1567,7 @@
             "עמיאל": "Amiel", "טוהר": "Tohar", "תמה": "Tama", "הללי": "Halleli",
             "ציון": "Tzion", "שירה": "Shira", "נחלה": "Nachala", "רעיה": "Raaya",
             "עטרה": "Atara", "הדסה": "Hadasa", "אלירז": "Eliraz", "אלישע": "Elisha",
-            "נווה": "Nave", "דניאל": "Daniel", "סימה": "Sima", "רפאל": "Refael",
+            "נווה": "Nave", "נוה": "Nave", "דניאל": "Daniel", "סימה": "Sima", "רפאל": "Refael",
             "אריאל": "Ariel", "מלאכי": "Malachi", "רז": "Raz", "צפורה": "Tzipora",
             "דביר": "Dvir", "צופיה": "Tzofia", "הודיה": "Hodaya", "תרצה": "Tirtza",
             "שמוליק": "Shmulik", "ליהיא": "Lihi", "ליהי": "Lihi", "אסנת": "Asnat",
@@ -1716,7 +1819,7 @@
                 flowExpandAll: { he: "הרחב הכל", en: "Expand All" },
                 flowCollapseAll: { he: "כווץ הכל", en: "Collapse All" },
                 viewMapText: { he: "מפת נדודים", en: "Migration Map" },
-                viewYahrzeitText: { he: "לוח יארצייט", en: "Yahrzeit Board" }
+                viewYahrzeitText: { he: "ימי זכרון", en: "Memorial Days" }
             };
             return (ui[key] && ui[key][currentLang]) || (ui[key] && ui[key].he) || key;
         }
@@ -2423,7 +2526,8 @@
                 /\(Katz\)/g, /\(כוכבא\)/g, /\(Kochva\)/g, /\(ניסימי\)/g,
                 /\(Nisimi\)/g, /\(פרלמן\)/g, /\(Perlman\)/g, /\(גוטליב\)/g,
                 /\(Gottlieb\)/g, /\(פיק\)/g, /\(Pick\)/g, /\(גולדברג\)/g,
-                /\(Goldberg\)/g, /\(לבית\s+[^)]+\)/g, /\(née\s+[^)]+\)/gi
+                /\(Goldberg\)/g, /\(לוריא\)/g, /\(Luria\)/g,
+                /\(לבית\s+[^)]+\)/g, /\(née\s+[^)]+\)/gi
             ];
 
             let out = htmlStr;
@@ -3526,6 +3630,23 @@
                 placeEn: "Jerusalem (Har HaMenuchot, Givat Shaul)"
             },
             {
+                id: "yz_itamar_pitovsky",
+                branchId: "liza_pitovsky",
+                genLabelHe: "דור ב' (ענף לואיזה־ליזה)",
+                genLabelEn: "Gen 2 (Louisa-Liza Branch)",
+                nameHe: "איתמר פיטובסקי הכהן ז\"ל",
+                nameEn: "Itamar Pitovsky HaCohen (Z\"L)",
+                relationHe: "בן לואיזה־ליזה ומשה פיטובסקי הכהן • בעלה של ליאורה (לוריא)",
+                relationEn: "Son of Louisa-Liza & Moshe Pitovsky HaCohen • Husband of Liora (Luria)",
+                hebDateHe: "כ\"ז בשבט תש\"ע",
+                hebDateEn: "27 Shevat 5770",
+                gregDate: "11/2/2010",
+                monthKey: "shevat",
+                dayNum: 27,
+                placeHe: "ירושלים",
+                placeEn: "Jerusalem"
+            },
+            {
                 id: "yz_ruth_lev",
                 branchId: "menachem_fuhrer",
                 genLabelHe: "דור ב' (ענף מנחם־מנדל)",
@@ -3830,6 +3951,23 @@
                 dayNum: 18,
                 placeHe: "אנטוורפן, בלגיה",
                 placeEn: "Antwerp, Belgium"
+            },
+            {
+                id: "yz_noa_tehila_kfir",
+                branchId: "menachem_fuhrer",
+                genLabelHe: "דור ד' (ענף מנחם־מנדל)",
+                genLabelEn: "Gen 4 (Menachem-Mendel Branch)",
+                nameHe: "נועה־תהילה כפיר ע\"ה",
+                nameEn: "Noa-Tehila Kfir (Z\"L)",
+                relationHe: "בת אליעזר (אלי) ומיכל־שלי כפיר • נכדת יוסף־יואל ורינה כפיר",
+                relationEn: "Daughter of Eliezer (Eli) & Michal-Shelly Kfir • Granddaughter of Yosef-Yoel & Rina Kfir",
+                hebDateHe: "כ\"ט באלול התשע\"ד",
+                hebDateEn: "29 Elul 5774",
+                gregDate: "24/9/2014",
+                monthKey: "elul",
+                dayNum: 29,
+                placeHe: "מודיעין",
+                placeEn: "Modi'in"
             }
         ];
 
@@ -3913,7 +4051,7 @@
             const headerSubtitle = isEn
                 ? "Arranged by the Hebrew calendar months • Lighting a memorial candle in loving memory"
                 : "מסודר לפי חודשי השנה העברית • לזכר יקירינו ז\"ל והי\"ד, תהא נשמתם צרורה בצרור החיים";
-            const printBtnLabel = isEn ? "Print Yahrzeit Board" : "הדפסת לוח יארצייט";
+            const printBtnLabel = isEn ? "Print Memorial Days" : "הדפסת ימי זכרון";
 
             const monthsToRender = activeYahrzeitMonthFilter === "all"
                 ? HEBREW_MONTHS_META
@@ -4022,9 +4160,6 @@
                             <p class="text-xs sm:text-sm text-amber-900/85 font-medium mt-0.5">${escapeHtml(headerSubtitle)}</p>
                         </div>
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-950 text-xs sm:text-sm font-extrabold shadow-2xs">
-                                ${isEn ? `${filteredRecords.length} Memorial Dates` : `${filteredRecords.length} ימי זיכרון מוצגים`}
-                            </span>
                             <button type="button" onclick="openYahrzeitPrintWindow()" class="px-3 py-1.5 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer flex items-center gap-1.5">
                                 <span>🖨️</span>
                                 <span>${escapeHtml(printBtnLabel)}</span>
