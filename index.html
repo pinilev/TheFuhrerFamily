@@ -115,6 +115,16 @@
         .map-pin-pulse {
             animation: pulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
         }
+
+        /* הבהוב עדין לנר הזיכרון בלוח היארצייט */
+        @keyframes candleFlicker {
+            0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+            50% { transform: scale(1.07) rotate(1.5deg); opacity: 1; }
+        }
+        .yahrzeit-flame {
+            transform-origin: bottom center;
+            animation: candleFlicker 2.4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 text-lg">
@@ -136,8 +146,8 @@
                     </div>
                 </div>
 
-                <!-- View Mode Switcher: Full-width clean row on mobile/tablet, inline right of portrait on desktop (lg+) -->
-                <div class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-3 lg:inline-flex items-center bg-slate-100 border border-slate-300 rounded-lg p-0.5 shadow-2xs shrink-0" role="group" aria-label="בחירת תצוגת עץ">
+                <!-- View Mode Switcher: 2x2 grid on mobile/tablet, inline 4-tab bar on desktop (lg+) -->
+                <div class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-2 sm:grid-cols-4 lg:inline-flex items-center bg-slate-100 border border-slate-300 rounded-lg p-0.5 gap-0.5 sm:gap-0 shadow-2xs shrink-0" role="group" aria-label="בחירת תצוגת עץ">
                     <button type="button" id="viewListBtn" class="justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-bold rounded-md bg-white text-slate-900 shadow-2xs flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap" title="תצוגת עץ רשימה היררכית">
                         <span aria-hidden="true">📋</span>
                         <span id="viewListBtnText">רשימה</span>
@@ -150,6 +160,10 @@
                         <span aria-hidden="true">🗺️</span>
                         <span id="viewMapBtnText">מפת נדודים</span>
                     </button>
+                    <button type="button" id="viewYahrzeitBtn" class="justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-semibold rounded-md text-slate-600 hover:text-slate-900 flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap" title="לוח ימי זיכרון (יארצייט) לפי חודשי השנה">
+                        <span aria-hidden="true">🕯️</span>
+                        <span id="viewYahrzeitBtnText">לוח יארצייט</span>
+                    </button>
                 </div>
 
                 <!-- Joint Portrait Frame (Always pinned to the far left in RTL / far end) -->
@@ -158,7 +172,7 @@
                 </button>
             </div>
             
-            <!-- Second Row: Search, Branch Filter & Print (Hidden on Mobile) -->
+            <!-- Second Row: Search, Branch Filter & Print -->
             <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full">
                 <!-- Search Input Container -->
                 <div class="relative flex-1 min-w-0 sm:flex-initial">
@@ -288,6 +302,9 @@
 
         <!-- Migration Map Interactive View -->
         <div id="migrationMapWrapper" class="hidden space-y-3"></div>
+
+        <!-- Yahrzeit Memorial Calendar View -->
+        <div id="yahrzeitWrapper" class="hidden space-y-3"></div>
     </main>
 
     <!-- Page Footer -->
@@ -1698,7 +1715,8 @@
                 flowFitText: { he: "מרכז", en: "Fit" },
                 flowExpandAll: { he: "הרחב הכל", en: "Expand All" },
                 flowCollapseAll: { he: "כווץ הכל", en: "Collapse All" },
-                viewMapText: { he: "מפת נדודים", en: "Migration Map" }
+                viewMapText: { he: "מפת נדודים", en: "Migration Map" },
+                viewYahrzeitText: { he: "לוח יארצייט", en: "Yahrzeit Board" }
             };
             return (ui[key] && ui[key][currentLang]) || (ui[key] && ui[key].he) || key;
         }
@@ -1739,6 +1757,7 @@
             setText("viewListBtnText", t("viewListText"));
             setText("viewFlowBtnText", t("viewFlowText"));
             setText("viewMapBtnText", t("viewMapText"));
+            setText("viewYahrzeitBtnText", t("viewYahrzeitText"));
             setText("flowHintBadge", t("flowHint"));
             setText("flowFitBtnText", t("flowFitText"));
             updateFlowExpandButtonLabel();
@@ -1803,7 +1822,8 @@
         let savedToldotStateBeforeFilter = null;
         let currentSearchQuery = "";
         let isToldotExpanded = false;
-        let currentViewMode = "list"; // 'list' | 'flow' | 'map'
+        let currentViewMode = "list"; // 'list' | 'flow' | 'map' | 'yahrzeit'
+        let activeYahrzeitMonthFilter = "all"; // 'all' | month key ('tishrei'..'elul')
         let activeMigrationStepIndex = 0;
         let showChildrenRoutesOnMap = false;
         let mapZoomMode = "focus"; // 'focus' | 'overview'
@@ -2201,7 +2221,7 @@
                                 <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-amber-700 text-white text-xs font-extrabold shrink-0 mt-0.5">2</span>
                                 <div>
                                     <div class="font-normal"><span class="font-bold text-slate-900">${hl('Rabbi Gershon Shaul Yom-Tov Lipmann HaLevi Heller Wallerstein')}</span> ${hl('(Author of ')}&quot;<a href="https://he.wikipedia.org/wiki/%D7%99%D7%95%D7%9D-%D7%98%D7%95%D7%91_%D7%9C%D7%99%D7%A4%D7%9E%D7%9F_%D7%94%D7%9C%D7%A8" target="_blank" rel="noopener noreferrer" title="Wikipedia: Tosafot Yom Tov" class="text-emerald-700 hover:text-emerald-900 underline decoration-emerald-400 hover:decoration-emerald-700 underline-offset-2 transition font-medium">${hl('Tosafot Yom Tov')}</a>&quot;) <span class="text-slate-600 text-sm">| 🗓️ 1579–1654 (${MEMORIAL_CANDLE_SVG}6 Elul 5414)</span></div>
-                                    <div class="text-slate-600 font-normal text-xs sm:text-sm mt-0.5">${hl('Served as Rabbi of Prague, Vienna, ')}<a href="https://www.google.com/maps/search/?api=1&query=Nemyriv,+Ukraine" target="_blank" rel="noopener noreferrer" title="Open in Google Maps: Nemyriv, Ukraine" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('Nemyriv, Ukraine')}</a>${hl(', and Chief Rabbi of ')}<a href="https://www.google.com/maps/search/?api=1&query=Krakow,+Poland" target="_blank" rel="noopener noreferrer" title="Open in Google Maps: Krakow" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('Krakow')}</a>${hl('. Led Jewish communal recovery following the ')}<a href="https://he.wikipedia.org/wiki/%D7%92%D7%96%D7%A8%D7%95%D7%AA_%D7%AA%22%D7%97%E2%80%93%D7%AA%22%D7%98" target="_blank" rel="noopener noreferrer" title="Wikipedia: Khmelnytsky massacres (1648–1649)" class="text-emerald-700 hover:text-emerald-900 underline decoration-emerald-400 hover:decoration-emerald-700 underline-offset-2 transition font-medium">${hl('Khmelnytsky massacres')}</a>${hl(' of 1648–1649.')}</div>
+                                    <div class="text-slate-600 font-normal text-xs sm:text-sm mt-0.5">${hl('Served as Rabbi of Prague, Vienna, ')}<a href="https://www.google.com/maps/search/?api=1&query=Nemyriv,+Ukraine" target="_blank" rel="noopener noreferrer" title="Open in Google Maps: Nemyriv, Ukraine" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('Nemyriv, Ukraine')}</a>${hl(', and Chief Rabbi of ')}<a href="https://www.google.com/maps/search/?api=1&query=Krakow,+Poland" target="_blank" rel="noopener noreferrer" title="Open in Google Maps: Krakow" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('Krakow')}</a>${hl('. Led Jewish communal recovery following the Khmelnytsky massacres of 1648–1649.')}</div>
                                 </div>
                             </div>
                             <div class="flex items-start gap-2 ps-5 sm:ps-9 text-amber-900/80 text-xs sm:text-sm italic font-medium">
@@ -2305,7 +2325,7 @@
                             <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-amber-700 text-white text-xs font-extrabold shrink-0 mt-0.5">ב</span>
                             <div>
                                 <div class="font-normal"><span class="font-bold text-slate-900">${hl('רבי גרשון שאול יום־טוב ליפמן הלוי הלר ולרשטיין')}</span> ${hl('(בעל ה')}"<a href="https://he.wikipedia.org/wiki/%D7%99%D7%95%D7%9D-%D7%98%D7%95%D7%91_%D7%9C%D7%99%D7%A4%D7%9E%D7%9F_%D7%94%D7%9C%D7%A8" target="_blank" rel="noopener noreferrer" title="ויקיפדיה: יום-טוב ליפמן הלר" class="text-emerald-700 hover:text-emerald-900 underline decoration-emerald-400 hover:decoration-emerald-700 underline-offset-2 transition font-medium">${hl('תוספות יום־טוב')}</a>") <span class="text-slate-600 text-sm">| 🗓️ 1579–1654 (${MEMORIAL_CANDLE_SVG}ו' אלול תי"ד)</span></div>
-                                <div class="text-slate-600 font-normal text-xs sm:text-sm mt-0.5">${hl('כיהן כרב בפראג, וינה, ')}<a href="https://www.google.com/maps/search/?api=1&query=Nemyriv,+Ukraine" target="_blank" rel="noopener noreferrer" title="פתח בגוגל מפות: נמירוב, אוקראינה" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('נמירוב, אוקראינה')}</a>${hl(' ורבה הראשי של ')}<a href="https://www.google.com/maps/search/?api=1&query=Krakow,+Poland" target="_blank" rel="noopener noreferrer" title="פתח בגוגל מפות: קרקוב" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('קרקוב')}</a>${hl('. התמודד עם ')}<a href="https://he.wikipedia.org/wiki/%D7%92%D7%96%D7%A8%D7%95%D7%AA_%D7%AA%22%D7%97%E2%80%93%D7%AA%22%D7%98" target="_blank" rel="noopener noreferrer" title="ויקיפדיה: גזרות ת״ח–ת״ט" class="text-emerald-700 hover:text-emerald-900 underline decoration-emerald-400 hover:decoration-emerald-700 underline-offset-2 transition font-medium">${hl('גזרות ת"ח–ת"ט')}</a>${hl(' (1648–1649) ופעל רבות לשיקום הקהילות היהודיות באירופה.')}</div>
+                                <div class="text-slate-600 font-normal text-xs sm:text-sm mt-0.5">${hl('כיהן כרב בפראג, וינה, ')}<a href="https://www.google.com/maps/search/?api=1&query=Nemyriv,+Ukraine" target="_blank" rel="noopener noreferrer" title="פתח בגוגל מפות: נמירוב, אוקראינה" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('נמירוב, אוקראינה')}</a>${hl(' ורבה הראשי של ')}<a href="https://www.google.com/maps/search/?api=1&query=Krakow,+Poland" target="_blank" rel="noopener noreferrer" title="פתח בגוגל מפות: קרקוב" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('קרקוב')}</a>${hl('. התמודד עם גזרות ת"ח–ת"ט (1648–1649) ופעל רבות לשיקום הקהילות היהודיות באירופה.')}</div>
                             </div>
                         </div>
                         <div class="flex items-start gap-2 ps-5 sm:ps-9 text-amber-900/80 text-xs sm:text-sm italic font-medium">
@@ -2754,6 +2774,13 @@
             }
 
             if (currentSearchQuery.trim() !== "") {
+                if (currentViewMode === "yahrzeit") {
+                    if (searchBanner) searchBanner.classList.add("hidden");
+                    if (toldotSearchIndicator) toldotSearchIndicator.classList.add("hidden");
+                    renderYahrzeitCalendarView();
+                    return;
+                }
+
                 const { node: searchedNode, matchCount } = filterTreeBySearch(baseData, currentSearchQuery);
 
                 const toldotPlainText = stripHtmlTags(buildToldotInnerHtml(""));
@@ -2798,6 +2825,7 @@
                         if (stage) stage.innerHTML = "";
                     }
                     document.getElementById("migrationMapWrapper")?.classList.add("hidden");
+                    document.getElementById("yahrzeitWrapper")?.classList.add("hidden");
                     container.classList.remove("hidden");
                     document.getElementById("flowchartWrapper")?.classList.add("hidden");
                     container.innerHTML = currentLang === "en" ? `
@@ -2818,7 +2846,9 @@
                 if (customExpandMode !== "keep") {
                     initInitialState(baseData);
                 }
-                if (currentViewMode === "map") {
+                if (currentViewMode === "yahrzeit") {
+                    renderYahrzeitCalendarView();
+                } else if (currentViewMode === "map") {
                     renderMigrationMapView();
                 } else if (currentViewMode === "flow") {
                     renderFlowchartWithData(baseData, false, customExpandMode !== "keep");
@@ -2844,9 +2874,11 @@
             const flowWrapper = document.getElementById("flowchartWrapper");
             const flowToldotCard = document.getElementById("flowToldotCard");
             const mapWrapper = document.getElementById("migrationMapWrapper");
+            const yahrzeitWrapper = document.getElementById("yahrzeitWrapper");
             if (flowWrapper) flowWrapper.classList.add("hidden");
             if (flowToldotCard) flowToldotCard.classList.add("hidden");
             if (mapWrapper) mapWrapper.classList.add("hidden");
+            if (yahrzeitWrapper) yahrzeitWrapper.classList.add("hidden");
             if (container) {
                 container.classList.remove("hidden");
                 container.innerHTML = "";
@@ -2905,15 +2937,17 @@
         // מנוע תרשים הזרימה (Interactive SVG Flowchart Engine)
         // =====================================================================
         function switchViewMode(mode) {
-            currentViewMode = (mode === "flow" || mode === "map") ? mode : "list";
+            currentViewMode = (mode === "flow" || mode === "map" || mode === "yahrzeit") ? mode : "list";
             if (currentViewMode === "flow") {
                 isToldotExpanded = false;
             }
             const viewListBtn = document.getElementById("viewListBtn");
             const viewFlowBtn = document.getElementById("viewFlowBtn");
             const viewMapBtn = document.getElementById("viewMapBtn");
+            const viewYahrzeitBtn = document.getElementById("viewYahrzeitBtn");
 
             const activeBtnClass = "justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-bold rounded-md bg-white text-emerald-900 shadow-2xs flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap";
+            const activeYahrzeitClass = "justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-bold rounded-md bg-white text-amber-950 shadow-2xs flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap";
             const inactiveBtnClass = "justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-semibold rounded-md text-slate-600 hover:text-slate-900 flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap";
 
             if (viewListBtn) viewListBtn.className = currentViewMode === "list"
@@ -2921,6 +2955,7 @@
                 : inactiveBtnClass;
             if (viewFlowBtn) viewFlowBtn.className = currentViewMode === "flow" ? activeBtnClass : inactiveBtnClass;
             if (viewMapBtn) viewMapBtn.className = currentViewMode === "map" ? activeBtnClass : inactiveBtnClass;
+            if (viewYahrzeitBtn) viewYahrzeitBtn.className = currentViewMode === "yahrzeit" ? activeYahrzeitClass : inactiveBtnClass;
 
             applyFiltersAndRender("keep");
         }
@@ -3099,10 +3134,12 @@
             const listContainer = document.getElementById("treeContainer");
             const flowWrapper = document.getElementById("flowchartWrapper");
             const mapWrapper = document.getElementById("migrationMapWrapper");
+            const yahrzeitWrapper = document.getElementById("yahrzeitWrapper");
             const stage = document.getElementById("flowchartStage");
 
             if (listContainer) listContainer.classList.add("hidden");
             if (mapWrapper) mapWrapper.classList.add("hidden");
+            if (yahrzeitWrapper) yahrzeitWrapper.classList.add("hidden");
             renderFlowToldotCard();
             if (flowWrapper) flowWrapper.classList.remove("hidden");
             if (!stage) return;
@@ -3178,17 +3215,15 @@
                 const node = lNode.data;
                 const style = genStyles[node.gen] || genStyles[1];
                 const isMatch = currentSearchQuery.trim() !== "" && node.isDirectMatch;
-                const isLeaf = !lNode.hasChildren;
                 const displayName = getDisplayName(node);
                 const formattedFlowName = unboldMaidenNamesInHtml(escapeHtml(displayName));
                 const shortYears = extractShortYearsLabel(getDisplayDates(node));
                 const shortLoc = stripHtmlTags(getDisplayLocation(node)).split(">")[0].trim();
                 const metaLine = [shortYears, shortLoc].filter(Boolean).join(" • ");
 
-                const strokeColor = isMatch ? "#f59e0b" : (isLeaf ? "#94a3b8" : style.stroke);
-                const fillColor = isMatch ? "#fef3c7" : (isLeaf ? style.leafFill : style.fill);
-                const strokeWidth = isMatch ? 3 : (node.gen === 0 ? 2.5 : (isLeaf ? 1.5 : 2));
-                const dashArrayAttr = isLeaf && !isMatch ? 'stroke-dasharray="5,3"' : '';
+                const strokeColor = isMatch ? "#f59e0b" : style.stroke;
+                const fillColor = isMatch ? "#fef3c7" : style.fill;
+                const strokeWidth = isMatch ? 3 : (node.gen === 0 ? 2.5 : 2);
 
                 const genBadgeText = node.gen > 0 ? getHebrewGen(node.gen) : "★";
                 const directCount = lNode.hasChildren ? node.children.length : 0;
@@ -3236,24 +3271,21 @@
                         ? "bg-slate-200 text-slate-800 border-slate-300"
                         : "bg-emerald-600 text-white border-emerald-700 shadow-2xs";
                     bottomPillHtml = `
-                        <div class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${pillClass} whitespace-nowrap">
-                            ${escapeHtml(pillText)}
-                        </div>
-                    `;
-                } else {
-                    const leafText = isEn ? "End of branch" : "קצה ענף (ללא צאצאים)";
-                    bottomPillHtml = `
-                        <div class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-slate-100 text-slate-500 border border-slate-200 whitespace-nowrap">
-                            ${escapeHtml(leafText)}
-                        </div>
+                        <foreignObject x="10" y="${CARD_H - 12}" width="${CARD_W - 20}" height="24">
+                            <div xmlns="http://www.w3.org/1999/xhtml" dir="${dirAttr}" style="font-family: 'Assistant', sans-serif; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                                <div class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${pillClass} whitespace-nowrap">
+                                    ${escapeHtml(pillText)}
+                                </div>
+                            </div>
+                        </foreignObject>
                     `;
                 }
 
                 nodesSvg.push(`
                     <g class="flow-node-box ${lNode.hasChildren ? 'is-expandable' : ''}" data-node-id="${escapeHtml(node.id)}" transform="translate(${lNode.x}, ${lNode.y})">
-                        <rect x="0" y="0" width="${CARD_W}" height="${CARD_H}" rx="10" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${dashArrayAttr} />
-                        <path d="M 10 0.75 H ${CARD_W - 10} Q ${CARD_W - 0.75} 0.75 ${CARD_W - 0.75} 6 H 0.75 Q 0.75 0.75 10 0.75 Z" fill="${isLeaf ? '#94a3b8' : style.stroke}" />
-                        <foreignObject x="8" y="8" width="${CARD_W - 16}" height="${CARD_H - 12}">
+                        <rect x="0" y="0" width="${CARD_W}" height="${CARD_H}" rx="10" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
+                        <path d="M 10 0.75 H ${CARD_W - 10} Q ${CARD_W - 0.75} 0.75 ${CARD_W - 0.75} 6 H 0.75 Q 0.75 0.75 10 0.75 Z" fill="${style.stroke}" />
+                        <foreignObject x="8" y="8" width="${CARD_W - 16}" height="${CARD_H - 16}">
                             <div xmlns="http://www.w3.org/1999/xhtml" dir="${dirAttr}" style="font-family: 'Assistant', sans-serif; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; box-sizing: border-box;">
                                 <div style="display: flex; align-items: flex-start; gap: 6px; min-height: 0;">
                                     <span style="background-color: ${style.badge}; color: #ffffff; font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">
@@ -3273,11 +3305,7 @@
                                 ` : ''}
                             </div>
                         </foreignObject>
-                        <foreignObject x="10" y="${CARD_H - 12}" width="${CARD_W - 20}" height="24">
-                            <div xmlns="http://www.w3.org/1999/xhtml" dir="${dirAttr}" style="font-family: 'Assistant', sans-serif; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
-                                ${bottomPillHtml}
-                            </div>
-                        </foreignObject>
+                        ${bottomPillHtml}
                     </g>
                 `);
             }
@@ -3318,6 +3346,7 @@
             const viewListBtn = document.getElementById("viewListBtn");
             const viewFlowBtn = document.getElementById("viewFlowBtn");
             const viewMapBtn = document.getElementById("viewMapBtn");
+            const viewYahrzeitBtn = document.getElementById("viewYahrzeitBtn");
             const zoomInBtn = document.getElementById("flowZoomInBtn");
             const zoomOutBtn = document.getElementById("flowZoomOutBtn");
             const fitBtn = document.getElementById("flowFitBtn");
@@ -3326,6 +3355,7 @@
             if (viewListBtn) viewListBtn.addEventListener("click", () => switchViewMode("list"));
             if (viewFlowBtn) viewFlowBtn.addEventListener("click", () => switchViewMode("flow"));
             if (viewMapBtn) viewMapBtn.addEventListener("click", () => switchViewMode("map"));
+            if (viewYahrzeitBtn) viewYahrzeitBtn.addEventListener("click", () => switchViewMode("yahrzeit"));
             if (zoomInBtn) zoomInBtn.addEventListener("click", () => zoomFlowchart(1.22));
             if (zoomOutBtn) zoomOutBtn.addEventListener("click", () => zoomFlowchart(0.82));
             if (fitBtn) fitBtn.addEventListener("click", fitFlowchartToViewport);
@@ -3371,6 +3401,757 @@
                     zoomFlowchart(factor);
                 }, { passive: false });
             }
+        }
+
+        // =====================================================================
+        // מנוע "לוח ימי זיכרון (יארצייט)" לפי לוח השנה העברי (Yahrzeit Calendar)
+        // =====================================================================
+        const HEBREW_MONTHS_META = [
+            { key: "tishrei", order: 1, nameHe: "תשרי", nameEn: "Tishrei", aliases: ["תשרי"], seasonHe: "סתיו / חגי תשרי", seasonEn: "Autumn" },
+            { key: "cheshvan", order: 2, nameHe: "חשוון", nameEn: "Cheshvan", aliases: ["חשוון", "חשון", "מרחשוון"], seasonHe: "סתיו", seasonEn: "Autumn" },
+            { key: "kislev", order: 3, nameHe: "כסלו", nameEn: "Kislev", aliases: ["כסלו"], seasonHe: "חורף / חנוכה", seasonEn: "Winter" },
+            { key: "tevet", order: 4, nameHe: "טבת", nameEn: "Tevet", aliases: ["טבת"], seasonHe: "חורף", seasonEn: "Winter" },
+            { key: "shevat", order: 5, nameHe: "שבט", nameEn: "Shevat", aliases: ["שבט"], seasonHe: "חורף / ט\"ו בשבט", seasonEn: "Winter" },
+            { key: "adar", order: 6, nameHe: "אדר", nameEn: "Adar", aliases: ["אדר א", "אדר ב", "אדר"], seasonHe: "אביב / פורים", seasonEn: "Spring" },
+            { key: "nisan", order: 7, nameHe: "ניסן", nameEn: "Nisan", aliases: ["ניסן"], seasonHe: "אביב / פסח", seasonEn: "Spring" },
+            { key: "iyar", order: 8, nameHe: "אייר", nameEn: "Iyar", aliases: ["אייר"], seasonHe: "אביב / ספירת העומר", seasonEn: "Spring" },
+            { key: "sivan", order: 9, nameHe: "סיוון", nameEn: "Sivan", aliases: ["סיוון", "סיון"], seasonHe: "קיץ / שבועות", seasonEn: "Summer" },
+            { key: "tammuz", order: 10, nameHe: "תמוז", nameEn: "Tammuz", aliases: ["תמוז"], seasonHe: "קיץ", seasonEn: "Summer" },
+            { key: "av", order: 11, nameHe: "אב", nameEn: "Av", aliases: ["אב"], seasonHe: "קיץ / ימי בין המצרים", seasonEn: "Summer" },
+            { key: "elul", order: 12, nameHe: "אלול", nameEn: "Elul", aliases: ["אלול"], seasonHe: "סוף קיץ / ימי הרחמים", seasonEn: "Late Summer" }
+        ];
+
+        // רשומות יארצייט מובנות מתוך תולדות המשפחה + עץ היוחסין
+        const YAHRZEIT_RECORDS = [
+            {
+                id: "yz_miryam_mendel_fuhrer",
+                branchId: "root",
+                genLabelHe: "אבות המשפחה (אם פנחס)",
+                genLabelEn: "Ancestors (Pinhas's Mother)",
+                nameHe: "מרים פירר (לבית מנדל) ע\"ה",
+                nameEn: "Miryam Fuhrer (née Mendel)",
+                relationHe: "אמו של פנחס פירר (אשת ר' שמואל פירר)",
+                relationEn: "Mother of Pinhas Fuhrer (wife of R' Shmuel Fuhrer)",
+                hebDateHe: "י\"ב בתשרי תרצ\"ו",
+                hebDateEn: "12 Tishrei 5696",
+                gregDate: "9/10/1935",
+                monthKey: "tishrei",
+                dayNum: 12,
+                placeHe: "גליציה",
+                placeEn: "Galicia"
+            },
+            {
+                id: "yz_dina_lipsker",
+                branchId: "root",
+                genLabelHe: "אבות המשפחה (אם אלטה־חנה)",
+                genLabelEn: "Ancestors (Alte-Chana's Mother)",
+                nameHe: "דינה ליפסקר (לבית פרידמן) ע\"ה",
+                nameEn: "Dina Lipsker (née Friedman)",
+                relationHe: "אמה של אלטה־חנה פירר (אשת ר' בנימין־זאב ליפסקר)",
+                relationEn: "Mother of Alte-Chana Fuhrer (wife of R' Binyamin-Zeev Lipsker)",
+                hebDateHe: "ז' בכסלו תש\"ג",
+                hebDateEn: "7 Kislev 5703",
+                gregDate: "16/11/1942",
+                monthKey: "kislev",
+                dayNum: 7,
+                placeHe: "ירושלים (טמונה בהר הזיתים)",
+                placeEn: "Jerusalem (Mount of Olives)"
+            },
+            {
+                id: "yz_shmuel_fuhrer_elder",
+                branchId: "root",
+                genLabelHe: "אבות המשפחה (אבי פנחס)",
+                genLabelEn: "Ancestors (Pinhas's Father)",
+                nameHe: "ר' שמואל פירר ז\"ל",
+                nameEn: "R' Shmuel Fuhrer (Z\"L)",
+                relationHe: "אביו של פנחס פירר (בן שעיה־ברוך ורחל־פרומט)",
+                relationEn: "Father of Pinhas Fuhrer (son of Shaya-Baruch & Rachel-Frumet)",
+                hebDateHe: "ט\"ז בכסלו תרע\"ב",
+                hebDateEn: "16 Kislev 5672",
+                gregDate: "7/12/1911",
+                monthKey: "kislev",
+                dayNum: 16,
+                placeHe: "גליציה",
+                placeEn: "Galicia"
+            },
+            {
+                id: "yz_yitzchak_lev",
+                branchId: "menachem_fuhrer",
+                genLabelHe: "דור ב' (חתן מנחם־מנדל ושרה)",
+                genLabelEn: "Gen 2 (Son-in-law of Menachem-Mendel)",
+                nameHe: "יצחק לב ז\"ל",
+                nameEn: "Yitzchak Lev (Z\"L)",
+                relationHe: "בעלה של רות (פירר) לב ז\"ל",
+                relationEn: "Husband of Ruth (Fuhrer) Lev (Z\"L)",
+                hebDateHe: "י\"ז בכסלו תשס\"ט",
+                hebDateEn: "17 Kislev 5769",
+                gregDate: "14/12/2008",
+                monthKey: "kislev",
+                dayNum: 17,
+                placeHe: "עפרה / ירושלים",
+                placeEn: "Ofra / Jerusalem"
+            },
+            {
+                id: "yz_alte_chana_fuhrer",
+                branchId: "root",
+                genLabelHe: "אם המשפחה (שורש)",
+                genLabelEn: "Family Matriarch (Root)",
+                nameHe: "אלטה־חנה פירר (לבית ליפסקר) ע\"ה",
+                nameEn: "Alte-Chana Fuhrer (née Lipsker)",
+                relationHe: "בת ר' בנימין־זאב ודינה ליפסקר • אשת פנחס פירר",
+                relationEn: "Daughter of Binyamin-Zeev & Dina Lipsker • Wife of Pinhas Fuhrer",
+                hebDateHe: "ה' בשבט תש\"ל",
+                hebDateEn: "5 Shevat 5730",
+                gregDate: "12/1/1970",
+                monthKey: "shevat",
+                dayNum: 5,
+                placeHe: "ירושלים (הר המנוחות, גבעת שאול)",
+                placeEn: "Jerusalem (Har HaMenuchot, Givat Shaul)"
+            },
+            {
+                id: "yz_pinhas_fuhrer",
+                branchId: "root",
+                genLabelHe: "אבי המשפחה (שורש)",
+                genLabelEn: "Family Patriarch (Root)",
+                nameHe: "פנחס פירר ז\"ל",
+                nameEn: "Pinhas Fuhrer (Z\"L)",
+                relationHe: "בן ר' שמואל ומרים פירר • בעלה של אלטה־חנה",
+                relationEn: "Son of R' Shmuel & Miryam Fuhrer • Husband of Alte-Chana",
+                hebDateHe: "ז' בשבט תשי\"ג",
+                hebDateEn: "7 Shevat 5713",
+                gregDate: "23/1/1953",
+                monthKey: "shevat",
+                dayNum: 7,
+                placeHe: "ירושלים (הר המנוחות, גבעת שאול)",
+                placeEn: "Jerusalem (Har HaMenuchot, Givat Shaul)"
+            },
+            {
+                id: "yz_ruth_lev",
+                branchId: "menachem_fuhrer",
+                genLabelHe: "דור ב' (ענף מנחם־מנדל)",
+                genLabelEn: "Gen 2 (Menachem-Mendel Branch)",
+                nameHe: "רות (פירר) לב ע\"ה",
+                nameEn: "Ruth (Fuhrer) Lev",
+                relationHe: "בת מנחם־מנדל ושרה פירר",
+                relationEn: "Daughter of Menachem-Mendel & Sara Fuhrer",
+                hebDateHe: "ל' בשבט תשע\"ה",
+                hebDateEn: "30 Shevat 5775",
+                gregDate: "19/2/2015",
+                monthKey: "shevat",
+                dayNum: 30,
+                placeHe: "בני ברק > עפרה",
+                placeEn: "Bnei Brak > Ofra"
+            },
+            {
+                id: "yz_rachel_laufer",
+                branchId: "rachel_laufer",
+                genLabelHe: "דור א' (ענף 5)",
+                genLabelEn: "Gen 1 (Branch 5)",
+                nameHe: "רחל (פירר) לאופר ע\"ה",
+                nameEn: "Rachel (Fuhrer) Laufer",
+                relationHe: "בת פנחס ואלטה־חנה פירר • אשת אריה לאופר",
+                relationEn: "Daughter of Pinhas & Alte-Chana Fuhrer • Wife of Aryeh Laufer",
+                hebDateHe: "ז' באדר תשל\"א",
+                hebDateEn: "7 Adar 5731",
+                gregDate: "4/3/1971",
+                monthKey: "adar",
+                dayNum: 7,
+                placeHe: "לונג ביץ', ניו יורק",
+                placeEn: "Long Beach, New York"
+            },
+            {
+                id: "yz_binyamin_zeev_lipsker",
+                branchId: "root",
+                genLabelHe: "אבות המשפחה (אבי אלטה־חנה)",
+                genLabelEn: "Ancestors (Alte-Chana's Father)",
+                nameHe: "ר' בנימין־זאב ליפסקר ז\"ל",
+                nameEn: "R' Binyamin-Zeev Lipsker (Z\"L)",
+                relationHe: "אביה של אלטה־חנה פירר (בן ר' משה־אריה ליפסקר)",
+                relationEn: "Father of Alte-Chana Fuhrer (son of R' Moshe-Aryeh Lipsker)",
+                hebDateHe: "י\"ג בניסן תש\"ה",
+                hebDateEn: "13 Nisan 5705",
+                gregDate: "27/3/1945",
+                monthKey: "nisan",
+                dayNum: 13,
+                placeHe: "ירושלים (טמון בהר הזיתים)",
+                placeEn: "Jerusalem (Mount of Olives)"
+            },
+            {
+                id: "yz_zalke_fuhrer",
+                branchId: "root",
+                genLabelHe: "אחי פנחס פירר",
+                genLabelEn: "Brother of Pinhas Fuhrer",
+                nameHe: "זַלְקֶע־אשר פירר ז\"ל",
+                nameEn: "Zalke-Asher Fuhrer (Z\"L)",
+                relationHe: "אחיו של פנחס פירר (בן שמואל ומרים פירר)",
+                relationEn: "Brother of Pinhas Fuhrer (son of Shmuel & Miryam Fuhrer)",
+                hebDateHe: "י\"ט בניסן תשל\"ג",
+                hebDateEn: "19 Nisan 5733",
+                gregDate: "21/4/1973",
+                monthKey: "nisan",
+                dayNum: 19,
+                placeHe: "ישראל",
+                placeEn: "Israel"
+            },
+            {
+                id: "yz_aryeh_laufer",
+                branchId: "rachel_laufer",
+                genLabelHe: "דור א' (ענף 5)",
+                genLabelEn: "Gen 1 (Branch 5)",
+                nameHe: "אריה לאופר ז\"ל",
+                nameEn: "Aryeh Laufer (Z\"L)",
+                relationHe: "בעלה של רחל (פירר) לאופר ע\"ה",
+                relationEn: "Husband of Rachel (Fuhrer) Laufer",
+                hebDateHe: "כ\"ז בניסן תשנ\"ט",
+                hebDateEn: "27 Nisan 5759",
+                gregDate: "13/4/1999",
+                monthKey: "nisan",
+                dayNum: 27,
+                placeHe: "לונג ביץ', ניו יורק",
+                placeEn: "Long Beach, New York"
+            },
+            {
+                id: "yz_moshe_pitovsky",
+                branchId: "liza_pitovsky",
+                genLabelHe: "דור א' (ענף 4)",
+                genLabelEn: "Gen 1 (Branch 4)",
+                nameHe: "משה פיטובסקי הכהן ז\"ל",
+                nameEn: "Moshe Pitovsky HaCohen (Z\"L)",
+                relationHe: "בעלה של לואיזה־ליזה (פירר) פיטובסקי ע\"ה",
+                relationEn: "Husband of Louisa-Liza (Fuhrer) Pitovsky",
+                hebDateHe: "ל' בניסן תשמ\"ד",
+                hebDateEn: "30 Nisan 5744",
+                gregDate: "2/5/1984",
+                monthKey: "nisan",
+                dayNum: 30,
+                placeHe: "ירושלים",
+                placeEn: "Jerusalem"
+            },
+            {
+                id: "yz_menachem_mendel_fuhrer",
+                branchId: "menachem_fuhrer",
+                genLabelHe: "דור א' (ענף 3)",
+                genLabelEn: "Gen 1 (Branch 3)",
+                nameHe: "מנחם־מנדל פירר ז\"ל",
+                nameEn: "Menachem-Mendel Fuhrer (Z\"L)",
+                relationHe: "בן פנחס ואלטה־חנה פירר • ממקימי כפר פינס",
+                relationEn: "Son of Pinhas & Alte-Chana Fuhrer • Co-founder of Kfar Pines",
+                hebDateHe: "ח' באייר תשנ\"ז",
+                hebDateEn: "8 Iyar 5757",
+                gregDate: "15/5/1997",
+                monthKey: "iyar",
+                dayNum: 8,
+                placeHe: "כפר פינס",
+                placeEn: "Kfar Pines"
+            },
+            {
+                id: "yz_gabi_fuhrer",
+                branchId: "shmuel_fuhrer",
+                genLabelHe: "דור א' (ענף 6)",
+                genLabelEn: "Gen 1 (Branch 6)",
+                nameHe: "גבריאלה־גולדה (גבי) פירר (לבית פרלמן) ע\"ה",
+                nameEn: "Gabriella-Golda (Gabi) Fuhrer (née Perlman)",
+                relationHe: "אשת שמואל (מוללו) פירר ז\"ל",
+                relationEn: "Wife of Shmuel (Mullelo) Fuhrer (Z\"L)",
+                hebDateHe: "ב' בסיוון תשפ\"ה",
+                hebDateEn: "2 Sivan 5785",
+                gregDate: "29/5/2025",
+                monthKey: "sivan",
+                dayNum: 2,
+                placeHe: "רעננה",
+                placeEn: "Ra'anana"
+            },
+            {
+                id: "yz_chana_yeshayahu_fuhrer",
+                branchId: "yeshayahu_fuhrer",
+                genLabelHe: "דור א' (ענף 7)",
+                genLabelEn: "Gen 1 (Branch 7)",
+                nameHe: "חנה פירר ע\"ה",
+                nameEn: "Chana Fuhrer",
+                relationHe: "אשת ישעיהו (איזי) פירר ז\"ל",
+                relationEn: "Wife of Yeshayahu (Izzy) Fuhrer (Z\"L)",
+                hebDateHe: "ט\"ו בסיוון תשע\"ב",
+                hebDateEn: "15 Sivan 5772",
+                gregDate: "5/6/2012",
+                monthKey: "sivan",
+                dayNum: 15,
+                placeHe: "ניו יורק, ארה\"ב",
+                placeEn: "New York, USA"
+            },
+            {
+                id: "yz_sara_fuhrer",
+                branchId: "menachem_fuhrer",
+                genLabelHe: "דור א' (ענף 3)",
+                genLabelEn: "Gen 1 (Branch 3)",
+                nameHe: "שרה פירר (לבית מושקוביץ) ע\"ה",
+                nameEn: "Sara Fuhrer (née Moskowitz)",
+                relationHe: "אשת מנחם־מנדל פירר ז\"ל",
+                relationEn: "Wife of Menachem-Mendel Fuhrer (Z\"L)",
+                hebDateHe: "י\"א בתמוז תשמ\"ט",
+                hebDateEn: "11 Tammuz 5749",
+                gregDate: "14/7/1989",
+                monthKey: "tammuz",
+                dayNum: 11,
+                placeHe: "כפר פינס",
+                placeEn: "Kfar Pines"
+            },
+            {
+                id: "yz_shmuel_mullelo_fuhrer",
+                branchId: "shmuel_fuhrer",
+                genLabelHe: "דור א' (ענף 6)",
+                genLabelEn: "Gen 1 (Branch 6)",
+                nameHe: "שמואל (מוללו) פירר ז\"ל",
+                nameEn: "Shmuel (Mullelo) Fuhrer (Z\"L)",
+                relationHe: "בן פנחס ואלטה־חנה פירר",
+                relationEn: "Son of Pinhas & Alte-Chana Fuhrer",
+                hebDateHe: "י\"ח בתמוז תשע\"ז",
+                hebDateEn: "18 Tammuz 5777",
+                gregDate: "11/7/2017",
+                monthKey: "tammuz",
+                dayNum: 18,
+                placeHe: "רעננה",
+                placeEn: "Ra'anana"
+            },
+            {
+                id: "yz_taube_klotz",
+                branchId: "tova_klotz",
+                genLabelHe: "דור א' (ענף 1)",
+                genLabelEn: "Gen 1 (Branch 1)",
+                nameHe: "טויבע (טוני) קלוץ (לבית פירר) ע\"ה",
+                nameEn: "Taube (Toni) Klotz (née Fuhrer)",
+                relationHe: "הבת הבכורה של פנחס ואלטה־חנה פירר",
+                relationEn: "Eldest daughter of Pinhas & Alte-Chana Fuhrer",
+                hebDateHe: "ד' באב תשל\"ט",
+                hebDateEn: "4 Av 5739",
+                gregDate: "28/7/1979",
+                monthKey: "av",
+                dayNum: 4,
+                placeHe: "אנטוורפן, בלגיה",
+                placeEn: "Antwerp, Belgium"
+            },
+            {
+                id: "yz_binyamin_zeev_kfir",
+                branchId: "menachem_fuhrer",
+                genLabelHe: "דור ב' (ענף מנחם־מנדל)",
+                genLabelEn: "Gen 2 (Menachem-Mendel Branch)",
+                nameHe: "בנימין־זאב כפיר הי\"ד",
+                nameEn: "Binyamin-Zeev Kfir (HY\"D)",
+                relationHe: "בן מנחם־מנדל ושרה פירר • נפל במערכות ישראל",
+                relationEn: "Son of Menachem-Mendel & Sara Fuhrer • Fell in action",
+                hebDateHe: "ט' באב תש\"ל",
+                hebDateEn: "9 Av 5730",
+                gregDate: "11/8/1970",
+                monthKey: "av",
+                dayNum: 9,
+                placeHe: "נפל ברמת מגשימים, רמת הגולן",
+                placeEn: "Ramat Magshimim, Golan Heights"
+            },
+            {
+                id: "yz_yeshayahu_fuhrer",
+                branchId: "yeshayahu_fuhrer",
+                genLabelHe: "דור א' (ענף 7)",
+                genLabelEn: "Gen 1 (Branch 7)",
+                nameHe: "ישעיהו (איזי) פירר ז\"ל",
+                nameEn: "Yeshayahu (Izzy) Fuhrer (Z\"L)",
+                relationHe: "בן הזקונים של פנחס ואלטה־חנה פירר",
+                relationEn: "Youngest son of Pinhas & Alte-Chana Fuhrer",
+                hebDateHe: "י\"ח באב תשנ\"ז",
+                hebDateEn: "18 Av 5757",
+                gregDate: "21/8/1997",
+                monthKey: "av",
+                dayNum: 18,
+                placeHe: "ניו יורק, ארה\"ב",
+                placeEn: "New York, USA"
+            },
+            {
+                id: "yz_louisa_liza_pitovsky",
+                branchId: "liza_pitovsky",
+                genLabelHe: "דור א' (ענף 4)",
+                genLabelEn: "Gen 1 (Branch 4)",
+                nameHe: "לואיזה־ליזה פיטובסקי (לבית פירר) ע\"ה",
+                nameEn: "Louisa-Liza Pitovsky (née Fuhrer)",
+                relationHe: "בת פנחס ואלטה־חנה פירר • אשת משה פיטובסקי",
+                relationEn: "Daughter of Pinhas & Alte-Chana Fuhrer • Wife of Moshe Pitovsky",
+                hebDateHe: "כ\"ח באב תשל\"ז",
+                hebDateEn: "28 Av 5737",
+                gregDate: "12/8/1977",
+                monthKey: "av",
+                dayNum: 28,
+                placeHe: "ירושלים",
+                placeEn: "Jerusalem"
+            },
+            {
+                id: "yz_tosafot_yom_tov",
+                branchId: "root",
+                genLabelHe: "שושלת הרבנים",
+                genLabelEn: "Rabbinic Lineage",
+                nameHe: "רבי יום־טוב ליפמן הלר זצ\"ל (בעל ה\"תוספות יום־טוב\")",
+                nameEn: "Rabbi Yom-Tov Lipmann Heller (Tosafot Yom Tov)",
+                relationHe: "מאבות השושלת הרבנית של המשפחה",
+                relationEn: "Ancestor of the family's rabbinic lineage",
+                hebDateHe: "ו' באלול תי\"ד",
+                hebDateEn: "6 Elul 5414",
+                gregDate: "1654",
+                monthKey: "elul",
+                dayNum: 6,
+                placeHe: "קרקוב, פולין",
+                placeEn: "Krakow, Poland"
+            },
+            {
+                id: "yz_avraham_aryeh_fuhrer",
+                branchId: "avraham_fuhrer",
+                genLabelHe: "דור א' (ענף 2)",
+                genLabelEn: "Gen 1 (Branch 2)",
+                nameHe: "אברהם־אריה (לייביש) פירר ז\"ל",
+                nameEn: "Avraham-Aryeh (Leibish) Fuhrer (Z\"L)",
+                relationHe: "הבן הבכור של פנחס ואלטה־חנה פירר",
+                relationEn: "Eldest son of Pinhas & Alte-Chana Fuhrer",
+                hebDateHe: "י' באלול תשס\"ט",
+                hebDateEn: "10 Elul 5769",
+                gregDate: "30/8/2009",
+                monthKey: "elul",
+                dayNum: 10,
+                placeHe: "ברוקלין, ניו יורק",
+                placeEn: "Brooklyn, New York"
+            },
+            {
+                id: "yz_shlomo_zalman_klotz",
+                branchId: "tova_klotz",
+                genLabelHe: "דור א' (ענף 1)",
+                genLabelEn: "Gen 1 (Branch 1)",
+                nameHe: "שלמה־זלמן קלוץ ז\"ל",
+                nameEn: "Shlomo-Zalman Klotz (Z\"L)",
+                relationHe: "בעלה של טויבע (טוני) קלוץ ע\"ה",
+                relationEn: "Husband of Taube (Toni) Klotz",
+                hebDateHe: "י\"ח באלול תשל\"ב",
+                hebDateEn: "18 Elul 5732",
+                gregDate: "28/8/1972",
+                monthKey: "elul",
+                dayNum: 18,
+                placeHe: "אנטוורפן, בלגיה",
+                placeEn: "Antwerp, Belgium"
+            }
+        ];
+
+        function getCurrentHebrewMonthKey() {
+            try {
+                const formatter = new Intl.DateTimeFormat("he-u-ca-hebrew", { month: "long" });
+                const monthStr = formatter.format(new Date()).replace(/^ב/, "").trim();
+                for (const m of HEBREW_MONTHS_META) {
+                    if (m.aliases.some(alias => monthStr.includes(alias))) {
+                        return m.key;
+                    }
+                }
+            } catch (e) {}
+            return "kislev";
+        }
+
+        function setYahrzeitMonthFilter(monthKey) {
+            activeYahrzeitMonthFilter = monthKey;
+            renderYahrzeitCalendarView();
+        }
+
+        function getFilteredYahrzeitRecords() {
+            const branchFilter = document.getElementById("branchFilter");
+            const selectedBranch = branchFilter ? branchFilter.value : "all";
+            const q = normalizeForSearch(currentSearchQuery);
+            const queryTokens = q ? q.split(" ").filter(Boolean) : [];
+            const tokenVariantGroups = queryTokens.map(t => getTokenVariants(t));
+
+            return YAHRZEIT_RECORDS.filter(rec => {
+                if (selectedBranch !== "all" && rec.branchId !== "root" && rec.branchId !== selectedBranch) {
+                    return false;
+                }
+                if (activeYahrzeitMonthFilter !== "all" && rec.monthKey !== activeYahrzeitMonthFilter) {
+                    return false;
+                }
+                if (tokenVariantGroups.length > 0) {
+                    const combined = normalizeForSearch([
+                        rec.nameHe, rec.nameEn, rec.relationHe, rec.relationEn,
+                        rec.hebDateHe, rec.hebDateEn, rec.gregDate, rec.placeHe, rec.placeEn
+                    ].join(" "));
+                    return tokenVariantGroups.every(variants =>
+                        variants.some(variant => combined.includes(variant))
+                    );
+                }
+                return true;
+            });
+        }
+
+        function renderYahrzeitCalendarView() {
+            const listContainer = document.getElementById("treeContainer");
+            const flowWrapper = document.getElementById("flowchartWrapper");
+            const flowToldotCard = document.getElementById("flowToldotCard");
+            const mapWrapper = document.getElementById("migrationMapWrapper");
+            const yahrzeitWrapper = document.getElementById("yahrzeitWrapper");
+
+            if (listContainer) listContainer.classList.add("hidden");
+            if (flowWrapper) flowWrapper.classList.add("hidden");
+            if (flowToldotCard) flowToldotCard.classList.add("hidden");
+            if (mapWrapper) mapWrapper.classList.add("hidden");
+            if (!yahrzeitWrapper) return;
+
+            yahrzeitWrapper.classList.remove("hidden");
+            const isEn = currentLang === "en";
+            const currentHebMonthKey = getCurrentHebrewMonthKey();
+            const filteredRecords = getFilteredYahrzeitRecords();
+
+            // ספירת יארצייטים בכל חודש עבור הכפתורים
+            const countsByMonth = {};
+            HEBREW_MONTHS_META.forEach(m => { countsByMonth[m.key] = 0; });
+            const branchFilter = document.getElementById("branchFilter");
+            const selectedBranch = branchFilter ? branchFilter.value : "all";
+            YAHRZEIT_RECORDS.forEach(rec => {
+                if (selectedBranch === "all" || rec.branchId === "root" || rec.branchId === selectedBranch) {
+                    countsByMonth[rec.monthKey] = (countsByMonth[rec.monthKey] || 0) + 1;
+                }
+            });
+
+            const headerTitle = isEn
+                ? "Family Yahrzeit Memorial Calendar"
+                : "לוח ימי זיכרון (יארצייט) — משפחת פירר";
+            const headerSubtitle = isEn
+                ? "Arranged by the Hebrew calendar months • Lighting a memorial candle in loving memory"
+                : "מסודר לפי חודשי השנה העברית • לזכר יקירינו ז\"ל והי\"ד, תהא נשמתם צרורה בצרור החיים";
+            const printBtnLabel = isEn ? "Print Yahrzeit Board" : "הדפסת לוח יארצייט";
+
+            const monthsToRender = activeYahrzeitMonthFilter === "all"
+                ? HEBREW_MONTHS_META
+                : HEBREW_MONTHS_META.filter(m => m.key === activeYahrzeitMonthFilter);
+
+            const monthsGridHtml = monthsToRender.map(month => {
+                const monthRecords = filteredRecords
+                    .filter(r => r.monthKey === month.key)
+                    .sort((a, b) => a.dayNum - b.dayNum);
+
+                if (activeYahrzeitMonthFilter === "all" && currentSearchQuery.trim() !== "" && monthRecords.length === 0) {
+                    return "";
+                }
+
+                const isCurrentMonth = month.key === currentHebMonthKey;
+                const monthName = isEn ? month.nameEn : month.nameHe;
+                const seasonText = isEn ? month.seasonEn : month.seasonHe;
+
+                return `
+                    <section class="rounded-xl border ${isCurrentMonth ? 'border-amber-400 ring-2 ring-amber-200/80 bg-amber-50/40' : 'border-slate-200 bg-white'} shadow-xs overflow-hidden flex flex-col">
+                        <!-- כותרת חודש עברי -->
+                        <div class="px-3.5 py-2.5 border-b ${isCurrentMonth ? 'bg-amber-100/90 border-amber-300' : 'bg-slate-50 border-slate-200'} flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base sm:text-lg font-black ${isCurrentMonth ? 'text-amber-950' : 'text-slate-900'}">
+                                    🗓️ ${escapeHtml(monthName)}
+                                </span>
+                                ${isCurrentMonth ? `
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-600 text-white shadow-2xs">
+                                        ${isEn ? 'Current Hebrew Month' : 'החודש הנוכחי'}
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-medium text-slate-500 hidden sm:inline">${escapeHtml(seasonText)}</span>
+                                <span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${monthRecords.length > 0 ? 'bg-rose-900 text-white' : 'bg-slate-200 text-slate-500'}">
+                                    ${monthRecords.length}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- רשימת ימי הזיכרון בחודש -->
+                        <div class="p-3 flex-1 space-y-2.5">
+                            ${monthRecords.length === 0 ? `
+                                <div class="py-5 text-center text-xs sm:text-sm text-slate-400 italic">
+                                    ${isEn ? 'No recorded Yahrzeits in this month' : 'אין ימי זיכרון מתועדים בחודש זה'}
+                                </div>
+                            ` : monthRecords.map(rec => {
+                                const dispName = highlightText(escapeHtml(isEn ? rec.nameEn : rec.nameHe), currentSearchQuery);
+                                const dispRel = highlightText(escapeHtml(isEn ? rec.relationEn : rec.relationHe), currentSearchQuery);
+                                const dispHeb = highlightText(escapeHtml(isEn ? rec.hebDateEn : rec.hebDateHe), currentSearchQuery);
+                                const dispPlace = highlightText(escapeHtml(isEn ? rec.placeEn : rec.placeHe), currentSearchQuery);
+                                const isMartyr = rec.nameHe.includes("הי\"ד");
+
+                                return `
+                                    <article class="rounded-lg border ${isMartyr ? 'border-rose-300 bg-rose-50/40' : 'border-amber-200/80 bg-amber-50/30'} p-3 transition hover:shadow-xs">
+                                        <div class="flex items-start justify-between gap-2.5">
+                                            <div class="flex items-start gap-2.5 min-w-0">
+                                                <!-- אייקון נר זיכרון מהבהב בעדינות -->
+                                                <div class="w-8 h-8 rounded-lg bg-amber-100 border border-amber-300/80 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs" title="${isEn ? 'Memorial Candle' : 'נר זיכרון'}">
+                                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path class="yahrzeit-flame" d="M12 2.2C12 2.2 15.2 5.6 15.2 8.1C15.2 9.87 13.77 11.3 12 11.3C10.23 11.3 8.8 9.87 8.8 8.1C8.8 5.6 12 2.2 12 2.2Z" fill="#f97316"/>
+                                                        <path class="yahrzeit-flame" d="M12 4.8C12 4.8 13.6 6.7 13.6 8.1C13.6 8.98 12.88 9.7 12 9.7C11.12 9.7 10.4 8.98 10.4 8.1C10.4 6.7 12 4.8 12 4.8Z" fill="#fde047"/>
+                                                        <rect x="11.3" y="10.8" width="1.4" height="2.4" rx="0.5" fill="#475569"/>
+                                                        <path d="M6.5 13.2H17.5L16.7 21.2C16.63 21.77 16.15 22.2 15.58 22.2H8.42C7.85 22.2 7.37 21.77 7.3 21.2L6.5 13.2Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                                        <span class="px-2 py-0.5 rounded bg-amber-900 text-white text-xs sm:text-sm font-extrabold tracking-tight">
+                                                            ${dispHeb}
+                                                        </span>
+                                                        <span class="text-xs text-slate-500 font-semibold" dir="ltr">(${escapeHtml(rec.gregDate)})</span>
+                                                    </div>
+                                                    <h3 class="text-base sm:text-[17px] font-extrabold text-slate-900 mt-1 leading-snug">
+                                                        ${dispName}
+                                                    </h3>
+                                                    <div class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+                                                        ${dispRel}
+                                                    </div>
+                                                    ${dispPlace ? `
+                                                        <div class="text-xs text-slate-500 font-medium mt-1 flex items-center gap-1">
+                                                            <span>📍</span>
+                                                            <span>${dispPlace}</span>
+                                                        </div>
+                                                    ` : ''}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                `;
+                            }).join("")}
+                        </div>
+                    </section>
+                `;
+            }).join("");
+
+            yahrzeitWrapper.innerHTML = `
+                <div class="bg-white rounded-xl border border-amber-200 shadow-sm overflow-hidden">
+                    <!-- כותרת עליונה של לוח היארצייט -->
+                    <div class="bg-gradient-to-l from-amber-50 via-rose-50/60 to-amber-50 border-b border-amber-200 px-3.5 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-black text-amber-950 flex items-center gap-2">
+                                <span aria-hidden="true">🕯️</span>
+                                <span>${escapeHtml(headerTitle)}</span>
+                            </h2>
+                            <p class="text-xs sm:text-sm text-amber-900/85 font-medium mt-0.5">${escapeHtml(headerSubtitle)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-3 py-1 rounded-full bg-white border border-amber-300 text-amber-950 text-xs sm:text-sm font-extrabold shadow-2xs">
+                                ${isEn ? `${filteredRecords.length} Memorial Dates` : `${filteredRecords.length} ימי זיכרון מוצגים`}
+                            </span>
+                            <button type="button" onclick="openYahrzeitPrintWindow()" class="px-3 py-1.5 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-xs sm:text-sm font-bold shadow-2xs transition cursor-pointer flex items-center gap-1.5">
+                                <span>🖨️</span>
+                                <span>${escapeHtml(printBtnLabel)}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- סרגל סינון מהיר לפי חודשי השנה העברית -->
+                    <div class="bg-slate-50 border-b border-slate-200 px-3 py-2.5 flex items-center gap-1.5 overflow-x-auto">
+                        <button type="button" onclick="setYahrzeitMonthFilter('all')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition cursor-pointer ${activeYahrzeitMonthFilter === 'all' ? 'bg-amber-900 text-white border-amber-950 shadow-2xs' : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-300'}">
+                            ${isEn ? 'All Months (12)' : 'כל חודשי השנה'}
+                        </button>
+                        ${HEBREW_MONTHS_META.map(m => {
+                            const isSel = activeYahrzeitMonthFilter === m.key;
+                            const isCurr = m.key === currentHebMonthKey;
+                            const cnt = countsByMonth[m.key] || 0;
+                            const label = isEn ? m.nameEn : m.nameHe;
+                            return `
+                                <button type="button" onclick="setYahrzeitMonthFilter('${m.key}')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 ${isSel ? 'bg-amber-900 text-white border-amber-950 shadow-2xs' : (isCurr ? 'bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border-amber-400' : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-300')}">
+                                    <span>${escapeHtml(label)}</span>
+                                    <span class="px-1.5 py-0 rounded-full text-[11px] font-extrabold ${isSel ? 'bg-white text-amber-900' : (cnt > 0 ? 'bg-amber-200/80 text-amber-950' : 'bg-slate-100 text-slate-400')}">${cnt}</span>
+                                </button>
+                            `;
+                        }).join("")}
+                    </div>
+
+                    <!-- רשת החודשים -->
+                    <div class="p-3.5 sm:p-4 bg-slate-100/70">
+                        ${filteredRecords.length === 0 ? `
+                            <div class="bg-white rounded-xl border border-slate-200 p-8 text-center">
+                                <p class="text-slate-600 font-bold text-base mb-1">
+                                    ${isEn ? 'No Yahrzeit dates match the current filter.' : 'לא נמצאו ימי זיכרון התואמים לסינון הנבחר.'}
+                                </p>
+                                <button type="button" onclick="setYahrzeitMonthFilter('all')" class="mt-2 px-3.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold border border-amber-300 cursor-pointer">
+                                    ${isEn ? 'Show all Hebrew months' : 'הצג את כל חודשי השנה'}
+                                </button>
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                ${monthsGridHtml}
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openYahrzeitPrintWindow() {
+            const isEn = currentLang === "en";
+            const now = new Date();
+            const printDateStr = now.toLocaleDateString(isEn ? 'en-GB' : 'he-IL', { year: 'numeric', month: '2-digit', day: '2-digit' });
+            const records = getFilteredYahrzeitRecords();
+
+            const printWindow = openCenteredPopup(880, 720);
+            if (!printWindow) return;
+
+            const docLang = isEn ? 'en' : 'he';
+            const docDir = isEn ? 'ltr' : 'rtl';
+            const docTitle = isEn ? 'Yahrzeit Memorial Calendar - Fuhrer Family' : 'לוח ימי זיכרון (יארצייט) - משפחת פירר';
+            const mainHeader = isEn ? 'Yahrzeit Memorial Calendar — Fuhrer Family' : 'לוח ימי זיכרון (יארצייט) — משפחת פירר';
+
+            const monthsHtml = HEBREW_MONTHS_META.map(month => {
+                const mRecs = records.filter(r => r.monthKey === month.key).sort((a, b) => a.dayNum - b.dayNum);
+                if (mRecs.length === 0) return "";
+                return `
+                    <div class="month-block">
+                        <div class="month-title">🗓️ חודש ${escapeHtml(isEn ? month.nameEn : month.nameHe)}</div>
+                        ${mRecs.map(r => `
+                            <div class="yz-row">
+                                <div class="yz-date">🕯️ ${escapeHtml(isEn ? r.hebDateEn : r.hebDateHe)} <span class="greg">(${escapeHtml(r.gregDate)})</span></div>
+                                <div class="yz-name">${escapeHtml(isEn ? r.nameEn : r.nameHe)}</div>
+                                <div class="yz-meta">${escapeHtml(isEn ? r.relationEn : r.relationHe)}${r.placeHe ? ` • 📍 ${escapeHtml(isEn ? r.placeEn : r.placeHe)}` : ''}</div>
+                            </div>
+                        `).join("")}
+                    </div>
+                `;
+            }).join("");
+
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html lang="${docLang}" dir="${docDir}">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>${docTitle}</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Assistant', Arial, sans-serif; color: #1e293b; margin: 0; padding: 0; background: #f1f5f9; direction: ${docDir}; }
+                        .toolbar { position: sticky; top: 0; background: #1e293b; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+                        .btn-print { background: #d97706; color: #fff; border: none; border-radius: 6px; padding: 7px 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+                        .btn-close { background: #475569; color: #fff; border: none; border-radius: 6px; padding: 7px 14px; font-weight: 600; cursor: pointer; font-family: inherit; margin-inline-start: 8px; }
+                        .sheet { max-width: 800px; margin: 18px auto 32px auto; background: #fff; padding: 24px 30px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+                        .header { border-bottom: 2px solid #92400e; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
+                        .header h1 { margin: 0; font-size: 18pt; font-weight: 800; color: #78350f; }
+                        .month-block { margin-bottom: 14px; border: 1px solid #fde68a; border-radius: 6px; overflow: hidden; break-inside: avoid; }
+                        .month-title { background: #fef3c7; color: #78350f; font-weight: 800; font-size: 12pt; padding: 6px 12px; border-bottom: 1px solid #fde68a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                        .yz-row { padding: 7px 12px; border-bottom: 1px solid #f1f5f9; }
+                        .yz-row:last-child { border-bottom: none; }
+                        .yz-date { font-weight: 800; color: #92400e; font-size: 10.5pt; }
+                        .yz-date .greg { font-weight: 600; color: #64748b; }
+                        .yz-name { font-weight: 800; color: #0f172a; font-size: 11.5pt; margin-top: 1px; }
+                        .yz-meta { font-size: 9.5pt; color: #475569; }
+                        @media print {
+                            .toolbar { display: none !important; }
+                            body { background: #fff; }
+                            .sheet { margin: 0; padding: 0; box-shadow: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="toolbar">
+                        <span>🕯️ ${isEn ? 'Print Preview: Yahrzeit Calendar' : 'תצוגה מקדימה: לוח יארצייט'}</span>
+                        <div>
+                            <button type="button" class="btn-print" onclick="window.print()">${isEn ? '🖨️ Print / Save PDF' : '🖨️ הדפס / שמור כ-PDF'}</button>
+                            <button type="button" class="btn-close" onclick="window.close()">${isEn ? '✕ Close' : '✕ סגור'}</button>
+                        </div>
+                    </div>
+                    <div class="sheet">
+                        <div class="header">
+                            <h1>${mainHeader}</h1>
+                            <span style="font-size: 9.5pt; color: #64748b;">${printDateStr}</span>
+                        </div>
+                        ${monthsHtml}
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
         }
 
         // =====================================================================
@@ -3759,10 +4540,12 @@
             const flowWrapper = document.getElementById("flowchartWrapper");
             const flowToldotCard = document.getElementById("flowToldotCard");
             const mapWrapper = document.getElementById("migrationMapWrapper");
+            const yahrzeitWrapper = document.getElementById("yahrzeitWrapper");
 
             if (listContainer) listContainer.classList.add("hidden");
             if (flowWrapper) flowWrapper.classList.add("hidden");
             if (flowToldotCard) flowToldotCard.classList.add("hidden");
+            if (yahrzeitWrapper) yahrzeitWrapper.classList.add("hidden");
             if (!mapWrapper) return;
 
             mapWrapper.classList.remove("hidden");
@@ -4791,6 +5574,7 @@
                 savedExpandedStateBeforeFilter = null;
                 savedToldotStateBeforeFilter = null;
                 isToldotExpanded = false;
+                activeYahrzeitMonthFilter = "all";
 
                 initInitialState(rawFamilyData);
                 applyFiltersAndRender();
@@ -4823,7 +5607,13 @@
 
             const printBtn = document.getElementById("printTreeBtn");
             if (printBtn) {
-                printBtn.addEventListener("click", openPrintWindow);
+                printBtn.addEventListener("click", () => {
+                    if (currentViewMode === "yahrzeit") {
+                        openYahrzeitPrintWindow();
+                    } else {
+                        openPrintWindow();
+                    }
+                });
             }
 
             const exportJsonBtn = document.getElementById("exportJsonBtn");
