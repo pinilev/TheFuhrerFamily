@@ -2816,11 +2816,7 @@
                 if (searchBanner) searchBanner.classList.add("hidden");
                 if (toldotSearchIndicator) toldotSearchIndicator.classList.add("hidden");
                 if (customExpandMode !== "keep") {
-                    if (branchFilter && branchFilter.value === "all") {
-                        initInitialState(baseData);
-                    } else {
-                        setAllExpanded(baseData, true);
-                    }
+                    initInitialState(baseData);
                 }
                 if (currentViewMode === "map") {
                     renderMigrationMapView();
@@ -2912,6 +2908,13 @@
             currentViewMode = (mode === "flow" || mode === "map") ? mode : "list";
             if (currentViewMode === "flow") {
                 isToldotExpanded = false;
+                const branchFilter = document.getElementById("branchFilter");
+                const isAllBranches = !branchFilter || branchFilter.value === "all";
+                if (isAllBranches && currentSearchQuery.trim() === "") {
+                    initInitialState(rawFamilyData);
+                    applyFiltersAndRender(null);
+                    return;
+                }
             }
             const viewListBtn = document.getElementById("viewListBtn");
             const viewFlowBtn = document.getElementById("viewFlowBtn");
@@ -3119,12 +3122,12 @@
             const V_GAP = 58;
 
             const genStyles = {
-                0: { fill: "#fff1f2", stroke: "#881337", badge: "#881337", title: "#881337", leafFill: "#fff1f2" },
-                1: { fill: "#ffffff", stroke: "#2563eb", badge: "#2563eb", title: "#0f172a", leafFill: "#f8fafc" },
-                2: { fill: "#ffffff", stroke: "#16a34a", badge: "#16a34a", title: "#0f172a", leafFill: "#f8fafc" },
-                3: { fill: "#ffffff", stroke: "#d97706", badge: "#d97706", title: "#0f172a", leafFill: "#f8fafc" },
-                4: { fill: "#ffffff", stroke: "#9333ea", badge: "#9333ea", title: "#0f172a", leafFill: "#f8fafc" },
-                5: { fill: "#ffffff", stroke: "#db2777", badge: "#db2777", title: "#0f172a", leafFill: "#f8fafc" }
+                0: { fill: "#fff1f2", stroke: "#881337", badge: "#881337", title: "#881337", leafFill: "#fff1f2", leafStroke: "#fda4af", leafPillBg: "#ffe4e6", leafPillText: "#881337", leafPillBorder: "#fecdd3" },
+                1: { fill: "#ffffff", stroke: "#2563eb", badge: "#2563eb", title: "#0f172a", leafFill: "#eff6ff", leafStroke: "#60a5fa", leafPillBg: "#dbeafe", leafPillText: "#1e40af", leafPillBorder: "#93c5fd" },
+                2: { fill: "#ffffff", stroke: "#16a34a", badge: "#16a34a", title: "#0f172a", leafFill: "#f0fdf4", leafStroke: "#4ade80", leafPillBg: "#dcfce7", leafPillText: "#166534", leafPillBorder: "#86efac" },
+                3: { fill: "#ffffff", stroke: "#d97706", badge: "#d97706", title: "#0f172a", leafFill: "#fffbeb", leafStroke: "#fbbf24", leafPillBg: "#fef3c7", leafPillText: "#92400e", leafPillBorder: "#fcd34d" },
+                4: { fill: "#ffffff", stroke: "#9333ea", badge: "#9333ea", title: "#0f172a", leafFill: "#faf5ff", leafStroke: "#c084fc", leafPillBg: "#f3e8ff", leafPillText: "#6b21a8", leafPillBorder: "#d8b4fe" },
+                5: { fill: "#ffffff", stroke: "#db2777", badge: "#db2777", title: "#0f172a", leafFill: "#fdf2f8", leafStroke: "#f472b6", leafPillBg: "#fce7f3", leafPillText: "#9d174d", leafPillBorder: "#f9a8d4" }
             };
 
             function buildLayoutTree(node) {
@@ -3189,10 +3192,10 @@
                 const shortLoc = stripHtmlTags(getDisplayLocation(node)).split(">")[0].trim();
                 const metaLine = [shortYears, shortLoc].filter(Boolean).join(" • ");
 
-                const strokeColor = isMatch ? "#f59e0b" : (isLeaf ? "#94a3b8" : style.stroke);
+                const strokeColor = isMatch ? "#f59e0b" : (isLeaf ? style.leafStroke : style.stroke);
                 const fillColor = isMatch ? "#fef3c7" : (isLeaf ? style.leafFill : style.fill);
-                const strokeWidth = isMatch ? 3 : (node.gen === 0 ? 2.5 : (isLeaf ? 1.5 : 2));
-                const dashArrayAttr = isLeaf && !isMatch ? 'stroke-dasharray="5,3"' : '';
+                const strokeWidth = isMatch ? 3 : (node.gen === 0 ? 2.5 : (isLeaf ? 1.75 : 2));
+                const dashArrayAttr = "";
 
                 const genBadgeText = node.gen > 0 ? getHebrewGen(node.gen) : "★";
                 const directCount = lNode.hasChildren ? node.children.length : 0;
@@ -3218,18 +3221,18 @@
                                 `<line x1="${childTopX}" y1="${railY}" x2="${childTopX}" y2="${childTopY}" stroke="#64748b" stroke-width="2" stroke-linecap="round" />`
                             );
                         } else {
-                            const dir = dx > 0 ? 1 : -1;
-                            const r = Math.min(cornerR, Math.abs(dx) / 2, Math.max(2, childTopY - railY - 2));
-                            const pathD = `M ${parentBottomX} ${railY} H ${childTopX - dir * r} Q ${childTopX} ${railY} ${childTopX} ${railY + r} V ${childTopY}`;
-                            edgesSvg.push(
-                                `<path d="${pathD}" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" />`
-                            );
-                        }
-                        renderLayoutNode(child);
-                    }
+                    const leafText = isEn ? "End of branch" : "קצה ענף";
+                    bottomPillHtml = `
+                        <div style="background-color: ${style.leafPillBg}; color: ${style.leafPillText}; border-color: ${style.leafPillBorder};" class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold border whitespace-nowrap shadow-2xs">
+                            ${escapeHtml(leafText)}
+                        </div>
+                    `;
                 }
 
-                let bottomPillHtml = "";
+                nodesSvg.push(`
+                    <g class="flow-node-box ${lNode.hasChildren ? 'is-expandable' : ''}" data-node-id="${escapeHtml(node.id)}" transform="translate(${lNode.x}, ${lNode.y})">
+                        <rect x="0" y="0" width="${CARD_W}" height="${CARD_H}" rx="10" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${dashArrayAttr} />
+                        <path d="M 10 0.75 H ${CARD_W - 10} Q ${CARD_W - 0.75} 0.75 ${CARD_W - 0.75} 6 H 0.75 Q 0.75 0.75 10 0.75 Z" fill="${isLeaf ? style.leafStroke : style.stroke}" />
                 if (lNode.hasChildren) {
                     const pillText = lNode.isExpanded
                         ? (isEn ? `− Collapse (${directCount})` : `− כווץ (${directCount})`)
@@ -3603,10 +3606,9 @@
 
                 L.control.zoom({ position: isEn ? "topright" : "topleft" }).addTo(leafletMapInstance);
 
-                // שכבת מפה בהירה ומפורטת מבית CartoDB Positron (תומכת בבירור בשמות ערים וגבולות)
-                L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-                    subdomains: "abcd",
+                // שכבת מפה גיאוגרפית רשמית מבית OpenStreetMap (פתוחה לחלוטין וללא צורך במפתח API)
+                L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
                     maxZoom: 18
                 }).addTo(leafletMapInstance);
 
