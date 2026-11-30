@@ -147,20 +147,20 @@
                 </div>
 
                 <!-- View Mode Switcher: 2x2 grid on mobile/tablet, inline 4-tab bar on desktop (lg+) -->
-                <div class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-2 sm:grid-cols-4 lg:inline-flex items-center bg-slate-100 border border-slate-300 rounded-lg p-0.5 gap-0.5 sm:gap-0 shadow-2xs shrink-0" role="group" aria-label="בחירת תצוגת עץ">
-                    <button type="button" id="viewListBtn" class="justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-bold rounded-md bg-white text-slate-900 shadow-2xs flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap" title="תצוגת עץ רשימה היררכית">
+                <div class="order-3 lg:order-2 w-full lg:w-auto grid grid-cols-2 sm:grid-cols-4 lg:inline-flex items-center bg-slate-200/85 border border-slate-300 rounded-xl p-1 gap-1 sm:gap-1.5 shadow-inner shrink-0" role="group" aria-label="בחירת תצוגת עץ">
+                    <button type="button" id="viewListBtn" class="justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white text-slate-900 border-2 border-slate-700 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" title="תצוגת עץ רשימה היררכית">
                         <span aria-hidden="true">📋</span>
                         <span id="viewListBtnText">רשימה</span>
                     </button>
-                    <button type="button" id="viewFlowBtn" class="justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-semibold rounded-md text-slate-600 hover:text-slate-900 flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap" title="תצוגת תרשים זרימה חזותי">
+                    <button type="button" id="viewFlowBtn" class="justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white/55 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-300/80 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" title="תצוגת תרשים זרימה חזותי">
                         <span aria-hidden="true">🌳</span>
                         <span id="viewFlowBtnText">תרשים זרימה</span>
                     </button>
-                    <button type="button" id="viewMapBtn" class="justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-semibold rounded-md text-slate-600 hover:text-slate-900 flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap" title="מפת הנדודים של פנחס ואלטה־חנה">
+                    <button type="button" id="viewMapBtn" class="justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white/55 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-300/80 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" title="מפת הנדודים של פנחס ואלטה־חנה">
                         <span aria-hidden="true">🗺️</span>
                         <span id="viewMapBtnText">מפת נדודים</span>
                     </button>
-                    <button type="button" id="viewYahrzeitBtn" class="justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-semibold rounded-md text-slate-600 hover:text-slate-900 flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap" title="לוח ימי זיכרון (יארצייט) לפי חודשי השנה">
+                    <button type="button" id="viewYahrzeitBtn" class="justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white/55 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-300/80 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" title="לוח ימי זיכרון (יארצייט) לפי חודשי השנה">
                         <span aria-hidden="true">🕯️</span>
                         <span id="viewYahrzeitBtnText">ימי זכרון</span>
                     </button>
@@ -1232,10 +1232,11 @@
                                         dates: "חננאל־מאיר: 1969",
                                         location: "עפרה",
                                         children: [
-                                            { id: "moria_kfir_p11", name: "מוריה", gen: 4 },
-                                            { id: "yehonatan_kfir_p11", name: "יהונתן", gen: 4 },
-                                            { id: "gilad_kfir_p11", name: "גלעד", gen: 4 },
-                                            { id: "yair_kfir_p11", name: "יאיר", gen: 4 }
+                                            { id: "moria_chananel_kfir_p11", name: "מוריה", gen: 4 },
+                                            { id: "yehonatan_chananel_kfir_p11", name: "יהונתן", gen: 4 },
+                                            { id: "gilad_chananel_kfir_p11", name: "גלעד", gen: 4 },
+                                            { id: "yair_chananel_kfir_p11", name: "יאיר", gen: 4 },
+                                            { id: "mayan_chananel_kfir_p11", name: "מעיין", gen: 4 }
                                         ]
                                     },
                                     {
@@ -1245,11 +1246,11 @@
                                         dates: "מוריה־רחל: 1971",
                                         location: "הר ברכה",
                                         children: [
-                                            { id: "naama_katz_p11", name: "נעמה", gen: 4 },
-                                            { id: "brurya_katz_p11", name: "ברוריה", gen: 4 },
-                                            { id: "yehonatan_katz_p11", name: "יהונתן", gen: 4, dates: "1991" },
-                                            { id: "yehuda_katz_p11", name: "יהודה", gen: 4 },
-                                            { id: "yair_katz_p11", name: "יאיר", gen: 4 },
+                                            { id: "naama_katz_p11", name: "נעמה ואבידן טייב", gen: 4 },
+                                            { id: "brurya_katz_p11", name: "ברוריה ויוחנן לישה", gen: 4 },
+                                            { id: "yehonatan_katz_p11", name: "יונתן ותהילה כץ", gen: 4, dates: "יונתן: 1991" },
+                                            { id: "yehuda_katz_p11", name: "יהודה ויסכה כץ", gen: 4 },
+                                            { id: "yair_katz_p11", name: "יאיר ומלכות כץ", gen: 4 },
                                             { id: "david_katz_p11", name: "דוד", gen: 4 },
                                             { id: "elkana_katz_p11", name: "אלקנה", gen: 4 },
                                             { id: "menachem_katz_p11", name: "מנחם", gen: 4 },
@@ -1264,9 +1265,9 @@
                                         dates: "בנימין: 1972",
                                         location: "פסגות",
                                         children: [
-                                            { id: "ori_kfir_p11", name: "אורי", gen: 4 },
+                                            { id: "ori_kfir_p11", name: "אורי ושירה כפיר", gen: 4 },
                                             { id: "yehuda_tzvi_kfir_p11", name: "יהודה־צבי", gen: 4 },
-                                            { id: "reut_kfir_p11", name: "רעות", gen: 4 },
+                                            { id: "reut_kfir_p11", name: "רעות ואלישיב פרידמן", gen: 4 },
                                             { id: "emuna_kfir_p11", name: "אמונה", gen: 4 },
                                             { id: "shvut_chana_kfir_p11", name: "שבות־חנה", gen: 4 },
                                             { id: "raaya_ahuva_kfir_p11", name: "רעיה־אהובה", gen: 4 },
@@ -1284,7 +1285,8 @@
                                             { id: "yedidya_deutsch_p12", name: "ידידיה", gen: 4 },
                                             { id: "mevaser_deutsch_p12", name: "מבשר", gen: 4 },
                                             { id: "meir_yehuda_deutsch_p12", name: "מאיר־יהודה", gen: 4 },
-                                            { id: "roei_deutsch_p12", name: "רועי", gen: 4 }
+                                            { id: "roei_deutsch_p12", name: "רועי", gen: 4 },
+                                            { id: "eitan_deutsch_p12", name: "איתן", gen: 4 }
                                         ]
                                     },
                                     {
@@ -1295,11 +1297,13 @@
                                         location: "מבואות יריחו",
                                         children: [
                                             { id: "yosef_oz_bar_kochva_p12", name: "יוסף־עוז", gen: 4 },
-                                            { id: "chana_bar_kochva_p12", name: "חנה", gen: 4 },
+                                            { id: "chana_bar_kochva_p12", name: "חנה ויצחק איזנר", gen: 4 },
                                             { id: "roni_bar_kochva_p12", name: "רוני", gen: 4 },
                                             { id: "hadas_bar_kochva_p12", name: "הדס", gen: 4 },
                                             { id: "orit_bar_kochva_p12", name: "אורית", gen: 4 },
-                                            { id: "tehila_bar_kochva_p12", name: "תהילה", gen: 4 }
+                                            { id: "tehila_bar_kochva_p12", name: "תהילה", gen: 4 },
+                                            { id: "naama_bar_kochva_p12", name: "נעמה", gen: 4 },
+                                            { id: "yair_yehuda_bar_kochva_p12", name: "יאיר־יהודה", gen: 4 }
                                         ]
                                     },
                                     {
@@ -1308,8 +1312,11 @@
                                         gen: 3,
                                         location: "מגדלים",
                                         children: [
-                                            { id: "tzuri_yehuda_wurmstein_p12", name: "צורי־יהודה", gen: 4 },
+                                            { id: "tzuri_yehuda_wurmstein_p12", name: "צורי־יהודה ורוני וורמשטיין", gen: 4 },
                                             { id: "david_menachem_wurmstein_p12", name: "דוד־מנחם", gen: 4 },
+                                            { id: "yitzchak_chaim_wurmstein_p12", name: "יצחק־חיים", gen: 4 },
+                                            { id: "tchelet_wurmstein_p12", name: "תכלת", gen: 4 },
+                                            { id: "mayan_wurmstein_p12", name: "מעיין", gen: 4 },
                                             { id: "kave_wurmstein_p12", name: "קווה", gen: 4 },
                                             { id: "chever_wurmstein_p12", name: "חבר", gen: 4 },
                                             { id: "shir_chana_wurmstein_p12", name: "שיר־חנה", gen: 4 },
@@ -1326,7 +1333,10 @@
                                             { id: "yishai_moshe_nisimi_p13", name: "ישי־משה", gen: 4 },
                                             { id: "nachshon_meir_nisimi_p13", name: "נחשון־מאיר", gen: 4 },
                                             { id: "talya_nisimi_p13", name: "טליה", gen: 4 },
-                                            { id: "mordechai_bnaya_nisimi_p13", name: "מרדכי־בניה", gen: 4 }
+                                            { id: "mordechai_bnaya_nisimi_p13", name: "מרדכי־בניה", gen: 4 },
+                                            { id: "mayan_nisimi_p13", name: "מעין", gen: 4 },
+                                            { id: "tov_nisimi_p13", name: "טוב", gen: 4 },
+                                            { id: "ori_nisimi_p13", name: "אורי", gen: 4 }
                                         ]
                                     },
                                     {
@@ -1335,11 +1345,35 @@
                                         gen: 3,
                                         dates: "מרדכי־יהודה־שרגא: 1987",
                                         children: [
-                                            { id: "reuven_ilay_kfir_p13", name: "ראובן־עילאי", gen: 4 }
+                                            { id: "reuven_ilay_kfir_p13", name: "עילאי־ראובן", gen: 4 },
+                                            { id: "harel_mordechai_kfir_p13", name: "הראל", gen: 4 }
                                         ]
                                     },
-                                    { id: "noam_odaya_kfir_p13", name: "נועם ואודיה כפיר", gen: 3, dates: "נועם: 1989", location: "קשת" },
-                                    { id: "sara_odaya_avraham_zisno_p13", name: "שרה־אודיה ואברהם זיסנו", gen: 3, dates: "שרה־אודיה: 1994" }
+                                    {
+                                        id: "noam_odaya_kfir_p13",
+                                        name: "נועם ואודיה כפיר",
+                                        gen: 3,
+                                        dates: "נועם: 1989",
+                                        location: "קשת",
+                                        children: [
+                                            { id: "noga_noam_kfir_p13", name: "נגה", gen: 4 },
+                                            { id: "akiva_noam_kfir_p13", name: "עקיבא", gen: 4 },
+                                            { id: "ayala_noam_kfir_p13", name: "אילה", gen: 4 },
+                                            { id: "talya_noam_kfir_p13", name: "טליה", gen: 4 }
+                                        ]
+                                    },
+                                    {
+                                        id: "sara_odaya_avraham_zisno_p13",
+                                        name: "שרה־אודיה ואברהם זיסנו",
+                                        gen: 3,
+                                        dates: "שרה־אודיה: 1994",
+                                        children: [
+                                            { id: "raz_zisno_p13", name: "רז", gen: 4 },
+                                            { id: "carmel_zisno_p13", name: "כרמל", gen: 4 },
+                                            { id: "yael_zisno_p13", name: "יעל", gen: 4 },
+                                            { id: "dagan_zisno_p13", name: "דגן", gen: 4 }
+                                        ]
+                                    }
                                 ]
                             }
                         ]
@@ -1377,7 +1411,7 @@
                                 id: "itamar_liora_pitovsky",
                                 name: "איתמר וליאורה (לוריא) פיטובסקי",
                                 gen: 2,
-                                dates: "איתמר: 1950–2010 (כ\"ז שבט תש\"ע)",
+                                dates: "איתמר: 1950–11/2/2010 (כ\"ז שבט תש\"ע)",
                                 location: "ירושלים",
                                 children: [
                                     {
@@ -1522,6 +1556,7 @@
             "חדד": "Hadad", "ברונפמן": "Bronfman", "מושכל": "Mushkal", "גלזר": "Glazer",
             "נאמן": "Neeman", "כץ": "Katz", "דויטש": "Deutsch", "כוכבא": "Kochva",
             "וורמשטיין": "Wurmstein", "ניסימי": "Nisimi", "זיסנו": "Zisno", "גולדברג": "Goldberg",
+            "טייב": "Taieb", "לישה": "Lisha", "איזנר": "Eisner",
             "פיטובסקי": "Pitovsky", "לוריא": "Luria", "נתן": "Natan", "סוויד": "Swid", "לאופר": "Laufer",
             "וייספלד": "Weisfeld", "ברטיש": "Bartish", "ליבר": "Lieber",
             "פרלמן": "Perlman", "מכטינגר": "Mechtinger", "איידמן": "Eidman",
@@ -1599,6 +1634,9 @@
             "שלומי": "Shlomi", "קווה": "Kave", "חבר": "Chever", "שיר": "Shir",
             "איילת": "Ayelet", "ישי": "Yishai", "נחשון": "Nachshon", "בניה": "Bnaya",
             "דנה": "Dana", "עילאי": "Ilay", "אודיה": "Odaya", "לואיזה": "Louisa",
+            "אבידן": "Avidan", "יוחנן": "Yochanan", "יונתן": "Yonatan", "מלכות": "Malchut",
+            "תכלת": "Tchelet", "טוב": "Tov", "הראל": "Harel", "נגה": "Noga",
+            "עקיבא": "Akiva", "כרמל": "Carmel", "דגן": "Dagan",
             "ליזה": "Liza", "פיטר": "Peter", "מיכאלה": "Michaela", "יוסי": "Yossi",
             "אריאלה": "Ariela", "אדם": "Adam", "איתמר": "Itamar", "ליאורה": "Liora",
             "דני": "Danny", "צביקה": "Tzvika", "אבי": "Avi", "יששכר": "Issachar",
@@ -3050,15 +3088,15 @@
             const viewMapBtn = document.getElementById("viewMapBtn");
             const viewYahrzeitBtn = document.getElementById("viewYahrzeitBtn");
 
-            const activeBtnClass = "justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-bold rounded-md bg-white text-emerald-900 shadow-2xs flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap";
-            const activeYahrzeitClass = "justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-bold rounded-md bg-white text-amber-950 shadow-2xs flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap";
-            const inactiveBtnClass = "justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-semibold rounded-md text-slate-600 hover:text-slate-900 flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap";
+            const activeListClass = "justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white text-slate-950 border-2 border-slate-700 ring-2 ring-slate-200/80 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap";
+            const activeFlowClass = "justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white text-emerald-950 border-2 border-emerald-600 ring-2 ring-emerald-200/80 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap";
+            const activeMapClass = "justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white text-rose-950 border-2 border-rose-700 ring-2 ring-rose-200/80 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap";
+            const activeYahrzeitClass = "justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-extrabold rounded-lg bg-white text-amber-950 border-2 border-amber-600 ring-2 ring-amber-200/80 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap";
+            const inactiveBtnClass = "justify-center px-3 sm:px-3.5 py-1.5 lg:py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white/55 hover:bg-white text-slate-600 hover:text-slate-900 border border-slate-300/80 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap";
 
-            if (viewListBtn) viewListBtn.className = currentViewMode === "list"
-                ? "justify-center px-2 sm:px-2.5 py-1.5 lg:py-1 text-xs sm:text-sm font-bold rounded-md bg-white text-slate-900 shadow-2xs flex items-center gap-1 sm:gap-1.5 transition cursor-pointer whitespace-nowrap"
-                : inactiveBtnClass;
-            if (viewFlowBtn) viewFlowBtn.className = currentViewMode === "flow" ? activeBtnClass : inactiveBtnClass;
-            if (viewMapBtn) viewMapBtn.className = currentViewMode === "map" ? activeBtnClass : inactiveBtnClass;
+            if (viewListBtn) viewListBtn.className = currentViewMode === "list" ? activeListClass : inactiveBtnClass;
+            if (viewFlowBtn) viewFlowBtn.className = currentViewMode === "flow" ? activeFlowClass : inactiveBtnClass;
+            if (viewMapBtn) viewMapBtn.className = currentViewMode === "map" ? activeMapClass : inactiveBtnClass;
             if (viewYahrzeitBtn) viewYahrzeitBtn.className = currentViewMode === "yahrzeit" ? activeYahrzeitClass : inactiveBtnClass;
 
             applyFiltersAndRender("keep");
