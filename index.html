@@ -276,7 +276,7 @@
             <div class="absolute top-3 start-3 end-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
                 <div class="inline-flex items-center gap-2 bg-amber-50/95 backdrop-blur-xs border-s-4 border-amber-500 text-amber-950 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-e-md select-none">
                     <span class="text-amber-600 text-sm" aria-hidden="true">💡</span>
-                    <span id="flowHintBadge">גרור להזזה • גלגל לזום • לחץ על תיבה להרחבה/כיווץ</span>
+                    <span id="flowHintBadge">גרור להזזה<span class="hidden sm:inline"> • גלגל לזום</span> • לחץ על תיבה להרחבה/כיווץ</span>
                 </div>
                 <div class="pointer-events-auto inline-flex items-center gap-1 bg-white/95 backdrop-blur-xs border border-slate-300 rounded-lg p-1 shadow-sm">
                     <button type="button" id="flowZoomInBtn" class="w-8 h-8 rounded hover:bg-slate-100 text-slate-700 font-extrabold text-base flex items-center justify-center transition cursor-pointer" title="הגדל תצוגה (+)">+</button>
@@ -293,8 +293,8 @@
             </div>
 
             <!-- Interactive SVG Canvas -->
-            <div id="flowchartViewport" class="w-full h-[68vh] min-h-[480px] max-h-[820px] flowchart-canvas-bg cursor-grab active:cursor-grabbing overflow-hidden touch-none">
-                <svg id="flowchartSvg" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+            <div id="flowchartViewport" class="w-full h-[68vh] min-h-[480px] max-h-[820px] flowchart-canvas-bg cursor-grab active:cursor-grabbing overflow-hidden touch-none" dir="ltr">
+                <svg id="flowchartSvg" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
                     <g id="flowchartStage"></g>
                 </svg>
             </div>
@@ -343,8 +343,8 @@
                 <!-- Language, Backup & Contact Row -->
                 <div class="flex flex-wrap items-center justify-between gap-2.5 w-full">
                     <!-- Language Toggle Button (Pinned to Far Right in RTL) -->
-                    <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200/90 text-xs font-bold transition shadow-2xs cursor-pointer" title="Switch to English / החלף לעברית">
-                        <span aria-hidden="true">🌐</span>
+                    <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-medium transition cursor-pointer" title="Switch to English / החלף לעברית">
+                        <span class="text-slate-500 text-xs" aria-hidden="true">🌐</span>
                         <span id="langToggleBtnText">English</span>
                     </button>
 
@@ -371,13 +371,8 @@
                         </div>
 
                         <!-- Contact Group -->
-                        <div class="flex items-center gap-2.5 bg-slate-50 border border-slate-200/90 rounded-full px-3 py-1" title="צרו קשר">
-                            <a href="https://wa.me/972545244344" target="_blank" rel="noopener noreferrer" class="p-1.5 bg-green-500 hover:bg-green-600 text-white rounded-full transition shadow-2xs flex items-center justify-center shrink-0" title="שליחת הודעה בוואטסאפ" aria-label="וואטסאפ">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
-                                </svg>
-                            </a>
-                            <span class="text-slate-300 select-none">|</span>
+                        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/90 rounded-full px-3 py-1" title="צרו קשר">
+                            <span class="text-slate-400 text-xs" aria-hidden="true">✉️</span>
                             <a id="defaultMailLink" href="mailto:pinilev@gmail.com?subject=%D7%90%D7%99%D7%9C%D7%9F%20%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F%20-%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%20%D7%A4%D7%99%D7%A8%D7%A8" target="_top" class="text-slate-700 hover:text-slate-900 font-medium text-xs sm:text-sm transition cursor-pointer" dir="ltr" title="שליחת אימייל לכתובת pinilev@gmail.com">
                                 pinilev@gmail.com
                             </a>
@@ -1767,7 +1762,13 @@
         }
 
         function getDisplayName(node) {
+            if (node && String(node.name).trim() === "?") {
+                return currentLang === "en" ? "Descendant (Name unrecorded)" : "צאצא/ית (שם טרם תועד)";
+            }
             return currentLang === "en" ? translateNameToEn(node.name) : node.name;
+        }
+        function isUnknownNameNode(node) {
+            return Boolean(node && String(node.name).trim() === "?");
         }
         function getDisplayDates(node) {
             if (!node.dates) return "";
@@ -1814,8 +1815,8 @@
                 viewListText: { he: "רשימה", en: "List" },
                 viewFlowText: { he: "תרשים זרימה", en: "Flowchart" },
                 flowHint: {
-                    he: "גרור להזזה • גלגל לזום • לחץ על תיבה להרחבה/כיווץ",
-                    en: "Drag to pan • Scroll to zoom • Click a card to expand/collapse"
+                    he: 'גרור להזזה<span class="hidden sm:inline"> • גלגל לזום</span> • לחץ על תיבה להרחבה/כיווץ',
+                    en: 'Drag to pan<span class="hidden sm:inline"> • Scroll to zoom</span> • Click a card to expand/collapse'
                 },
                 flowFitText: { he: "מרכז", en: "Fit" },
                 flowExpandAll: { he: "הרחב הכל", en: "Expand All" },
@@ -1863,7 +1864,8 @@
             setText("viewFlowBtnText", t("viewFlowText"));
             setText("viewMapBtnText", t("viewMapText"));
             setText("viewYahrzeitBtnText", t("viewYahrzeitText"));
-            setText("flowHintBadge", t("flowHint"));
+            const flowHintEl = document.getElementById("flowHintBadge");
+            if (flowHintEl) flowHintEl.innerHTML = t("flowHint");
             setText("flowFitBtnText", t("flowFitText"));
             updateFlowExpandButtonLabel();
 
@@ -1945,7 +1947,9 @@
             startX: 0,
             startY: 0,
             contentWidth: 800,
-            contentHeight: 500
+            contentHeight: 500,
+            rootCenterX: 123,
+            rootTopY: 0
         };
 
         const MEMORIAL_CANDLE_SVG = `<svg style="width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; margin-inline-end: 2px;" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="נר זיכרון"><title>תאריך פטירה עברי</title><path d="M12 2.2C12 2.2 15.2 5.6 15.2 8.1C15.2 9.87 13.77 11.3 12 11.3C10.23 11.3 8.8 9.87 8.8 8.1C8.8 5.6 12 2.2 12 2.2Z" fill="#f97316"/><path d="M12 4.8C12 4.8 13.6 6.7 13.6 8.1C13.6 8.98 12.88 9.7 12 9.7C11.12 9.7 10.4 8.98 10.4 8.1C10.4 6.7 12 4.8 12 4.8Z" fill="#fde047"/><rect x="11.3" y="10.8" width="1.4" height="2.4" rx="0.5" fill="#475569"/><path d="M6.5 13.2H17.5L16.7 21.2C16.63 21.77 16.15 22.2 15.58 22.2H8.42C7.85 22.2 7.37 21.77 7.3 21.2L6.5 13.2Z" fill="#cbd5e1" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/><ellipse cx="12" cy="13.2" rx="5.5" ry="1.2" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/><path d="M7.1 16.2H16.9M7.4 19H16.6" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/></svg>`;
@@ -2401,7 +2405,7 @@
                         <span>🌿</span>
                         <span>${hl('Alte-Chana\'s Family')} <span style="font-weight: 400 !important;" class="font-normal">${hl('(née Lipsker)')}</span></span>
                     </div>
-                    <p>${hl('Her parents, ')}<span class="font-bold text-slate-900">${hl('Binyamin-Zeev Lipsker')}</span> ${hl('son of R\' Moshe-Aryeh')} (~1860 – 27.3.1945) (${MEMORIAL_CANDLE_SVG}13 Nisan 5705) &amp; <span class="font-bold text-slate-900">${hl('Dina')}</span> <span class="font-normal text-slate-700">${hl('(née Friedman)')}</span> (1862 – 16.11.1942) (${MEMORIAL_CANDLE_SVG}7 Kislev 5703), ${hl('immigrated from Dukla, Galicia to the Land of Israel in 1937. Buried on the Mount of Olives in Jerusalem. Alte-Chana\'s siblings: Mordechai and Gitel (Gutherr) of Dukla. Her maternal grandfather, family elder ')}<span class="font-bold text-slate-900">${hl('R\' Menachem-Mendel Friedman of Sanz')}</span> (~1840–1903)${hl(', immigrated to the Land of Israel around 1890. Buried in Safed. Menachem-Mendel Fuhrer used to note that his own children and their generation born in Israel were therefore already the "fifth generation in the Land of Israel."')}</p>
+                    <p>${hl('Her parents, ')}<span class="font-bold text-slate-900">${hl('Binyamin-Zeev Lipsker')}</span> ${hl('son of R\' Moshe-Aryeh')} (~1860 – 27.3.1945) (${MEMORIAL_CANDLE_SVG}13 Nisan 5705) &amp; <span class="font-bold text-slate-900">${hl('Dina')}</span> <span class="font-normal text-slate-700">${hl('(née Friedman)')}</span> (1862 – 16.11.1942) (${MEMORIAL_CANDLE_SVG}7 Kislev 5703), ${hl('immigrated from Dukla, Galicia to the Land of Israel in 1937. Buried on the Mount of Olives in Jerusalem. Alte-Chana\'s siblings: Mordechai and Gitel (Gutherr) of Dukla. Her maternal grandfather, ')}<span class="font-bold text-slate-900">${hl('R\' Menachem-Mendel Friedman of Sanz')}</span> (~1840–1903)${hl(', immigrated to the Land of Israel around 1890. Buried in Safed. Menachem-Mendel Fuhrer used to note that his own children and their generation born in Israel were therefore already the "fifth generation in the Land of Israel."')}</p>
                 </div>
             `;
             }
@@ -2442,7 +2446,7 @@
                             <span class="inline-flex items-center justify-center w-5 h-5 rounded bg-amber-700/90 text-white text-xs font-extrabold shrink-0 mt-0.5">ג</span>
                             <div>
                                 <div class="font-normal"><span class="font-bold text-slate-900">${hl('רבי יעקב ב"ר ברוך')}</span> ${hl('– אב"ד וראש ישיבה ב')}<a href="https://www.google.com/maps/search/?api=1&query=Tuchyn,+Rivne+Oblast,+Ukraine" target="_blank" rel="noopener noreferrer" title="פתח בגוגל מפות: טוטשין" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('טוטשין')}</a>${hl(' (ווהלין, פולין־ליטא, כיום אוקראינה)')} <span class="text-slate-600 text-sm">| 🗓️ תק"ל (1770).</span></div>
-                                <div class="text-slate-600 font-normal text-xs sm:text-sm mt-0.5">${hl('מחבר הספר ')}"<a href="https://hebrewbooks.org/8594" target="_blank" rel="noopener noreferrer" title="HebrewBooks: ספר ברכת יעקב" class="text-emerald-700 hover:text-emerald-900 underline decoration-emerald-400 hover:decoration-emerald-700 underline-offset-2 transition font-medium">${hl('ברכת יעקב')}</a>"${hl(' – ביאור על שולחן ערוך חושן משפט (סימנים א–צו; נדפס בלבוב/אמסטרדם תקמ"ד, 1784). מצאצאי רבי יעקב אב"ד ')}<a href="https://www.google.com/maps/search/?api=1&query=Sandomierz,+Poland" target="_blank" rel="noopener noreferrer" title="פתח בגוגל מפות: צויזמיר (Sandomierz)" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('צויזמיר')}</a>${hl(', שנהרג על קידוש השם בגזרות ת"ח–ת"ט.')}</div>
+                                <div class="text-slate-600 font-normal text-xs sm:text-sm mt-0.5">${hl('מחבר הספר ')}"<a href="https://hebrewbooks.org/8594" target="_blank" rel="noopener noreferrer" title="HebrewBooks: ספר ברכת יעקב" class="text-emerald-700 hover:text-emerald-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition font-medium">${hl('ברכת יעקב')}</a>"${hl(' – ביאור על שולחן ערוך חושן משפט (סימנים א–צו; נדפס בלבוב/אמסטרדם תקמ"ד, 1784). מצאצאי רבי יעקב אב"ד ')}<a href="https://www.google.com/maps/search/?api=1&query=Sandomierz,+Poland" target="_blank" rel="noopener noreferrer" title="פתח בגוגל מפות: צויזמיר (Sandomierz)" class="text-blue-700 hover:text-blue-900 underline decoration-blue-400 hover:decoration-blue-700 underline-offset-2 transition">${hl('צויזמיר')}</a>${hl(', שנהרג על קידוש השם בגזרות ת"ח–ת"ט.')}</div>
                             </div>
                         </div>
                         <div class="flex items-start gap-2 ps-8 sm:ps-14 text-amber-900/80 text-xs sm:text-sm italic font-medium">
@@ -2505,7 +2509,7 @@
                         <span>🌿</span>
                         <span>${hl('משפחתה של אלטה־חנה')} <span style="font-weight: 400 !important;" class="font-normal">${hl('(לבית ליפסקר)')}</span></span>
                     </div>
-                    <p>${hl('הוריה, ')}<span class="font-bold text-slate-900">${hl('בנימין־זאב ליפסקר')}</span> ${hl('בן ר\' משה־אריה')} (~1860 – 27.3.1945) (${MEMORIAL_CANDLE_SVG}י"ג בניסן תש"ה) ו<span class="font-bold text-slate-900">${hl('דינה')}</span> <span class="font-normal text-slate-700">${hl('(פרידמן)')}</span> (1862 – 16.11.1942) (${MEMORIAL_CANDLE_SVG}ז' בכסלו תש"ג), ${hl('עלו מדוקלה לארץ ישראל בשנת 1937. נטמנו בהר הזיתים בירושלים. אחיה של אלטה־חנה: מרדכי וגיטל (גוטהרר) מדוקלה. סבה (אבי־אמה), זקן המשפחה ')}<span class="font-bold text-slate-900">${hl('ר\' מנחם־מנדל פרידמן מצאנז')}</span> (~1840–1903)${hl(', עלה לארץ ישראל בסביבות שנת 1890. נטמן בצפת. מנחם־מנדל פירר נהג לציין שלפיכך ילדיו שלו והדור שלהם שנולדו בארץ, הם כבר "דור חמישי בארץ ישראל".')}</p>
+                    <p>${hl('הוריה, ')}<span class="font-bold text-slate-900">${hl('בנימין־זאב ליפסקר')}</span> ${hl('בן ר\' משה־אריה')} (~1860 – 27.3.1945) (${MEMORIAL_CANDLE_SVG}י"ג בניסן תש"ה) ו<span class="font-bold text-slate-900">${hl('דינה')}</span> <span class="font-normal text-slate-700">${hl('(פרידמן)')}</span> (1862 – 16.11.1942) (${MEMORIAL_CANDLE_SVG}ז' בכסלו תש"ג), ${hl('עלו מדוקלה לארץ ישראל בשנת 1937. נטמנו בהר הזיתים בירושלים. אחיה של אלטה־חנה: מרדכי וגיטל (גוטהרר) מדוקלה. סבה (אבי־אמה), ')}<span class="font-bold text-slate-900">${hl('ר\' מנחם־מנדל פרידמן מצאנז')}</span> (~1840–1903)${hl(', עלה לארץ ישראל בסביבות שנת 1890. נטמן בצפת. מנחם־מנדל פירר נהג לציין שלפיכך ילדיו שלו והדור שלהם שנולדו בארץ, הם כבר "דור חמישי בארץ ישראל".')}</p>
                 </div>
             `;
         }
@@ -2543,16 +2547,18 @@
             const hasChildren = node.children && node.children.length > 0;
             const isExpanded = forceExpand ? true : !!expandedState[node.id];
             const isRootNode = node.id === 'root';
+            const isUnknownName = isUnknownNameNode(node);
             const isHighlightedCard = currentSearchQuery && node.isDirectMatch;
             const directChildrenCount = hasChildren ? node.children.length : 0;
             const totalBranchCount = hasChildren ? countSubtreeDescendants(node) : 0;
             
             const card = document.createElement("div");
             card.id = `node-${node.id}`;
-            card.className = `node-card rounded-lg shadow-sm border ${isHighlightedCard ? 'border-amber-400 ring-2 ring-amber-200/70 bg-amber-50/30' : (isRootNode ? 'border-rose-200' : 'border-slate-200')} p-3.5 transition-all duration-200 gen-${node.gen} mb-2.5 relative`;
+            card.className = `node-card rounded-lg shadow-sm border ${isUnknownName ? 'border-dashed border-slate-300 bg-slate-50/75' : ''} ${isHighlightedCard ? 'border-amber-400 ring-2 ring-amber-200/70 bg-amber-50/30' : (isRootNode ? 'border-rose-200' : 'border-slate-200')} p-3.5 transition-all duration-200 gen-${node.gen} mb-2.5 relative`;
 
             const titleSizeClass = node.id === 'root' ? 'text-2xl sm:text-[27px] font-black text-rose-950 tracking-wide' : 
                                  node.gen === 0 ? 'text-lg sm:text-xl font-black text-rose-950 tracking-wide' : 
+                                 isUnknownName ? 'text-base sm:text-[16.5px] font-medium italic text-slate-500' :
                                  (node.gen >= 4 ? 'text-base sm:text-[17px] font-bold text-slate-900' : 'text-[17px] sm:text-lg font-bold text-slate-900');
 
             const rawDisplayNameStr = getDisplayName(node);
@@ -3064,6 +3070,11 @@
             if (viewYahrzeitBtn) viewYahrzeitBtn.className = currentViewMode === "yahrzeit" ? activeYahrzeitClass : inactiveBtnClass;
 
             applyFiltersAndRender("keep");
+            if (currentViewMode === "flow") {
+                fitFlowchartToViewport();
+                const fitBtn = document.getElementById("flowFitBtn");
+                if (fitBtn) fitBtn.focus({ preventScroll: true });
+            }
         }
 
         function extractShortYearsLabel(datesStr) {
@@ -3077,10 +3088,18 @@
         }
 
         function applyFlowTransform() {
-            const stage = document.getElementById("flowchartStage");
+            const svg = document.getElementById("flowchartSvg");
+            const viewport = document.getElementById("flowchartViewport");
             const zoomLabel = document.getElementById("flowZoomLevel");
-            if (stage) {
-                stage.setAttribute("transform", `translate(${flowViewportState.x}, ${flowViewportState.y}) scale(${flowViewportState.scale})`);
+            if (svg && viewport) {
+                const vw = viewport.clientWidth || viewport.getBoundingClientRect().width || 900;
+                const vh = viewport.clientHeight || viewport.getBoundingClientRect().height || 560;
+                const scale = flowViewportState.scale || 1;
+                const vbW = vw / scale;
+                const vbH = vh / scale;
+                const vbX = -flowViewportState.x / scale;
+                const vbY = -flowViewportState.y / scale;
+                svg.setAttribute("viewBox", `${vbX} ${vbY} ${vbW} ${vbH}`);
             }
             if (zoomLabel) {
                 zoomLabel.textContent = `${Math.round(flowViewportState.scale * 100)}%`;
@@ -3090,23 +3109,31 @@
         function fitFlowchartToViewport() {
             const viewport = document.getElementById("flowchartViewport");
             if (!viewport) return;
-            const rect = viewport.getBoundingClientRect();
-            const vw = rect.width || 900;
-            const vh = rect.height || 560;
-            const cw = flowViewportState.contentWidth || 800;
-            const ch = flowViewportState.contentHeight || 400;
 
-            const padX = 48;
-            const padTop = 64;
-            const padBottom = 36;
-            const scaleX = (vw - padX * 2) / cw;
-            const scaleY = (vh - padTop - padBottom) / ch;
-            const targetScale = Math.max(0.28, Math.min(1.05, Math.min(scaleX, scaleY)));
+            const performFit = () => {
+                const vw = viewport.clientWidth || viewport.getBoundingClientRect().width || 900;
+                const vh = viewport.clientHeight || viewport.getBoundingClientRect().height || 560;
+                const cw = flowViewportState.contentWidth || 800;
+                const ch = flowViewportState.contentHeight || 400;
 
-            flowViewportState.scale = targetScale;
-            flowViewportState.x = Math.round((vw - cw * targetScale) / 2);
-            flowViewportState.y = Math.round(padTop + Math.max(0, (vh - padTop - padBottom - ch * targetScale) / 2));
-            applyFlowTransform();
+                const padX = 48;
+                const padTop = 76;
+                const padBottom = 36;
+                const scaleX = (vw - padX * 2) / cw;
+                const scaleY = (vh - padTop - padBottom) / ch;
+                const fittedScale = Math.min(scaleX, scaleY);
+                const targetScale = Math.max(0.45, Math.min(0.95, fittedScale));
+
+                const rootCenterX = Number.isFinite(flowViewportState.rootCenterX) ? flowViewportState.rootCenterX : cw / 2;
+                flowViewportState.scale = targetScale;
+                flowViewportState.x = (vw / 2) - (rootCenterX * targetScale);
+                flowViewportState.y = padTop + Math.max(0, (vh - padTop - padBottom - ch * targetScale) / 2);
+                applyFlowTransform();
+            };
+
+            performFit();
+            requestAnimationFrame(performFit);
+            setTimeout(performFit, 60);
         }
 
         function zoomFlowchart(factor) {
@@ -3313,6 +3340,8 @@
             assignCoords(layoutRoot, 0, 0);
             flowViewportState.contentWidth = layoutRoot.subtreeWidth;
             flowViewportState.contentHeight = (maxDepth + 1) * CARD_H + maxDepth * V_GAP + 24;
+            flowViewportState.rootCenterX = layoutRoot.x + CARD_W / 2;
+            flowViewportState.rootTopY = layoutRoot.y;
 
             const edgesSvg = [];
             const nodesSvg = [];
@@ -3320,6 +3349,7 @@
             function renderLayoutNode(lNode) {
                 const node = lNode.data;
                 const style = genStyles[node.gen] || genStyles[1];
+                const isUnknownName = isUnknownNameNode(node);
                 const isMatch = currentSearchQuery.trim() !== "" && node.isDirectMatch;
                 const displayName = getDisplayName(node);
                 const formattedFlowName = unboldMaidenNamesInHtml(escapeHtml(displayName));
@@ -3327,9 +3357,11 @@
                 const shortLoc = stripHtmlTags(getDisplayLocation(node)).split(">")[0].trim();
                 const metaLine = [shortYears, shortLoc].filter(Boolean).join(" • ");
 
-                const strokeColor = isMatch ? "#f59e0b" : style.stroke;
-                const fillColor = isMatch ? "#fef3c7" : style.fill;
-                const strokeWidth = isMatch ? 3 : (node.gen === 0 ? 2.5 : 2);
+                const strokeColor = isMatch ? "#f59e0b" : (isUnknownName ? "#94a3b8" : style.stroke);
+                const fillColor = isMatch ? "#fef3c7" : (isUnknownName ? "#f8fafc" : style.fill);
+                const titleColor = isUnknownName ? "#64748b" : style.title;
+                const strokeWidth = isMatch ? 3 : (node.gen === 0 ? 2.5 : (isUnknownName ? 1.5 : 2));
+                const strokeDashAttr = isUnknownName && !isMatch ? 'stroke-dasharray="5,3"' : '';
 
                 const genBadgeText = node.gen > 0 ? getHebrewGen(node.gen) : "★";
                 const directCount = lNode.hasChildren ? node.children.length : 0;
@@ -3389,7 +3421,7 @@
 
                 nodesSvg.push(`
                     <g class="flow-node-box ${lNode.hasChildren ? 'is-expandable' : ''}" data-node-id="${escapeHtml(node.id)}" transform="translate(${lNode.x}, ${lNode.y})">
-                        <rect x="0" y="0" width="${CARD_W}" height="${CARD_H}" rx="10" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" />
+                        <rect x="0" y="0" width="${CARD_W}" height="${CARD_H}" rx="10" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" ${strokeDashAttr} />
                         <path d="M 10 0.75 H ${CARD_W - 10} Q ${CARD_W - 0.75} 0.75 ${CARD_W - 0.75} 6 H 0.75 Q 0.75 0.75 10 0.75 Z" fill="${style.stroke}" />
                         <foreignObject x="8" y="8" width="${CARD_W - 16}" height="${CARD_H - 16}">
                             <div xmlns="http://www.w3.org/1999/xhtml" dir="${dirAttr}" style="font-family: 'Assistant', sans-serif; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; box-sizing: border-box;">
@@ -3397,7 +3429,7 @@
                                     <span style="background-color: ${style.badge}; color: #ffffff; font-size: 11px; font-weight: 800; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">
                                         ${escapeHtml(genBadgeText)}
                                     </span>
-                                    <div style="flex: 1; font-size: 13px; font-weight: 800; color: ${style.title}; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;">
+                                    <div style="flex: 1; font-size: ${isUnknownName ? '12px' : '13px'}; font-weight: ${isUnknownName ? '600' : '800'}; font-style: ${isUnknownName ? 'italic' : 'normal'}; color: ${titleColor}; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;">
                                         ${formattedFlowName}
                                     </div>
                                     <button type="button" class="flow-info-btn" data-info-node-id="${escapeHtml(node.id)}" title="${isEn ? 'Full details' : 'פרטים מלאים'}" style="width: 22px; height: 22px; border-radius: 999px; background-color: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; line-height: 1;">
@@ -3440,7 +3472,7 @@
             });
 
             updateFlowExpandButtonLabel();
-            if (autoFit) {
+            if (autoFit || currentViewMode === "flow") {
                 fitFlowchartToViewport();
             } else {
                 applyFlowTransform();
@@ -4049,7 +4081,7 @@
 
             const headerTitle = isEn
                 ? "Family Yahrzeit Memorial Calendar"
-                : "לוח ימי זיכרון (יארצייט) — משפחת פירר";
+                : "לוח ימי זיכרון (יארצייט) - משפחת פירר";
             const headerSubtitle = isEn
                 ? "Arranged by the Hebrew calendar months • Lighting a memorial candle in loving memory"
                 : "מסודר לפי חודשי השנה העברית • לזכר יקירינו ז\"ל והי\"ד, תהא נשמתם צרורה בצרור החיים";
@@ -4170,9 +4202,9 @@
                     </div>
 
                     <!-- סרגל סינון מהיר לפי חודשי השנה העברית -->
-                    <div class="bg-slate-50 border-b border-slate-200 px-3 py-2.5 flex items-center gap-1.5 overflow-x-auto">
-                        <button type="button" onclick="setYahrzeitMonthFilter('all')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition cursor-pointer ${activeYahrzeitMonthFilter === 'all' ? 'bg-amber-900 text-white border-amber-950 shadow-2xs' : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-300'}">
-                            ${isEn ? 'All Months (12)' : 'כל חודשי השנה'}
+                    <div class="bg-slate-50 border-b border-slate-200 px-2.5 sm:px-3 py-2 flex flex-wrap items-center gap-1 sm:gap-1.5">
+                        <button type="button" onclick="setYahrzeitMonthFilter('all')" class="px-2 sm:px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-bold border transition cursor-pointer ${activeYahrzeitMonthFilter === 'all' ? 'bg-amber-900 text-white border-amber-950 shadow-2xs' : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-300'}">
+                            ${isEn ? 'All (12)' : 'הכל'}
                         </button>
                         ${HEBREW_MONTHS_META.map(m => {
                             const isSel = activeYahrzeitMonthFilter === m.key;
@@ -4180,9 +4212,9 @@
                             const cnt = countsByMonth[m.key] || 0;
                             const label = isEn ? m.nameEn : m.nameHe;
                             return `
-                                <button type="button" onclick="setYahrzeitMonthFilter('${m.key}')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition cursor-pointer flex items-center gap-1.5 ${isSel ? 'bg-amber-900 text-white border-amber-950 shadow-2xs' : (isCurr ? 'bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border-amber-400' : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-300')}">
+                                <button type="button" onclick="setYahrzeitMonthFilter('${m.key}')" class="px-1.5 sm:px-2 py-1 rounded-md text-[11px] sm:text-xs font-bold border transition cursor-pointer inline-flex items-center gap-1 ${isSel ? 'bg-amber-900 text-white border-amber-950 shadow-2xs' : (isCurr ? 'bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border-amber-400' : 'bg-white hover:bg-amber-50 text-slate-700 border-slate-300')}">
                                     <span>${escapeHtml(label)}</span>
-                                    <span class="px-1.5 py-0 rounded-full text-[11px] font-extrabold ${isSel ? 'bg-white text-amber-900' : (cnt > 0 ? 'bg-amber-200/80 text-amber-950' : 'bg-slate-100 text-slate-400')}">${cnt}</span>
+                                    <span class="px-1 py-0 rounded-full text-[10px] font-extrabold leading-tight ${isSel ? 'bg-white text-amber-900' : (cnt > 0 ? 'bg-amber-200/80 text-amber-950' : 'bg-slate-100 text-slate-400')}">${cnt}</span>
                                 </button>
                             `;
                         }).join("")}
@@ -4221,7 +4253,7 @@
             const docLang = isEn ? 'en' : 'he';
             const docDir = isEn ? 'ltr' : 'rtl';
             const docTitle = isEn ? 'Yahrzeit Memorial Calendar - Fuhrer Family' : 'לוח ימי זיכרון (יארצייט) - משפחת פירר';
-            const mainHeader = isEn ? 'Yahrzeit Memorial Calendar — Fuhrer Family' : 'לוח ימי זיכרון (יארצייט) — משפחת פירר';
+            const mainHeader = isEn ? 'Yahrzeit Memorial Calendar - Fuhrer Family' : 'לוח ימי זיכרון (יארצייט) - משפחת פירר';
 
             const monthsHtml = HEBREW_MONTHS_META.map(month => {
                 const mRecs = records.filter(r => r.monthKey === month.key).sort((a, b) => a.dayNum - b.dayNum);
@@ -4978,10 +5010,12 @@
 
             function buildPrintHtml(node) {
                 const hasChildren = node.children && node.children.length > 0;
+                const isUnknownName = isUnknownNameNode(node);
                 const badgeHtml = node.gen > 0 
                     ? `<span class="print-badge print-badge-gen-${node.gen}">${getHebrewGen(node.gen)}</span>` 
                     : '';
                 const titleClass = node.id === 'root' ? 'print-root-title' : 'print-node-title';
+                const unknownTitleStyle = isUnknownName ? ' style="font-weight: 500; font-style: italic; color: #64748b;"' : '';
                 const safePrintName = escapeHtml(getDisplayName(node));
                 const formattedPrintName = unboldMaidenNamesInHtml(
                     node.id === 'root'
@@ -4995,10 +5029,10 @@
 
                 let html = `
                     <div class="print-node-wrapper print-gen-${node.gen}">
-                        <div class="print-node-item">
+                        <div class="print-node-item"${isUnknownName ? ' style="border-style: dashed; background-color: #f8fafc;"' : ''}>
                             <div class="print-node-header">
                                 ${badgeHtml}
-                                <span class="${titleClass}">${formattedPrintName}</span>
+                                <span class="${titleClass}"${unknownTitleStyle}>${formattedPrintName}</span>
                             </div>
                             ${node.dates ? `<div class="print-node-meta">🗓️ ${formatDatesWithMemorialCandle(safePrintDates)}</div>` : ''}
                             ${node.location ? `<div class="print-node-meta">📍 ${safePrintLocation}</div>` : ''}
@@ -5058,245 +5092,6 @@
                             padding: 0;
                             direction: ${docDir};
                             background-color: #f1f5f9;
-                        }
-                        .preview-toolbar {
-                            position: sticky;
-                            top: 0;
-                            z-index: 100;
-                            background: #1e293b;
-                            color: #ffffff;
-                            padding: 10px 20px;
-                            display: flex;
-                            align-items: center;
-                            justify-content: space-between;
-                            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-                        }
-                        .preview-toolbar-title {
-                            font-size: 13pt;
-                            font-weight: 700;
-                            display: flex;
-                            align-items: center;
-                            gap: 8px;
-                        }
-                        .preview-toolbar-actions {
-                            display: flex;
-                            align-items: center;
-                            gap: 10px;
-                        }
-                        .btn-print-action {
-                            background: #10b981;
-                            color: #ffffff;
-                            border: none;
-                            border-radius: 6px;
-                            padding: 7px 16px;
-                            font-family: inherit;
-                            font-size: 11.5pt;
-                            font-weight: 700;
-                            cursor: pointer;
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 6px;
-                        }
-                        .btn-print-action:hover { background: #059669; }
-                        .btn-close-preview {
-                            background: #475569;
-                            color: #ffffff;
-                            border: none;
-                            border-radius: 6px;
-                            padding: 7px 14px;
-                            font-family: inherit;
-                            font-size: 11pt;
-                            font-weight: 600;
-                            cursor: pointer;
-                        }
-                        .btn-close-preview:hover { background: #334155; }
-                        .print-page-sheet {
-                            max-width: 820px;
-                            margin: 18px auto 32px auto;
-                            background: #ffffff;
-                            padding: 24px 28px;
-                            border-radius: 8px;
-                            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-                        }
-                        .print-main-header {
-                            border-bottom: 2px solid #881337;
-                            padding-bottom: 10px;
-                            margin-bottom: 16px;
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: flex-end;
-                        }
-                        .print-main-header h1 {
-                            margin: 0;
-                            font-size: 19pt;
-                            font-weight: 800;
-                            color: #881337;
-                        }
-                        .print-main-header .subtitle {
-                            font-size: 11.5pt;
-                            color: #475569;
-                            font-weight: 600;
-                            margin-top: 3px;
-                        }
-                        .print-main-header .date-stamp {
-                            font-size: 9.5pt;
-                            color: #64748b;
-                        }
-                        .print-node-wrapper {
-                            margin-bottom: 4px;
-                            position: relative;
-                        }
-                        .print-node-item {
-                            padding: 4px 8px;
-                            border-radius: 4px;
-                            border: 1px solid #e2e8f0;
-                            background: #ffffff;
-                            break-inside: avoid;
-                            page-break-inside: avoid;
-                        }
-                        .print-gen-0 > .print-node-item {
-                            background-color: #fff1f2 !important;
-                            border: 1px solid #fecdd3 !important;
-                            border-top: 3px solid #881337 !important;
-                            margin-bottom: 8px;
-                            -webkit-print-color-adjust: exact;
-                            print-color-adjust: exact;
-                        }
-                        .print-gen-1 > .print-node-item { border-${sideEdge}: 3.5px solid #2563eb !important; background-color: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-                        .print-gen-2 > .print-node-item { border-${sideEdge}: 3px solid #16a34a !important; }
-                        .print-gen-3 > .print-node-item { border-${sideEdge}: 3px solid #d97706 !important; }
-                        .print-gen-4 > .print-node-item { border-${sideEdge}: 2.5px solid #9333ea !important; }
-                        .print-gen-5 > .print-node-item { border-${sideEdge}: 2.5px solid #db2777 !important; }
-
-                        .print-node-header {
-                            display: flex;
-                            align-items: center;
-                            gap: 6px;
-                            flex-wrap: wrap;
-                        }
-                        .print-badge {
-                            font-size: 9pt;
-                            font-weight: 700;
-                            padding: 0 5px;
-                            border-radius: 3px;
-                            color: white;
-                            -webkit-print-color-adjust: exact;
-                            print-color-adjust: exact;
-                        }
-                        .print-badge-gen-1 { background-color: #2563eb !important; }
-                        .print-badge-gen-2 { background-color: #16a34a !important; }
-                        .print-badge-gen-3 { background-color: #d97706 !important; }
-                        .print-badge-gen-4 { background-color: #9333ea !important; }
-                        .print-badge-gen-5 { background-color: #db2777 !important; }
-
-                        .print-root-title {
-                            font-size: 13pt;
-                            font-weight: 800;
-                            color: #881337;
-                        }
-                        .print-node-title {
-                            font-size: 11.5pt;
-                            font-weight: 700;
-                            color: #0f172a;
-                        }
-                        .print-node-meta {
-                            font-size: 10pt;
-                            color: #475569;
-                            margin-top: 2px;
-                            line-height: 1.3;
-                        }
-                        .print-node-meta a {
-                            color: #1d4ed8;
-                            text-decoration: underline;
-                        }
-                        .print-tree-children {
-                            ${padEdge}: 16px;
-                            margin-top: 4px;
-                            border-${sideEdge}: 1.5px solid #cbd5e1;
-                        }
-                        @media print {
-                            .preview-toolbar { display: none !important; }
-                            body { background-color: #ffffff !important; margin: 0; padding: 0; }
-                            .print-page-sheet { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
-                            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-                            .print-node-item { break-inside: avoid; page-break-inside: avoid; }
-                        }
-                    </style>
-                </head>
-                <body>
-                    <div class="preview-toolbar">
-                        <div class="preview-toolbar-title">
-                            <span>📄</span>
-                            <span>${previewLabel}${branchTitle ? ` — ${branchTitle}` : ''}</span>
-                        </div>
-                        <div class="preview-toolbar-actions">
-                            <button type="button" class="btn-print-action" onclick="window.print()">${printBtnLabel}</button>
-                            <button type="button" class="btn-close-preview" onclick="window.close()">${closeBtnLabel}</button>
-                        </div>
-                    </div>
-                    <div class="print-page-sheet">
-                        <div class="print-main-header">
-                            <div>
-                                <h1>${mainHeaderHtml}</h1>
-                                ${branchTitle ? `<div class="subtitle">${branchTitle}</div>` : ''}
-                            </div>
-                            <div class="date-stamp">${generatedDateText}</div>
-                        </div>
-                        ${buildPrintHtml(dataToPrint)}
-                    </div>
-                </body>
-                </html>
-            `);
-            printWindow.document.close();
-        }
-
-        function openToldotPrintWindow() {
-            const isEn = currentLang === "en";
-            const now = new Date();
-            const printDateStr = now.toLocaleDateString(isEn ? 'en-GB' : 'he-IL', { year: 'numeric', month: '2-digit', day: '2-digit' });
-            const toldotContentHtml = buildToldotInnerHtml("");
-
-            const printWindow = openCenteredPopup(880, 720);
-            if (!printWindow) return;
-
-            const docLang = isEn ? 'en' : 'he';
-            const docDir = isEn ? 'ltr' : 'rtl';
-            const pageFooterText = isEn ? '"Page " counter(page) " of " counter(pages)' : '"עמוד " counter(page) " מתוך " counter(pages)';
-            const docTitle = isEn ? 'Lineage & History - Pinhas & Alte-Chana Fuhrer' : 'ייחוס ותולדות - פנחס ואלטה־חנה פירר';
-            const previewLabel = isEn ? 'Print Preview: Lineage & History' : 'תצוגה מקדימה להדפסה: ייחוס ותולדות';
-            const printBtnLabel = isEn ? '🖨️ Print / Save as PDF' : '🖨️ הדפס / שמור כ-PDF';
-            const closeBtnLabel = isEn ? '✕ Close' : '✕ סגור';
-            const mainHeaderHtml = isEn
-                ? 'Lineage &amp; History — Pinhas &amp; Alte-Chana <span style="font-weight: 400;">(Lipsker)</span> Fuhrer'
-                : 'ייחוס ותולדות — פנחס ואלטה־חנה <span style="font-weight: 400;">(ליפסקר)</span> פירר';
-            const subtitleText = isEn ? 'Rabbinic Lineage & Family Biography' : 'שושלת רבנית ותולדות המשפחה';
-            const generatedDateText = isEn ? `Generated on ${printDateStr}` : `הופק בתאריך ${printDateStr}`;
-
-            printWindow.document.write(`
-                <!DOCTYPE html>
-                <html lang="${docLang}" dir="${docDir}">
-                <head>
-                    <meta charset="UTF-8">
-                    <title>${docTitle}</title>
-                    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
-                    <style>
-                        @page {
-                            margin: 14mm 12mm 16mm 12mm;
-                            @bottom-center {
-                                content: ${pageFooterText};
-                                font-family: 'Assistant', Arial, sans-serif;
-                                font-size: 9pt;
-                                color: #64748b;
-                            }
-                        }
-                        body {
-                            font-family: 'Assistant', Arial, sans-serif;
-                            color: #1e293b;
-                            margin: 0;
-                            padding: 0;
-                            direction: ${docDir};
-                            background-color: #f1f5f9;
-                            line-height: 1.55;
                         }
                         .preview-toolbar {
                             position: sticky;
