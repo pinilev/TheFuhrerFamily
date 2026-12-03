@@ -1,18 +1,834 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
+<html lang="he" dir="rtl"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"[REDACTED_SECRET]\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwMjEwNzQ5ODI2ODgxMDQ4MjIzMyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2MzMjI2MWIxYjRiNThlYWNfaW5kZXguaHRtbC01NjEifSwiZXhwIjoxNzk2MzA3MzQxLCJpYXQiOjE3OTYzMDM3NDEsImFsZyI6IlJTMjU2In0.oHxTU_UBJdBhwW1Yqr0qyjw6pFCQIeXj0R3wg35gfxjpI6DaPyqrYR4skKWK6fSHBvCAd9prZCnimdGCNnmc2fCQ0Fqp_aPSEJmpb1PE2OBM0FtgOpxHlUnrbNThWQckhY4U8Y2b-ocURsA8-V1XeuyZIL2Gx6xS3rd9JZr3a3iRrZ8fd3PYVcxrfHSfJNo8ws7NyOWynjl_SqgjDE8PjZ_wIWgg3wSjT8beA4i0ms8VaMYFEkfd6goufZ2aKYhh1RX3XN1W07Fxe0LlUj6pNu8GmurklwcIBL99aYwH_KmO84lA7iw9CJ8cBq6kGaTTesa5nwIU8diU0B36Xb0iBQ","c_c32261b1b4b58eac_index.html-561")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>תולדות פנחס ואלטה־חנה פירר | עץ יוחסין ומפת נדודים</title>
+    <!-- Relevant Family Tree SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Ccircle cx='32' cy='24' r='14' fill='%2310b981'/%3E%3Ccircle cx='21' cy='30' r='10' fill='%23059669'/%3E%3Ccircle cx='43' cy='30' r='10' fill='%23059669'/%3E%3Ccircle cx='32' cy='18' r='9' fill='%2334d399'/%3E%3Cpath d='M29 34h6v18h-6z' fill='%23fbbf24'/%3E%3Cpath d='M22 52c3-3 17-3 20 0' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Heebo & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
     <!-- Leaflet CSS & JS for Interactive Migration Map -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
     <style>
         body {
             font-family: 'Heebo', 'Inter', sans-serif;
@@ -56,8 +872,103 @@
             animation-timing-function: linear;
             animation-fill-mode: forwards;
         }
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm 11mm 13mm 11mm;
+                @bottom-center {
+                    content: "עמוד " counter(page) " מתוך " counter(pages);
+                    font-family: 'Heebo', 'Inter', sans-serif;
+                    font-size: 7.5pt;
+                    color: #64748b;
+                }
+            }
+            html[lang="en"] @page {
+                @bottom-center {
+                    content: "Page " counter(page) " of " counter(pages);
+                }
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 8.5pt !important;
+                line-height: 1.32 !important;
+            }
+            header, footer, #backToTopBtn, #contactEmailModal, .no-print, .toggle-node-btn {
+                display: none !important;
+            }
+            #mainContent {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-only-header {
+                display: block !important;
+                padding-bottom: 4pt !important;
+                margin-bottom: 6pt !important;
+            }
+            .print-only-header h1 {
+                font-size: 13pt !important;
+                line-height: 1.2 !important;
+            }
+            .print-only-header p {
+                font-size: 8pt !important;
+                margin-top: 2pt !important;
+            }
+            #mainContent .space-y-6 > :not([hidden]) ~ :not([hidden]),
+            #mainContent .space-y-4 > :not([hidden]) ~ :not([hidden]),
+            #mainContent .space-y-2\.5 > :not([hidden]) ~ :not([hidden]),
+            #mainContent .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+                margin-top: 5pt !important;
+            }
+            #mainContent .p-6,
+            #mainContent .sm\:p-8,
+            #mainContent .sm\:p-7,
+            #mainContent .p-5,
+            #mainContent .sm\:p-5,
+            #mainContent .p-4,
+            #mainContent .p-3\.5,
+            #mainContent .p-3 {
+                padding: 5pt 7pt !important;
+            }
+            #mainContent h2 {
+                font-size: 10.5pt !important;
+                line-height: 1.25 !important;
+                margin-bottom: 2pt !important;
+            }
+            #mainContent h3 {
+                font-size: 9.2pt !important;
+                line-height: 1.25 !important;
+                margin-bottom: 2pt !important;
+            }
+            #mainContent p,
+            #mainContent li,
+            #mainContent div {
+                font-size: 8.5pt !important;
+                line-height: 1.32 !important;
+            }
+            #mainContent .text-xs,
+            #mainContent .sm\:text-xs {
+                font-size: 7.5pt !important;
+                line-height: 1.25 !important;
+            }
+            #mainContent .rounded-2xl,
+            #mainContent .rounded-xl {
+                border-radius: 5pt !important;
+                break-inside: avoid;
+            }
+            .shadow-2xs, .shadow-xs, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: #0f172a !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+        }
     </style>
-</head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-2{left:0.5rem}.left-5{left:1.25rem}.right-2\.5{right:0.625rem}.top-0{top:0px}.top-1\.5{top:0.375rem}.top-1\/2{top:50%}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-10{margin-top:2.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-4{height:1rem}.h-8{height:2rem}.h-2\.5{height:0.625rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-4{width:1rem}.w-44{width:11rem}.w-8{width:2rem}.w-full{width:100%}.w-5{width:1.25rem}.w-6{width:1.5rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.scroll-mt-32{scroll-margin-top:8rem}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-3\.5{gap:0.875rem}.gap-x-2{column-gap:0.5rem}.gap-y-1{row-gap:0.25rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-b-2{border-bottom-width:2px}.border-r-2{border-right-width:2px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300\/40{border-color:rgb(252 211 77 / 0.4)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-amber-300\/80{border-color:rgb(252 211 77 / 0.8)}.border-amber-400\/80{border-color:rgb(251 191 36 / 0.8)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-500\/70{border-color:rgb(100 116 139 / 0.7)}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-300\/80{border-color:rgb(110 231 183 / 0.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700\/90{background-color:rgb(51 65 85 / 0.9)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/40{background-color:rgb(30 41 59 / 0.4)}.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-slate-600\/90{background-color:rgb(71 85 105 / 0.9)}.bg-amber-100\/80{background-color:rgb(254 243 199 / 0.8)}.bg-amber-200\/80{background-color:rgb(253 230 138 / 0.8)}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-amber-50\/90{background-color:rgb(255 251 235 / 0.9)}.bg-emerald-100\/80{background-color:rgb(209 250 229 / 0.8)}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/90{background-color:rgb(236 253 245 / 0.9)}.bg-slate-50\/50{background-color:rgb(248 250 252 / 0.5)}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-50{--tw-gradient-from:#fffbeb var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 251 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-amber-400{--tw-gradient-to:rgb(251 191 36 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fbbf24 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-800{--tw-gradient-to:rgb(30 41 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1e293b var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-white{--tw-gradient-to:rgb(255 255 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #fff var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-950{--tw-gradient-to:#172554 var(--tw-gradient-to-position)}.to-yellow-400{--tw-gradient-to:#facc15 var(--tw-gradient-to-position)}.to-amber-50\/60{--tw-gradient-to:rgb(255 251 235 / 0.6) var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.pb-3{padding-bottom:0.75rem}.pl-7{padding-left:1.75rem}.pr-8{padding-right:2rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-emerald-950{--tw-text-opacity:1;color:rgb(2 44 34 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-emerald-500\/70{-webkit-text-decoration-color:rgb(16 185 129 / 0.7);text-decoration-color:rgb(16 185 129 / 0.7)}.placeholder-slate-300::placeholder{--tw-placeholder-opacity:1;color:rgb(203 213 225 / var(--tw-placeholder-opacity, 1))}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-500\/20{--tw-shadow-color:rgb(245 158 11 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.selection\:bg-blue-200 *::selection{--tw-bg-opacity:1;background-color:rgb(191 219 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900 *::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.selection\:bg-blue-200::selection{--tw-bg-opacity:1;background-color:rgb(191 219 254 / var(--tw-bg-opacity, 1))}.selection\:text-blue-900::selection{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/15:hover{background-color:rgb(255 255 255 / 0.15)}.hover\:bg-white\/20:hover{background-color:rgb(255 255 255 / 0.2)}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:from-amber-400:hover{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-yellow-300:hover{--tw-gradient-to:#fde047 var(--tw-gradient-to-position)}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.hover\:text-emerald-900:hover{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.hover\:decoration-emerald-700:hover{-webkit-text-decoration-color:#047857;text-decoration-color:#047857}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:text-slate-900:focus{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.focus\:placeholder-slate-400:focus::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184 / var(--tw-placeholder-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-400:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:w-56{width:14rem}.sm\:w-auto{width:auto}.sm\:gap-2{gap:0.5rem}.sm\:gap-3{gap:0.75rem}.sm\:p-3\.5{padding:0.875rem}.sm\:p-6{padding:1.5rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 1024px){.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:text-right{text-align:right}}</style></head>
 <body class="min-h-screen flex flex-col selection:bg-blue-200 selection:text-blue-900">
 
     <!-- Top Header & Navigation -->
@@ -67,17 +978,18 @@
                 <div>
                     <div class="flex items-center gap-2.5">
                         <span class="text-2xl sm:text-3xl">🌳</span>
-                        <h1 id="appMainTitle" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-amber-100">
-                            תולדות פנחס ואלטה־חנה פירר
-                        </h1>
+                        <h1 id="appMainTitle" class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-amber-100">תולדות פנחס ואלטה־חנה פירר</h1>
                     </div>
-                    <p id="appSubTitle" class="text-xs sm:text-sm text-slate-300 mt-1">
-                        עץ יוחסין, תולדות המשפחה, לוח ימי זיכרון ומפת נדודים (1904–2026)
-                    </p>
                 </div>
 
-                <!-- Developer Quick Action Bar (Jump to Footer & Download HTML) -->
+                <!-- Developer Quick Action Bar (Jump to Footer, Search & Download HTML) -->
                 <div class="flex flex-wrap items-center gap-2.5">
+                    <div id="topSearchContainer" class="relative w-44 sm:w-56">
+                        <input id="treeSearchInput" type="text" value="" placeholder="חיפוש בעץ היוחסין..." class="w-full pr-8 pl-7 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-slate-900 placeholder-slate-300 focus:placeholder-slate-400 border border-white/20 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 transition">
+                        <span class="absolute right-2.5 top-1.5 text-slate-300 pointer-events-none text-xs sm:text-sm">🔍</span>
+                        <button id="clearSearchBtn" type="button" title="נקה חיפוש" class="hidden absolute left-2 top-1/2 -translate-y-1/2 text-slate-300 hover:text-amber-300 text-xs font-bold cursor-pointer">✕</button>
+                    </div>
+
                     <button id="jumpToFooterBtn" class="px-4 py-2.5 rounded-xl bg-slate-700/90 hover:bg-slate-600 text-amber-100 font-extrabold text-xs sm:text-sm border border-amber-300/40 shadow-md transition cursor-pointer flex items-center gap-2">
                         <span>⬇️</span>
                         <span id="jumpToFooterText">קפיצה לפוטר</span>
@@ -89,22 +1001,17 @@
                     </button>
 
                     <!-- Language Toggle -->
-                    <button id="langToggleBtn" class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold border border-white/20 transition cursor-pointer">
-                        English
-                    </button>
+                    <button id="langToggleBtn" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium text-slate-200 border border-white/15 transition cursor-pointer">English</button>
                 </div>
             </div>
 
             <!-- Navigation Tabs & Branch Filter Bar -->
             <div class="mt-4 pt-3 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <nav class="flex flex-wrap gap-1.5 sm:gap-2" role="tablist">
-                    <button data-view="lineage" class="view-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white/10 hover:bg-white/20 text-slate-100">
-                        🏛️ <span data-i18n="tabLineage">ייחוס</span>
+                    <button data-view="history" class="view-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-amber-500 text-slate-950 shadow">
+                        📜 <span data-i18n="tabHistory">תולדות וייחוס</span>
                     </button>
-                    <button data-view="history" class="view-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white/10 hover:bg-white/20 text-slate-100">
-                        📜 <span data-i18n="tabHistory">תולדות המשפחה</span>
-                    </button>
-                    <button data-view="tree" class="view-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-amber-500 text-slate-950 shadow">
+                    <button data-view="tree" class="view-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white/10 hover:bg-white/20 text-slate-100">
                         🌿 <span data-i18n="tabTree">עץ יוחסין</span>
                     </button>
                     <button data-view="map" class="view-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-white/10 hover:bg-white/20 text-slate-100">
@@ -116,7 +1023,7 @@
                 </nav>
 
                 <!-- Global Branch Selector -->
-                <div id="globalFilterControls" class="flex flex-wrap items-center gap-2">
+                <div id="globalFilterControls" class="flex flex-wrap items-center gap-2" style="display: none;">
                     <label for="branchFilterSelect" class="text-xs text-slate-300 font-medium" data-i18n="showLabel">הצג את:</label>
                     <select id="branchFilterSelect" class="bg-slate-800/90 text-white text-xs sm:text-sm rounded-xl px-3 py-2 border border-slate-600 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
                         <option value="all">כל הענפים (פנחס ואלטה־חנה)</option>
@@ -134,29 +1041,33 @@
     </header>
 
     <!-- Main Content Area -->
-    <main id="mainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-        <!-- Dynamic Content Rendered Here -->
-    </main>
+    <main id="mainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"><!-- Dynamic Content Rendered Here --></main>
 
     <!-- Footer -->
     <footer id="appFooter" class="bg-slate-900 text-slate-400 py-6 px-4 mt-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div class="text-center lg:text-right">
                 <p class="font-semibold text-slate-200" id="footerTitle">ארכיון ותולדות משפחת פירר — צאצאי פנחס ואלטה־חנה פירר</p>
-                <p class="text-xs text-slate-400 mt-0.5" id="footerSub">נערך ונאסף לשימור מורשת המשפחה לדורות הבאים • נערך לאחרונה: דצמבר 2026</p>
+                <p class="text-xs text-slate-400 mt-0.5" id="footerSub">נערך לאחרונה: דצמבר 2026</p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                <!-- Export / Download Family Tree Bar -->
-                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700/90 shadow-inner">
-                    <span id="footerExportLabel" class="text-xs text-slate-300 font-medium px-1.5">📥 הורדת העץ:</span>
-                    <button id="downloadGedcomBtn" title="הורדת קובץ GEDCOM" class="px-2.5 py-1 rounded-full bg-slate-700/80 hover:bg-amber-500 hover:text-slate-950 text-slate-100 text-xs font-bold transition cursor-pointer">
+                <!-- Export / Download Family Tree Bar (Subtle with SVG Download Icon) -->
+                <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800/40 border border-slate-800/80 text-slate-400">
+                    <span id="footerExportIcon" title="הורדת נתוני העץ" class="inline-flex items-center justify-center text-slate-400 px-1" aria-label="הורדת נתוני העץ">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </span>
+                    <button id="downloadGedcomBtn" title="הורדת קובץ GEDCOM" class="px-2 py-0.5 rounded-full bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition cursor-pointer">
                         GEDCOM
                     </button>
-                    <button id="downloadJsonBtn" title="הורדת קובץ JSON" class="px-2.5 py-1 rounded-full bg-slate-700/80 hover:bg-blue-500 hover:text-white text-slate-100 text-xs font-bold transition cursor-pointer">
+                    <button id="downloadJsonBtn" title="הורדת קובץ JSON" class="px-2 py-0.5 rounded-full bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition cursor-pointer">
                         JSON
                     </button>
-                    <button id="downloadCsvBtn" title="הורדת קובץ CSV (Excel)" class="px-2.5 py-1 rounded-full bg-slate-700/80 hover:bg-emerald-500 hover:text-slate-950 text-slate-100 text-xs font-bold transition cursor-pointer">
+                    <button id="downloadCsvBtn" title="הורדת קובץ CSV (Excel)" class="px-2 py-0.5 rounded-full bg-transparent hover:bg-slate-800 text-slate-400 hover:text-slate-200 text-[11px] font-medium transition cursor-pointer">
                         CSV
                     </button>
                 </div>
@@ -199,11 +1110,11 @@
                     </button>
                     <span dir="ltr" class="font-mono font-bold text-slate-800 text-sm">pinilev@gmail.com</span>
                 </div>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=pinilev@gmail.com&su=%D7%AA%D7%95%D7%9C%D7%93%D7%95%D7%AA%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%20%D7%A4%D7%99%D7%A8%D7%A8" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pinilev@gmail.com&amp;su=%D7%AA%D7%95%D7%9C%D7%93%D7%95%D7%AA%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%20%D7%A4%D7%99%D7%A8%D7%A8" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
                     <span>🌐</span>
                     <span id="openGmailText">פתיחה ב-Gmail בדפדפן</span>
                 </a>
-                <a href="mailto:pinilev@gmail.com?subject=תולדות%20משפחת%20פירר" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition border border-slate-200">
+                <a href="mailto:pinilev@gmail.com?subject=תולדות%20משפחת%20פירר" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition border border-slate-200" target="_blank" rel="noopener noreferrer">
                     <span>📨</span>
                     <span id="openMailClientText">פתיחה בתוכנת הדואר במכשיר</span>
                 </a>
@@ -4806,6 +5717,7 @@
             view: 'tree',
             selectedBranch: 'all',
             searchQuery: '',
+            activeSearchMatchIdx: 0,
             mapBranch: 'all',
             mapStepIndex: 0,
             isPlayingRoute: false,
@@ -5537,7 +6449,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                             <div class="flex items-center gap-3">
                                 <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-100/80 text-emerald-900 border border-emerald-300/80 shrink-0 text-xl">
-                                    🏛️
+                                    📖
                                 </span>
                                 <div>
                                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -5582,13 +6494,10 @@
 
                     <!-- Siblings of Pinchas Fuhrer (Children of Shmuel & Miriam Fuhrer) -->
                     <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200">
-                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1 flex items-center gap-2">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4 flex items-center gap-2">
                             <span>👨‍👩‍👧‍👦</span>
                             <span>${isHe ? 'ילדי שמואל ומרים פירר (אחיו ואחיותיו של פנחס)' : 'Children of Shmuel & Miriam Fuhrer (Siblings of Pinchas)'}</span>
                         </h3>
-                        <p class="text-xs text-slate-500 mb-4">
-                            ${isHe ? 'ענפי המשפחה המורחבת של דור ההורים מגליציה' : 'Extended family branches from Galicia'}
-                        </p>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -5597,9 +6506,6 @@
 
                             <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-300">
                                 <span class="font-extrabold text-slate-900">2. פנחס פירר</span> <span class="text-slate-600 text-xs">(1882–1966)</span>
-                                <p class="text-xs text-amber-950 mt-0.5 font-medium">
-                                    ${isHe ? 'אבי המשפחה — נישא לאלטה־חנה <span class="font-normal text-slate-600">(לבית ליפסקר)</span> (1883–1970)' : 'Our Patriarch — married Alta-Chana <span class="font-normal text-slate-600">(née Lipsker)</span> (1883–1970)'}
-                                </p>
                             </div>
 
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -5614,7 +6520,7 @@
                                 <p class="text-xs text-slate-600 mt-1">ילדיהם: שמואל, איזי.</p>
                             </div>
 
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 md:col-span-2">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                 <span class="font-extrabold text-slate-900">5. זלְקֶע־אשר פירר</span> <span class="text-slate-500 text-xs">(1887 – 21.4.1973, י"ט בניסן תשל"ג)</span>
                                 <p class="text-xs text-slate-700 mt-1 leading-relaxed">
                                     במלחה"ע ה־2 נמלט מגליציה יחד עם אשתו ושתי בנותיו אל סיביר, שרד את המלחמה, ולאחריה עלה לארץ ישראל ויצר קשר עם המשפחה בכפר פינס. בנותיו: <strong>פרידה</strong> (נפטרה 1991, אשת משה קרמר; ילדיהם: אורי ומיכל) ו<strong>רלה</strong> (אשת הנרי זילברברג; ילדיהם: אילנה ויורם).
@@ -5623,14 +6529,13 @@
 
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                 <span class="font-extrabold text-slate-900">6. אפרים פירר</span> <span class="text-slate-500 text-xs">(1895–1943)</span> &amp; <span class="font-bold text-slate-800">שרה</span> <span class="text-slate-500 text-xs">(1897–1943)</span>
-                                <p class="text-xs text-slate-600 mt-1">
-                                    נספו בשואה הי"ד עם בניהם: שמואל (1925–1943), נחמיה (1925–1943), אריאל (1937–1943).
+                                <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                                    נספו בשואה עם בניהם: שמואל (1925–1943), נחמיה (1925–1943), אריאל (1937–1943).
                                 </p>
                             </div>
 
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                                 <span class="font-extrabold text-slate-900">7. איטה פירר</span> <span class="text-slate-500 text-xs">(1900–1943)</span>
-                                <p class="text-xs text-slate-600 mt-1">נספתה בשואה הי"ד.</p>
                             </div>
                         </div>
                     </div>
@@ -5638,14 +6543,49 @@
             `;
         }
 
-        // --- VIEW A: FAMILY HISTORY ---
+        // --- VIEW A: FAMILY HISTORY & LINEAGE (COMBINED) ---
         function renderHistoryView() {
             const isHe = state.lang === 'he';
+            const printDateStr = new Date().toLocaleDateString(isHe ? 'he-IL' : 'en-US', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
             const wikiLink = (title, label) =>
                 `<a href="https://he.wikipedia.org/wiki/${encodeURIComponent(title)}" target="_blank" rel="noopener noreferrer" title="ערך בוויקיפדיה: ${title}" class="text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-1.5 py-0.5 rounded-md transition">${label}</a>`;
             return `
                 <div class="max-w-4xl mx-auto space-y-6">
-                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <!-- Print-only Title Header -->
+                    <div class="print-only-header hidden border-b-2 border-slate-800 pb-3 mb-4">
+                        <h1 class="text-2xl font-extrabold text-slate-900">
+                            ${isHe ? 'תולדות וייחוס משפחת פנחס ואלטה־חנה פירר' : 'History & Lineage of the Pinchas & Alta-Chana Fuhrer Family'}
+                        </h1>
+                        <p class="text-xs text-slate-600 font-medium mt-1">
+                            ${isHe ? `מעודכן לדצמבר 2026 • תאריך הדפסה: ${printDateStr}` : `Updated: December 2026 • Printed on: ${printDateStr}`}
+                        </p>
+                    </div>
+
+                    <!-- Quick Section Jump Bar & Clean Print Button -->
+                    <div class="no-print bg-white rounded-2xl p-3 sm:p-4 shadow-xs border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                            <a href="#familyStorySection" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold border border-amber-300 transition">
+                                📜 ${isHe ? 'סיפור המשפחה' : 'Family Story'}
+                            </a>
+                            <a href="#rabbinicLineageSection" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold border border-emerald-300 transition">
+                                📖 ${isHe ? 'שלשלת הייחוס והשורשים' : 'Rabbinic Lineage & Roots'}
+                            </a>
+                        </div>
+                        <button id="printHistoryBtn" type="button" title="${isHe ? 'הדפסה / שמירה כ־PDF' : 'Print / Save PDF'}" aria-label="${isHe ? 'הדפסה / שמירה כ־PDF' : 'Print / Save PDF'}" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-slate-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 6 2 18 2 18 9" />
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                                <rect x="6" y="14" width="12" height="8" />
+                            </svg>
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-600/90 text-slate-100 border border-slate-500/70 text-[10px] font-extrabold tracking-wider leading-none">PDF</span>
+                        </button>
+                    </div>
+
+                    <div id="familyStorySection" class="scroll-mt-32 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
                         <div class="flex items-center gap-3 mb-4">
                             <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-100/80 text-amber-900 border border-amber-300/80 shrink-0" aria-hidden="true">
                                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -5693,15 +6633,15 @@
                                 </h3>
                                 <p>
                                     ${isHe
-                                        ? "הודות לראיית הנולד של ההורים ובעזרת הצאצאים מנחם־מנדל וליזה שהקדימו לעלות ארצה (1933), עזבו פנחס, אלטה־חנה ושלושת ילדיהם הצעירים שהיו מתחת לגיל 18 (רחל, שמואל וישעיהו) את קלן במרץ 1936 וכך ניצלו חייהם. את ה\"סרטיפיקט\" (רישיון העלייה הבריטי) השיגו כך: מנחם־מנדל השתדל אצל משה שפירא (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), ובכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית (\"בעלי הון\"), נרשמו בתם ליזה ובעלה משה פיטובסקי הכהן כערבים וכמבקשי הרישיון (כשותפים במסעדה מפורסמת בירושלים). במהלך מלחה\"ע ה-2 ולאחריה נהג פנחס לומר ביידיש: <em>\"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה\"</em> (אלמלא מנדל, היינו מתים מיתה משונה)."
-                                        : "Thanks to their parents' foresight and the help of their children Menachem-Mendel and Liza who had already made Aliyah (1933), Pinchas, Alta-Chana, and their three youngest children under 18 (Rachel, Shmuel, and Yeshayahu) left Cologne in March 1936 and thus saved their lives. Menachem-Mendel appealed to Moshe Shapira at the Jewish Agency, while Liza and her husband Moshe Pitovsky HaCohen registered as financial guarantors ('capitalists' as partners in a Jerusalem restaurant). During and after WWII, Pinchas would say in Yiddish: <em>\"Ven nisht Mendel, voltn mir gehat a mise meshune\"</em> (Were it not for Mendel, we would have met an unnatural death)."}
+                                        ? "הודות לראיית הנולד של ההורים ובעזרת הצאצאים מנחם־מנדל וליזה שהקדימו לעלות ארצה (1933), עזבו פנחס, אלטה־חנה ושלושת ילדיהם הצעירים שהיו מתחת לגיל 18 (רחל, שמואל וישעיהו) את קלן במרץ 1936 וכך ניצלו חייהם. את ה\"סרטיפיקט\" (רישיון העלייה הבריטי) השיגו כך: מנחם־מנדל השתדל אצל משה שפירא (אז נציג הפועל המזרחי בסוכנות היהודית ולימים שר הפנים), ובכדי לעמוד בדרישת הבריטים להוכחת יכולת כלכלית (\"בעלי הון\"), נרשמו בתם ליזה ובעלה משה פיטובסקי כערבים וכמבקשי הרישיון (כשותפים במסעדה מפורסמת בירושלים). במהלך מלחה\"ע ה-2 ולאחריה נהג פנחס לומר ביידיש: <em>\"ווען נישט מענדל, וואָלטן מיר געהאַט אַ מיתה משונה\"</em> (אלמלא מנדל, היינו מתים מיתה משונה)."
+                                        : "Thanks to their parents' foresight and the help of their children Menachem-Mendel and Liza who had already made Aliyah (1933), Pinchas, Alta-Chana, and their three youngest children under 18 (Rachel, Shmuel, and Yeshayahu) left Cologne in March 1936 and thus saved their lives. Menachem-Mendel appealed to Moshe Shapira at the Jewish Agency, while Liza and her husband Moshe Pitovsky registered as financial guarantors ('capitalists' as partners in a Jerusalem restaurant). During and after WWII, Pinchas would say in Yiddish: <em>\"Ven nisht Mendel, voltn mir gehat a mise meshune\"</em> (Were it not for Mendel, we would have met an unnatural death)."}
                                 </p>
                             </div>
 
                             <p>
                                 ${isHe
-                                    ? "בארץ ישראל התיישבו פנחס ואלטה־חנה תחילה ב<strong>כפר פינס</strong> לצד בנם מנחם־מנדל, ובשנת 1940 עברו ל<strong>ירושלים</strong>. זכו לראות נכדים ונינים. פנחס נפטר בירושלים בט' בשבט תשכ\"ו (30.1.1966) ונטמן בהר המנוחות. אחרי מותו של פנחס חזרה אלטה־חנה ל<strong>כפר פינס</strong>, נפטרה שם בכ\"ו בתשרי תשל\"א (26.10.1970) ונטמנה בהר המנוחות שבירושלים. כיום מונה משפחת פירר המורחבת מאות צאצאים בישראל ובארה\"ב."
-                                    : "In Eretz Israel, Pinchas and Alta-Chana initially settled in <strong>Kfar Pines</strong> alongside their son Menachem-Mendel, and in 1940 moved to <strong>Jerusalem</strong>. They lived to see grandchildren and great-grandchildren. Pinchas passed away in Jerusalem on Jan 30, 1966 (9 Shevat 5726) and was laid to rest at Har HaMenuchot. After Pinchas's passing, Alta-Chana returned to <strong>Kfar Pines</strong>, passed away there on Oct 26, 1970 (26 Tishrei 5731), and was laid to rest at Har HaMenuchot in Jerusalem. Today, the extended Fuhrer family numbers hundreds of descendants in Israel and the USA."}
+                                    ? `סבה (אבי־אמה), <strong>ר' מנחם־מנדל פרידמן מצאנז</strong> (~1840–1903), עלה לארץ ישראל בסביבות שנת 1890 ונטמן בצפת. מנחם־מנדל פירר נהג לציין שלפיכך ילדיו שלו והדור שלהם שנולדו בארץ, הם כבר "דור חמישי בארץ ישראל".`
+                                    : `Her maternal grandfather, <strong>R' Menachem-Mendel Friedman of Sanz</strong> (~1840–1903), immigrated to Eretz Israel around 1890 and was buried in Safed. Menachem-Mendel Fuhrer would note that his children and their generation born in the land were already the "fifth generation in Eretz Israel".`}
                             </p>
                         </div>
                     </div>
@@ -5710,7 +6650,7 @@
                     <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
                         <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2 flex items-center gap-2">
                             <span>🌿</span>
-                            <span>${isHe ? 'משפחתה של אלטה־חנה <span class="font-normal text-slate-600">(לבית ליפסקר ופרידמן)</span> — "דור חמישי בארץ ישראל"' : 'Alta-Chana\'s Family <span class="font-normal text-slate-600">(Lipsker & Friedman)</span> — "Fifth Generation in Eretz Israel"'}</span>
+                            <span>${isHe ? 'משפחתה של אלטה־חנה <span class="font-normal text-slate-600">(לבית ליפסקר ופרידמן)</span>' : 'Alta-Chana\'s Family <span class="font-normal text-slate-600">(Lipsker & Friedman)</span>'}</span>
                         </h3>
                         <div class="space-y-2.5 text-sm sm:text-base text-slate-700 leading-relaxed">
                             <p>
@@ -5723,12 +6663,12 @@
                                     ? `סבה (אבי־אמה), <strong>ר' מנחם־מנדל פרידמן מצאנז</strong> (~1840–1903), עלה לארץ ישראל בסביבות שנת 1890 ונטמן בצפת. מנחם־מנדל פירר נהג לציין שלפיכך ילדיו שלו והדור שלהם שנולדו בארץ, הם כבר <strong>"דור חמישי בארץ ישראל"</strong>.`
                                     : `Her maternal grandfather, <strong>R' Menachem-Mendel Friedman of Sanz</strong> (~1840–1903), immigrated to Eretz Israel around 1890 and was buried in Safed. Menachem-Mendel Fuhrer would note that his children and their generation born in the land were already the <strong>"fifth generation in Eretz Israel"</strong>.`}
                             </p>
-                            <p class="text-xs sm:text-sm text-slate-600 pt-1">
-                                ${isHe
-                                    ? `בקלן נמנו פנחס ואלטה־חנה על הקהילה האורתודוקסית העצמאית "עדת ישורון" בראשות הרב ד"ר ${wikiLink('דוד קרליבך', 'דוד קרליבך')}, ובעלייתם לארץ נעזרו בהשתדלותו של ${wikiLink('משה שפירא', 'חיים משה שפירא')} בסוכנות היהודית.`
-                                    : `In Cologne, Pinchas and Alta-Chana belonged to the independent Orthodox congregation "Adass Jeshurun" led by Rabbi Dr. ${wikiLink('דוד קרליבך', 'David Carlebach')}, and for their Aliyah were assisted by ${wikiLink('משה שפירא', 'Chaim Moshe Shapira')} at the Jewish Agency.`}
-                            </p>
                         </div>
+                    </div>
+
+                    <!-- Combined Rabbinic Lineage & Siblings Section -->
+                    <div id="rabbinicLineageSection" class="scroll-mt-32 space-y-6 pt-2">
+                        ${renderLineageView()}
                     </div>
                 </div>
             `;
@@ -5747,80 +6687,153 @@
 
         function renderDescendantNode(node, level = 0) {
             const isHe = state.lang === 'he';
+            const q = state.searchQuery.trim().toLowerCase();
             const totalDesc = countDescendants(node);
             const hasChildren = totalDesc > 0;
-            const isExpanded = state.expandedNodes.has(node.id) || Boolean(state.searchQuery.trim());
+            const isExpanded = state.expandedNodes.has(node.id) || Boolean(q);
+            const isSelfMatch = q ? nodeSelfMatchesSearch(node, q) : false;
 
-            const bgClass = level % 2 === 0
-                ? 'bg-white border-slate-200/90'
-                : 'bg-slate-50/80 border-slate-200/90';
+            const bgClass = isSelfMatch
+                ? 'bg-amber-50/95 border-amber-400 ring-2 ring-amber-300/80 shadow-sm search-match-card'
+                : level % 2 === 0
+                    ? 'bg-white border-slate-200/90'
+                    : 'bg-slate-50/80 border-slate-200/90';
 
             return `
                 <div class="rounded-xl border ${bgClass} p-3 sm:p-3.5 transition">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div class="space-y-0.5">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
                             <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
-                                <span class="font-extrabold text-slate-900">${node.name}</span>
-                                ${node.datesText ? `<span class="text-slate-600 font-medium">(${node.datesText})</span>` : ''}
+                                ${isSelfMatch ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold">🎯 ${isHe ? 'תוצאה' : 'Match'}</span>` : ''}
+                                <span class="font-extrabold text-slate-900">${highlightSearchText(node.name, state.searchQuery)}</span>
+                                ${node.datesText ? `<span class="text-slate-600 font-medium">(${highlightSearchText(node.datesText, state.searchQuery)})</span>` : ''}
                                 ${!node.datesText && (node.birtDate || node.deatDate) ? `
                                     <span class="text-slate-600 font-medium">
-                                        (${node.birtDate ? node.birtDate : ''}${node.deatDate ? ' – ' + node.deatDate : ''})
+                                        (${node.birtDate ? highlightSearchText(node.birtDate, state.searchQuery) : ''}${node.deatDate ? ' – ' + highlightSearchText(node.deatDate, state.searchQuery) : ''})
                                     </span>
                                 ` : ''}
                             </div>
 
-                            ${node.marriages.map(m => {
-                                const spouseLabel = m.spouseSex === 'F'
-                                    ? (isHe ? 'בת זוג:' : 'Wife:')
-                                    : m.spouseSex === 'M'
-                                        ? (isHe ? 'בן זוג:' : 'Husband:')
-                                        : (isHe ? 'בן/בת זוג:' : 'Spouse:');
-                                return m.spouseName ? `
-                                    <div class="text-xs sm:text-sm text-slate-700 flex flex-wrap items-center gap-1.5">
-                                        <span>💍</span>
-                                        <span>${spouseLabel} <strong class="text-slate-900">${m.spouseName}</strong></span>
-                                        ${m.spouseDates ? `<span class="text-slate-600 font-medium">(${m.spouseDates})</span>` : ''}
-                                        ${m.marrDate ? `<span class="text-slate-500">(${isHe ? 'נישואין:' : 'm.'} ${m.marrDate})</span>` : ''}
-                                    </div>
-                                ` : '';
-                            }).join('')}
-
-                            ${node.route ? `
-                                <div class="text-xs text-slate-600 font-medium mt-0.5 flex flex-wrap items-center gap-2">
-                                    <span>📍 ${node.mapUrl
-                                        ? node.route.replace('הר המלך', `<a href="${node.mapUrl}" target="_blank" rel="noopener noreferrer" title="${isHe ? 'פתיחה בגוגל מפות' : 'Open in Google Maps'}" class="underline decoration-slate-400 hover:decoration-slate-700 hover:text-slate-900 font-bold transition">הר המלך</a>`)
-                                        : node.route}</span>
-                                </div>
+                            ${hasChildren ? `
+                                <button data-toggle-node="${node.id}" class="toggle-node-btn shrink-0 px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-400/80 text-xs sm:text-sm font-extrabold shadow-xs transition cursor-pointer">
+                                    ${isExpanded ? (isHe ? '▾ הסתר צאצאים' : '▾ Hide') : (isHe ? `▸ הצג צאצאים (${totalDesc})` : `▸ Show (${totalDesc})`)}
+                                </button>
                             ` : ''}
                         </div>
 
-                        ${hasChildren ? `
-                            <button data-toggle-node="${node.id}" class="toggle-node-btn shrink-0 px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold shadow-2xs transition cursor-pointer">
-                                ${isExpanded ? (isHe ? '▾ הסתר צאצאים' : '▾ Hide') : (isHe ? `▸ הצג צאצאים (${totalDesc})` : `▸ Show (${totalDesc})`)}
-                            </button>
+                        ${node.marriages.map(m => {
+                            const spouseLabel = m.spouseSex === 'F'
+                                ? (isHe ? 'בת זוג:' : 'Wife:')
+                                : m.spouseSex === 'M'
+                                    ? (isHe ? 'בן זוג:' : 'Husband:')
+                                    : (isHe ? 'בן/בת זוג:' : 'Spouse:');
+                            return m.spouseName ? `
+                                <div class="text-xs sm:text-sm text-slate-700 flex flex-wrap items-center gap-1.5">
+                                    <span>💍</span>
+                                    <span>${spouseLabel} <strong class="text-slate-900">${highlightSearchText(m.spouseName, state.searchQuery)}</strong></span>
+                                    ${m.spouseDates ? `<span class="text-slate-600 font-medium">(${highlightSearchText(m.spouseDates, state.searchQuery)})</span>` : ''}
+                                    ${m.marrDate ? `<span class="text-slate-500">(${isHe ? 'נישואין:' : 'm.'} ${highlightSearchText(m.marrDate, state.searchQuery)})</span>` : ''}
+                                </div>
+                            ` : '';
+                        }).join('')}
+
+                        ${node.route ? `
+                            <div class="text-xs text-slate-600 font-medium mt-0.5 flex flex-wrap items-center gap-2">
+                                <span>📍 ${node.mapUrl
+                                    ? highlightSearchText(node.route, state.searchQuery).replace('הר המלך', `<a href="${node.mapUrl}" target="_blank" rel="noopener noreferrer" title="${isHe ? 'פתיחה בגוגל מפות' : 'Open in Google Maps'}" class="underline decoration-slate-400 hover:decoration-slate-700 hover:text-slate-900 font-bold transition">הר המלך</a>`)
+                                    : highlightSearchText(node.route, state.searchQuery)}</span>
+                            </div>
                         ` : ''}
                     </div>
 
                     ${hasChildren && isExpanded ? `
                         <div class="mt-2.5 pt-2.5 border-t border-slate-200/80 pr-3 sm:pr-4 border-r-2 border-r-blue-300 space-y-2">
-                            ${node.marriages.map(m => m.children.map(child => renderDescendantNode(child, level + 1)).join('')).join('')}
+                            ${node.marriages.map(m => m.children
+                                .filter(child => !q || nodeMatchesSearch(child, q))
+                                .map(child => renderDescendantNode(child, level + 1))
+                                .join('')).join('')}
                         </div>
                     ` : ''}
                 </div>
             `;
         }
 
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function highlightSearchText(htmlOrText, query) {
+            const q = (query || '').trim();
+            if (!q || !htmlOrText) return htmlOrText;
+            const pattern = new RegExp(`(${escapeRegExp(q)})`, 'gi');
+            return String(htmlOrText)
+                .split(/(<[^>]+>)/g)
+                .map(part => part.startsWith('<') ? part : part.replace(pattern, '<mark class="bg-amber-300/90 text-slate-950 px-1 rounded-xs font-extrabold">$1</mark>'))
+                .join('');
+        }
+
+        function nodeSelfMatchesSearch(node, q) {
+            if (!q) return false;
+            const ownFields = [
+                node.name,
+                node.birtDate,
+                node.birtPlac,
+                node.deatDate,
+                node.deatPlac,
+                node.route,
+                node.datesText,
+                ...(node.extraNotes || []),
+                ...node.marriages.map(m => `${m.spouseName} ${m.spouseDates} ${m.marrDate}`)
+            ].join(' ').replace(/<[^>]+>/g, '').toLowerCase();
+            return ownFields.includes(q);
+        }
+
         function nodeMatchesSearch(node, q) {
             if (!q) return true;
-            const blob = JSON.stringify(node).toLowerCase();
-            return blob.includes(q);
+            if (nodeSelfMatchesSearch(node, q)) return true;
+            for (const m of node.marriages) {
+                for (const child of m.children) {
+                    if (nodeMatchesSearch(child, q)) return true;
+                }
+            }
+            return false;
+        }
+
+        function countSelfMatchesInTree(node, q) {
+            if (!q) return 0;
+            let total = nodeSelfMatchesSearch(node, q) ? 1 : 0;
+            for (const m of node.marriages) {
+                for (const child of m.children) {
+                    total += countSelfMatchesInTree(child, q);
+                }
+            }
+            return total;
+        }
+
+        function scrollToActiveSearchMatch(idx = 0) {
+            const matches = Array.from(document.querySelectorAll('.search-match-card'));
+            if (!matches.length) return;
+            const safeIdx = ((idx % matches.length) + matches.length) % matches.length;
+            state.activeSearchMatchIdx = safeIdx;
+            matches.forEach((el, i) => {
+                if (i === safeIdx) {
+                    el.classList.add('ring-4', 'ring-blue-500');
+                } else {
+                    el.classList.remove('ring-4', 'ring-blue-500');
+                }
+            });
+            const counterEl = document.getElementById('searchMatchCounter');
+            if (counterEl) {
+                counterEl.textContent = state.lang === 'he'
+                    ? `תוצאה ${safeIdx + 1} מתוך ${matches.length}`
+                    : `Match ${safeIdx + 1} of ${matches.length}`;
+            }
+            matches[safeIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function renderTreeView() {
             const isHe = state.lang === 'he';
             const q = state.searchQuery.trim().toLowerCase();
-
-            const pinchMeta = getPersonMeta('@I491@');
 
             const branchTrees = BRANCH_DEFS
                 .filter(b => state.selectedBranch === 'all' || state.selectedBranch === b.id)
@@ -5830,88 +6843,112 @@
                 }))
                 .filter(b => b.tree && nodeMatchesSearch(b.tree, q));
 
+            const rootsText = `${getPersonDisplayName('@I491@')} ${getPersonDisplayName('@I492@')} פנחס אלטה־חנה ליפסקר צאנז דוקלה כפר פינס ירושלים הר המנוחות 1882 1883 1904 1936 1966 1970`.toLowerCase();
+
+            const showRootsCard = !q || rootsText.includes(q);
+
+            const totalMatches = q
+                ? (showRootsCard ? 1 : 0) +
+                  branchTrees.reduce((acc, b) => acc + countSelfMatchesInTree(b.tree, q), 0)
+                : 0;
+
+            const activeBranchObj = BRANCH_DEFS.find(b => b.id === state.selectedBranch);
+            const printTreeLabel = state.selectedBranch === 'all'
+                ? (isHe ? 'הדפסת כל העץ (PDF)' : 'Print Full Tree (PDF)')
+                : (isHe ? 'הדפסת ענף זה (PDF)' : 'Print This Branch (PDF)');
+
             return `
                 <div class="space-y-6">
-                    <!-- Search & Controls Bar -->
-                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                        <div class="relative flex-1 max-w-md">
-                            <input id="treeSearchInput" type="text" value="${state.searchQuery.replace(/"/g, '&quot;')}"
-                                placeholder="${isHe ? 'חיפוש לפי שם, מקום מגורים או שנה...' : 'Search by name, place, or year...'}"
-                                class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <span class="absolute right-3 top-2.5 text-slate-400">🔍</span>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <button id="expandAllTreeBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold border border-slate-300 transition cursor-pointer">
-                                ${isHe ? 'פתח הכל' : 'Expand All'}
-                            </button>
-                            <button id="collapseAllTreeBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold border border-slate-300 transition cursor-pointer">
-                                ${isHe ? 'כווץ דורות' : 'Collapse'}
-                            </button>
-                        </div>
+                    <!-- Print-only Title Header -->
+                    <div class="print-only-header hidden border-b-2 border-slate-800 pb-3 mb-4">
+                        <h1 class="text-2xl font-extrabold text-slate-900">
+                            ${isHe ? 'עץ יוחסין — משפחת פנחס ואלטה־חנה פירר' : 'Family Tree — Pinchas & Alta-Chana Fuhrer'}
+                        </h1>
+                        <p class="text-sm font-bold text-slate-700 mt-1">
+                            ${activeBranchObj
+                                ? (isHe ? `ענף נבחר: ${activeBranchObj.title}` : `Selected Branch: ${activeBranchObj.title}`)
+                                : (isHe ? 'כל ענפי המשפחה (7 הענפים)' : 'All Family Branches (7 Branches)')}
+                        </p>
                     </div>
 
-                    <!-- Generation -1: Grandparents (Ancestors from GEDCOM @I1@-@I4@) -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold mb-1">
-                                ${isHe ? "דור ההורים (מצד פנחס)" : "Parents of Pinchas"}
-                            </span>
-                            <h3 class="font-extrabold text-slate-900 text-base">
-                                ${getPersonDisplayName('@I1@', { html: true })} & ${getPersonDisplayName('@I2@', { html: true })}
-                            </h3>
-                            <p class="text-xs text-slate-600 mt-1">
-                                שמואל: ~1860 – 7.12.1911 (ט"ז בכסלו תרע"ב) | מרים: ~1862 – 9.10.1935 (י"ב בתשרי תרצ"ו)
-                            </p>
-                            <p class="text-xs text-slate-500 mt-1">${pinchMeta.extraNotes[2] || ''}</p>
-                        </div>
-
-                        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-bold mb-1">
-                                ${isHe ? "דור ההורים (מצד אלטה־חנה)" : "Parents of Alta-Chana"}
-                            </span>
-                            <h3 class="font-extrabold text-slate-900 text-base">
-                                ${getPersonDisplayName('@I3@', { html: true })} & ${getPersonDisplayName('@I4@', { html: true })}
-                            </h3>
-                            <p class="text-xs text-slate-600 mt-1">
-                                בנימין־זאב: ~1860 – 27.3.1945 (י"ג בניסן תש"ה) | דינה: 1862 – 16.11.1942 (ז' בכסלו תש"ג)
-                            </p>
-                            <p class="text-xs text-slate-500 mt-1">עלו מדוקלה לארץ ישראל בשנת 1937 • נטמנו בהר הזיתים, ירושלים</p>
-                        </div>
+                    <!-- Clean Print Action Bar for Tree (Full Tree or Selected Branch) -->
+                    <div class="no-print flex flex-wrap items-center justify-end gap-2">
+                        <button id="printTreeBtn" type="button" title="${printTreeLabel}" aria-label="${printTreeLabel}" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white shadow-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-slate-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 6 2 18 2 18 9" />
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                                <rect x="6" y="14" width="12" height="8" />
+                            </svg>
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-600/90 text-slate-100 border border-slate-500/70 text-[10px] font-extrabold tracking-wider leading-none">PDF</span>
+                        </button>
                     </div>
+
+                    ${q ? `
+                        <!-- Search Results Navigation Bar (shown only during active search) -->
+                        <div class="no-print bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-800">
+                                <span>🔍</span>
+                                <span id="searchMatchCounter">
+                                    ${totalMatches > 0
+                                        ? (isHe ? `נמצאו ${totalMatches} תוצאות` : `${totalMatches} matches found`)
+                                        : (isHe ? 'לא נמצאו תוצאות' : 'No matches found')}
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${totalMatches > 1 ? `
+                                    <button id="prevSearchMatchBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition cursor-pointer">
+                                        ${isHe ? '↑ הקודמת' : '↑ Prev'}
+                                    </button>
+                                    <button id="nextSearchMatchBtn" type="button" class="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-2xs transition cursor-pointer">
+                                        ${isHe ? '↓ לתוצאה הבאה' : '↓ Next Match'}
+                                    </button>
+                                ` : ''}
+                                <button id="resetSearchFromBarBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold border border-amber-300 transition cursor-pointer">
+                                    ${isHe ? '✕ נקה חיפוש' : '✕ Clear'}
+                                </button>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${q && totalMatches === 0 ? `
+                        <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 shadow-xs space-y-2">
+                            <div class="text-3xl">🔍</div>
+                            <p class="font-extrabold text-slate-800 text-base">
+                                ${isHe ? `לא נמצאו תוצאות עבור "${state.searchQuery}"` : `No matches found for "${state.searchQuery}"`}
+                            </p>
+                            <p class="text-xs text-slate-500">
+                                ${isHe ? 'נסה לחפש שם פרטי, שם משפחה, שם נעורים, שנת לידה/פטירה או יישוב.' : 'Try searching by first name, surname, maiden name, year, or location.'}
+                            </p>
+                        </div>
+                    ` : ''}
 
                     <!-- Roots Card (Pinchas & Alta-Chana @I491@ & @I492@) -->
-                    <div class="bg-gradient-to-l from-amber-50 via-white to-amber-50/60 rounded-2xl p-6 shadow-md border-2 border-amber-300/80">
-                        <span class="inline-block px-3 py-1 rounded-full bg-amber-200/80 text-amber-950 text-xs font-bold mb-2">
-                            ${isHe ? "דור המייסדים (שורשי המשפחה)" : "Founding Generation (Family Roots)"}
-                        </span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
-                            ${getPersonDisplayName('@I491@', { html: true })} & ${getPersonDisplayName('@I492@', { html: true })}
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-700 mt-1.5 font-medium">
-                            📅 פנחס: נולד 6.2.1882 (צאנז, גליציה) – נפטר בירושלים בט' בשבט תשכ"ו (30.1.1966) ונטמן בהר המנוחות | אלטה־חנה: נולדה 21.4.1883 (דוקלה, גליציה) – נפטרה בכפר פינס בכ"ו בתשרי תשל"א (26.10.1970) ונטמנה בהר המנוחות
-                        </p>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">
-                            📍 נישואין: י"ג באלול תרס"ד (24.8.1904) בדוקלה, גליציה • עלייה לארץ ישראל: מרץ 1936 מקלן, גרמניה • כפר פינס, ירושלים (מ-1940), ולאחר מות פנחס חזרה אלטה־חנה לכפר פינס
-                        </p>
-                    </div>
+                    ${showRootsCard ? `
+                        <div class="bg-gradient-to-l from-amber-50 via-white to-amber-50/60 rounded-2xl px-5 py-4 shadow-sm border-2 ${q ? 'border-amber-500 ring-2 ring-amber-300 search-match-card' : 'border-amber-300/80'}">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span>${highlightSearchText(getPersonDisplayName('@I491@', { html: true }), state.searchQuery)} <span class="text-slate-500 font-semibold text-sm sm:text-base">(1882–1966)</span></span>
+                                <span class="text-amber-700">&amp;</span>
+                                <span>${highlightSearchText(getPersonDisplayName('@I492@', { html: true }), state.searchQuery)} <span class="text-slate-500 font-semibold text-sm sm:text-base">(1883–1970)</span></span>
+                            </h2>
+                        </div>
+                    ` : ''}
 
                     <!-- 7 Branches Full Interactive Descendant Trees -->
                     <div class="space-y-5">
                         ${branchTrees.map(branch => {
                             const descCount = countDescendants(branch.tree);
+                            const branchMatches = q ? countSelfMatchesInTree(branch.tree, q) : 0;
                             return `
                                 <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
                                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
                                         <div>
                                             <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${branch.title}</h3>
                                             <p class="text-xs text-slate-500 font-medium mt-0.5">
-                                                ${isHe ? `סה"כ ${descCount} צאצאים רשומים בענף זה` : `${descCount} registered descendants in this branch`}
+                                                ${q
+                                                    ? (isHe ? `${branchMatches} תוצאות תואמות בענף זה` : `${branchMatches} matching results in this branch`)
+                                                    : (isHe ? `סה"כ ${descCount} צאצאים רשומים בענף זה` : `${descCount} registered descendants in this branch`)}
                                             </p>
                                         </div>
-                                        <button data-map-branch="${branch.id}" class="open-branch-map-btn px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 text-xs font-bold border border-blue-200 transition cursor-pointer">
-                                            🗺️ ${isHe ? "מפת מסלול הענף" : "Branch Route Map"}
-                                        </button>
                                     </div>
                                     ${renderDescendantNode(branch.tree, 0)}
                                 </div>
@@ -6284,9 +7321,6 @@
                                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
                                     ${isHe ? "לוח ימי זיכרון (יארצייט) — משפחת פירר" : "Memorial Dates (Yahrzeit) — Fuhrer Family"}
                                 </h2>
-                                <p class="text-xs sm:text-sm text-slate-500">
-                                    ${isHe ? "מעודכן מקובץ ה־GEDCOM המשפחתי (כולל דור הסבים, ההורים והצאצאים)" : "Updated from the family GEDCOM archive"}
-                                </p>
                             </div>
                         </div>
 
@@ -6330,30 +7364,32 @@
             document.getElementById('appMainTitle').textContent = isHe
                 ? "תולדות פנחס ואלטה־חנה פירר"
                 : "Pinchas & Alta-Chana Fuhrer Family";
-            document.getElementById('appSubTitle').textContent = isHe
-                ? "עץ יוחסין (492 בני משפחה), תולדות המשפחה, לוח ימי זיכרון ומפת נדודים"
-                : "Genealogy Tree (492 Members), Family History, Memorial Dates & Migration Map";
+            const appSubTitle = document.getElementById('appSubTitle');
+            if (appSubTitle) {
+                appSubTitle.textContent = isHe
+                    ? "עץ יוחסין (492 בני משפחה), תולדות המשפחה, לוח ימי זיכרון ומפת נדודים"
+                    : "Genealogy Tree (492 Members), Family History, Memorial Dates & Migration Map";
+            }
             document.getElementById('langToggleBtn').textContent = isHe ? "English" : "עברית";
 
             const i18nMap = {
-                tabLineage: isHe ? "ייחוס" : "Lineage",
-                tabHistory: isHe ? "תולדות המשפחה" : "Family History",
+                tabHistory: isHe ? "תולדות וייחוס" : "History & Lineage",
                 tabTree: isHe ? "עץ יוחסין" : "Family Tree",
                 tabMap: isHe ? "מפת נדודים" : "Migration Map",
                 tabYahrzeit: isHe ? "לוח ימי זיכרון" : "Yahrzeit Dates",
                 showLabel: isHe ? "הצג את:" : "Show:"
             };
 
-            const footerExportLabel = document.getElementById('footerExportLabel');
-            if (footerExportLabel) {
-                footerExportLabel.textContent = isHe ? "📥 הורדת העץ:" : "📥 Download Tree:";
+            const footerExportIcon = document.getElementById('footerExportIcon');
+            if (footerExportIcon) {
+                footerExportIcon.title = isHe ? "הורדת נתוני העץ" : "Download Tree Data";
             }
 
             const footerSub = document.getElementById('footerSub');
             if (footerSub) {
                 footerSub.textContent = isHe
-                    ? "נערך ונאסף לשימור מורשת המשפחה לדורות הבאים • נערך לאחרונה: דצמבר 2026"
-                    : "Compiled and curated to preserve our family heritage for future generations • Last updated: December 2026";
+                    ? "נערך לאחרונה: דצמבר 2026"
+                    : "Last updated: December 2026";
             }
 
             const downloadHtmlSourceText = document.getElementById('downloadHtmlSourceText');
@@ -6373,6 +7409,18 @@
                 topDownloadHtmlText.textContent = isHe ? "הורדת קובץ HTML" : "Download HTML";
             }
 
+            const topSearchInput = document.getElementById('treeSearchInput');
+            if (topSearchInput) {
+                topSearchInput.placeholder = isHe ? "חיפוש בעץ היוחסין..." : "Search family tree...";
+                if (topSearchInput.value !== state.searchQuery) {
+                    topSearchInput.value = state.searchQuery;
+                }
+            }
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            if (clearSearchBtn) {
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery.trim());
+            }
+
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (i18nMap[key]) el.textContent = i18nMap[key];
@@ -6389,7 +7437,7 @@
 
             const globalFilter = document.getElementById('globalFilterControls');
             if (globalFilter) {
-                globalFilter.style.display = (state.view === 'history' || state.view === 'lineage') ? 'none' : 'flex';
+                globalFilter.style.display = (state.view === 'history' || state.view === 'map') ? 'none' : 'flex';
             }
             const branchSelect = document.getElementById('branchFilterSelect');
             if (branchSelect) {
@@ -6406,13 +7454,20 @@
                 stopRouteAutoPlay(false);
             }
 
-            if (state.view === 'lineage') {
-                main.innerHTML = renderLineageView();
-            } else if (state.view === 'history') {
+            if (state.view === 'history' || state.view === 'lineage') {
                 main.innerHTML = renderHistoryView();
+                const printHistoryBtn = document.getElementById('printHistoryBtn');
+                if (printHistoryBtn) {
+                    printHistoryBtn.addEventListener('click', () => {
+                        window.print();
+                    });
+                }
             } else if (state.view === 'tree') {
                 main.innerHTML = renderTreeView();
                 bindTreeEvents();
+                if (state.searchQuery.trim()) {
+                    setTimeout(() => scrollToActiveSearchMatch(state.activeSearchMatchIdx), 40);
+                }
             } else if (state.view === 'map') {
                 main.innerHTML = renderMigrationMapView();
                 bindMapEvents();
@@ -6426,19 +7481,6 @@
         }
 
         function bindTreeEvents() {
-            const searchInput = document.getElementById('treeSearchInput');
-            if (searchInput) {
-                searchInput.addEventListener('input', (e) => {
-                    state.searchQuery = e.target.value;
-                    renderCurrentView();
-                    const renewed = document.getElementById('treeSearchInput');
-                    if (renewed) {
-                        renewed.focus();
-                        renewed.setSelectionRange(renewed.value.length, renewed.value.length);
-                    }
-                });
-            }
-
             document.querySelectorAll('.toggle-node-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const id = btn.getAttribute('data-toggle-node');
@@ -6463,6 +7505,43 @@
             if (collapseAllBtn) {
                 collapseAllBtn.addEventListener('click', () => {
                     state.expandedNodes = new Set();
+                    renderCurrentView();
+                });
+            }
+
+            const printTreeBtn = document.getElementById('printTreeBtn');
+            if (printTreeBtn) {
+                printTreeBtn.addEventListener('click', () => {
+                    const prevExpanded = new Set(state.expandedNodes);
+                    Object.keys(PARSED_GEDCOM.indis).forEach(id => state.expandedNodes.add(id));
+                    renderCurrentView();
+                    setTimeout(() => {
+                        window.print();
+                        state.expandedNodes = prevExpanded;
+                        renderCurrentView();
+                    }, 120);
+                });
+            }
+
+            const prevMatchBtn = document.getElementById('prevSearchMatchBtn');
+            if (prevMatchBtn) {
+                prevMatchBtn.addEventListener('click', () => {
+                    scrollToActiveSearchMatch(state.activeSearchMatchIdx - 1);
+                });
+            }
+
+            const nextMatchBtn = document.getElementById('nextSearchMatchBtn');
+            if (nextMatchBtn) {
+                nextMatchBtn.addEventListener('click', () => {
+                    scrollToActiveSearchMatch(state.activeSearchMatchIdx + 1);
+                });
+            }
+
+            const resetSearchFromBarBtn = document.getElementById('resetSearchFromBarBtn');
+            if (resetSearchFromBarBtn) {
+                resetSearchFromBarBtn.addEventListener('click', () => {
+                    state.searchQuery = '';
+                    state.activeSearchMatchIdx = 0;
                     renderCurrentView();
                 });
             }
@@ -6594,6 +7673,39 @@
                 state.lang = state.lang === 'he' ? 'en' : 'he';
                 renderCurrentView();
             });
+
+            // Top Header Search Input
+            const topSearchInput = document.getElementById('treeSearchInput');
+            if (topSearchInput) {
+                topSearchInput.addEventListener('input', (e) => {
+                    state.searchQuery = e.target.value;
+                    state.activeSearchMatchIdx = 0;
+                    if (state.view !== 'tree') {
+                        state.view = 'tree';
+                    }
+                    renderCurrentView();
+                });
+                topSearchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && state.searchQuery.trim()) {
+                        e.preventDefault();
+                        scrollToActiveSearchMatch(state.activeSearchMatchIdx + (e.shiftKey ? -1 : 1));
+                    } else if (e.key === 'Escape' && state.searchQuery) {
+                        state.searchQuery = '';
+                        state.activeSearchMatchIdx = 0;
+                        renderCurrentView();
+                    }
+                });
+            }
+
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', () => {
+                    state.searchQuery = '';
+                    state.activeSearchMatchIdx = 0;
+                    renderCurrentView();
+                    if (topSearchInput) topSearchInput.focus();
+                });
+            }
 
             // Export / Download Handlers (GEDCOM, JSON, CSV)
             // מנגנון הגנה המזהה ומנקה מחרוזות התואמות תבנית של מפתחות API/סודות לפני הורדת קבצים
@@ -6741,5 +7853,5 @@
             renderCurrentView();
         });
     </script>
-</body>
-</html>
+
+</body></html>
