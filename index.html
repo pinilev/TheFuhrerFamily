@@ -1,769 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl"><head><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const SCROLL_KEYS = new Set([
-    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
-  ]);
-  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
-
-  function isTextEntryTarget(target) {
-    if (!target) return false;
-    const tagName = target.tagName;
-    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
-        tagName === 'SELECT' || target.isContentEditable === true;
-  }
-
-  // An element absorbs the key only if it both overflows on the axis being
-  // scrolled and is configured to scroll on that axis. The cheap dimension
-  // test runs first because getComputedStyle forces a style recalc, and this
-  // runs on every keypress. Each axis is read from its own longhand: the
-  // 'overflow' shorthand serializes as two values when the axes differ, which
-  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
-  function canScroll(node, horizontal) {
-    const overflows = horizontal ? node.scrollWidth > node.clientWidth
-                                 : node.scrollHeight > node.clientHeight;
-    if (!overflows) return false;
-    const style = window.getComputedStyle(node);
-    const overflow = horizontal ? style.overflowX : style.overflowY;
-    return overflow === 'auto' || overflow === 'scroll';
-  }
-
-  // Walks up from the event target so nested scrollers keep their behavior.
-  // <body> is included because pages that pin the root height make it the
-  // scroll container.
-  function hasScrollableAncestor(target, horizontal) {
-    let node = target;
-    while (node && node !== document.documentElement) {
-      if (canScroll(node, horizontal)) return true;
-      node = node.parentElement;
-    }
-    return false;
-  }
-
-  function rootCanScroll(horizontal) {
-    const scroller = document.scrollingElement || document.documentElement;
-    if (!scroller) return false;
-    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
-    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
-                      : scroller.scrollHeight > window.innerHeight + 1;
-  }
-
-  window.addEventListener('keydown', function(event) {
-    if (!SCROLL_KEYS.has(event.key)) return;
-    if (event.defaultPrevented) return;
-    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
-    // reserved for shortcuts, so none of them are scroll intent.
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
-
-    const target = event.target;
-    if (isTextEntryTarget(target)) return;
-
-    // Anything that can still absorb the scroll gets to keep it.
-    const horizontal = HORIZONTAL_KEYS.has(event.key);
-    if (rootCanScroll(horizontal)) return;
-    if (hasScrollableAncestor(target, horizontal)) return;
-
-    event.preventDefault();
-  }, {capture: true, passive: false});
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
+<html lang="he" dir="rtl"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>תולדות פנחס ואלטה־חנה פירר</title>
@@ -830,157 +66,29 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         #mainContent .text-slate-600 {
             color: #5E584E !important;
         }
-        /* Warm Antique Gold & Olive Accent Refinements (Day Mode) */
-        html:not(.dark-mode) #mainContent .bg-amber-50,
-        html:not(.dark-mode) #mainContent .bg-amber-50\/90,
-        html:not(.dark-mode) #mainContent .bg-amber-50\/70 {
+        /* Warm Antique Gold & Olive Accent Refinements */
+        #mainContent .bg-amber-50,
+        #mainContent .bg-amber-50\/90,
+        #mainContent .bg-amber-50\/70 {
             background-color: #F5ECD7 !important;
             border-color: #D8BE86 !important;
         }
-        html:not(.dark-mode) #mainContent .text-amber-950,
-        html:not(.dark-mode) #mainContent .text-amber-900 {
+        #mainContent .text-amber-950,
+        #mainContent .text-amber-900 {
             color: #6B4C12 !important;
         }
-        html:not(.dark-mode) #mainContent .text-emerald-700 {
+        #mainContent .text-emerald-700 {
             color: #3D5A45 !important;
         }
-        html:not(.dark-mode) #mainContent .text-emerald-700:hover,
-        html:not(.dark-mode) #mainContent .hover\:text-emerald-900:hover {
+        #mainContent .text-emerald-700:hover,
+        #mainContent .hover\:text-emerald-900:hover {
             color: #273C2D !important;
         }
-        html:not(.dark-mode) #mainContent .bg-emerald-50\/90 {
+        #mainContent .bg-emerald-50\/90 {
             background-color: #EBF1EC !important;
         }
-        html:not(.dark-mode) #mainContent .decoration-emerald-500\/70 {
+        #mainContent .decoration-emerald-500\/70 {
             text-decoration-color: rgba(61, 90, 69, 0.55) !important;
-        }
-        /* Dark Mode (מצב לילה) Overrides */
-        html.dark-mode body {
-            background-color: #141311;
-            background-image:
-                radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='paperNoiseDark'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.85  0 0 0 0 0.82  0 0 0 0 0.74  0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23paperNoiseDark)'/%3E%3C/svg%3E");
-            color: #eae6dc;
-        }
-        html.dark-mode header {
-            background-color: rgba(20, 19, 16, 0.96) !important;
-            border-color: #6f5722 !important;
-            color: #f3efe6 !important;
-        }
-        html.dark-mode #appMainTitle {
-            color: #f5f2ea !important;
-        }
-        html.dark-mode header .border-\[\#b8a78b\] {
-            border-color: #323029 !important;
-        }
-        html.dark-mode #treeSearchInput {
-            background-color: #23211d !important;
-            border-color: #3d3a32 !important;
-            color: #f3efe6 !important;
-        }
-        html.dark-mode #treeSearchInput:focus {
-            background-color: #2a2823 !important;
-        }
-        html.dark-mode #jumpToFooterBtn,
-        html.dark-mode #themeToggleBtn,
-        html.dark-mode #themeToggleBtnMobile {
-            background-color: #23211d !important;
-            border-color: #3d3a32 !important;
-            color: #e5e0d4 !important;
-        }
-        html.dark-mode #jumpToFooterBtn:hover,
-        html.dark-mode #themeToggleBtn:hover,
-        html.dark-mode #themeToggleBtnMobile:hover {
-            background-color: #2f2c27 !important;
-        }
-        html.dark-mode #topDownloadHtmlBtn {
-            background-color: #1c2822 !important;
-            border-color: #2e4539 !important;
-            color: #8ebaa1 !important;
-        }
-        html.dark-mode #topDownloadHtmlBtn:hover {
-            background-color: #23332b !important;
-            color: #b4dfc6 !important;
-        }
-        html.dark-mode .view-tab-btn.bg-\[\#EDE5D5\] {
-            background-color: #23211d !important;
-            border-color: #3d3a32 !important;
-            color: #dfd9cc !important;
-        }
-        html.dark-mode .view-tab-btn.bg-\[\#EDE5D5\]:hover {
-            background-color: #2e2c26 !important;
-        }
-        html.dark-mode .view-tab-btn.active-tab-pill {
-            background-color: #cfa84c !important;
-            border-color: #e6c675 !important;
-            color: #161512 !important;
-        }
-        html.dark-mode #treeBranchFilterSelect,
-        html.dark-mode #yahrzeitBranchFilterSelect {
-            background-color: #24211a !important;
-            border-color: #8f722d !important;
-            color: #f3efe6 !important;
-        }
-        html.dark-mode #mainContent .bg-white,
-        html.dark-mode #mainContent .bg-\[\#faf9f5\] {
-            background-color: #1d1c18 !important;
-            border-color: #33312a !important;
-        }
-        html.dark-mode #mainContent .patriarch-root-card {
-            background: linear-gradient(to left, #2c2414, #231e14, #1d1b16) !important;
-            border-color: #8f6f26 !important;
-            border-right-color: #cfa84c !important;
-        }
-        html.dark-mode #mainContent .bg-amber-50,
-        html.dark-mode #mainContent .bg-amber-50\/90,
-        html.dark-mode #mainContent .bg-amber-50\/70,
-        html.dark-mode #mainContent .bg-\[\#f3ebd3\] {
-            background-color: #2b2518 !important;
-            border-color: #5e4b22 !important;
-        }
-        html.dark-mode #mainContent .bg-\[\#f3efe2\] {
-            background-color: #292419 !important;
-            border-color: #7c6327 !important;
-            color: #f3efe6 !important;
-        }
-        html.dark-mode #mainContent .bg-\[\#f3efe2\]:hover {
-            background-color: #342d1f !important;
-        }
-        html.dark-mode #mainContent .bg-\[\#f3efe2\] svg {
-            color: #f3efe6 !important;
-        }
-        html.dark-mode #mainContent .text-slate-900,
-        html.dark-mode #mainContent .text-\[\#1c1b18\] {
-            color: #f4f1e8 !important;
-        }
-        html.dark-mode #mainContent .text-slate-800,
-        html.dark-mode #mainContent .text-slate-700,
-        html.dark-mode #mainContent .text-\[\#2c2b27\] {
-            color: #dcd7ca !important;
-        }
-        html.dark-mode #mainContent .text-slate-600,
-        html.dark-mode #mainContent .text-slate-500 {
-            color: #a7a194 !important;
-        }
-        html.dark-mode #mainContent .text-amber-950,
-        html.dark-mode #mainContent .text-amber-900,
-        html.dark-mode #mainContent .text-\[\#5c4814\] {
-            color: #f0d58c !important;
-        }
-        html.dark-mode #mainContent mark.yellow-marker {
-            background-color: #fef08a !important;
-            color: #1c1b18 !important;
-        }
-        html.dark-mode #mainContent .border-slate-200,
-        html.dark-mode #mainContent .border-slate-100,
-        html.dark-mode #mainContent .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
-            border-color: #33312a !important;
-        }
-        html.dark-mode #mainContent tr:hover {
-            background-color: rgba(207, 168, 76, 0.08) !important;
-        }
-        html.dark-mode .leaflet-tile-pane {
-            filter: brightness(0.82) contrast(1.08) saturate(0.9);
         }
         .leaflet-container {
             font-family: 'Heebo', 'Inter', sans-serif !important;
@@ -1075,11 +183,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             width: 0;
             height: 22px;
         }
-        html.dark-mode .fc-tree-li::before,
-        html.dark-mode .fc-tree-li::after,
-        html.dark-mode .fc-tree-ul::before {
-            border-color: #6e6552;
-        }
         @media print {
             @page {
                 size: A4 portrait;
@@ -1092,9 +195,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 }
             }
             html,
-            html.dark-mode,
-            body,
-            html.dark-mode body {
+            body {
                 background: #ffffff !important;
                 background-color: #ffffff !important;
                 background-image: none !important;
@@ -1105,9 +206,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 print-color-adjust: exact !important;
             }
             #mainContent,
-            html.dark-mode #mainContent,
             #mainContent *,
-            html.dark-mode #mainContent *,
             #mainContent .bg-white,
             #mainContent .bg-slate-50,
             #mainContent .bg-slate-50\/90,
@@ -1282,7 +381,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             }
         }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-left-3\.5{left:-0.875rem}.-top-3\.5{top:-0.875rem}.bottom-5{bottom:1.25rem}.left-2\.5{left:0.625rem}.left-5{left:1.25rem}.right-2\.5{right:0.625rem}.top-0{top:0px}.top-1\/2{top:50%}.bottom-1\.5{bottom:0.375rem}.left-1\.5{left:0.375rem}.left-3{left:0.75rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mt-0\.5{margin-top:0.125rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mb-4{margin-bottom:1rem}.me-0\.5{margin-inline-end:0.125rem}.mr-auto{margin-right:auto}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.h-28{height:7rem}.h-4{height:1rem}.max-h-\[76vh\]{max-height:76vh}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-4{width:1rem}.w-px{width:1px}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-5xl{max-width:64rem}.max-w-\[185px\]{max-width:185px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-zoom-in{cursor:zoom-in}.select-none{-webkit-user-select:none;user-select:none}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-4{gap:1rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.self-center{align-self:center}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-r-\[5px\]{border-right-width:5px}.border-r-\[6px\]{border-right-width:6px}.border-\[\#383630\]{--tw-border-opacity:1;border-color:rgb(56 54 48 / var(--tw-border-opacity, 1))}.border-\[\#44413a\]{--tw-border-opacity:1;border-color:rgb(68 65 58 / var(--tw-border-opacity, 1))}.border-\[\#7D9B84\]{--tw-border-opacity:1;border-color:rgb(125 155 132 / var(--tw-border-opacity, 1))}.border-\[\#B3A284\]{--tw-border-opacity:1;border-color:rgb(179 162 132 / var(--tw-border-opacity, 1))}.border-\[\#B8924A\]{--tw-border-opacity:1;border-color:rgb(184 146 74 / var(--tw-border-opacity, 1))}.border-\[\#C89D45\]{--tw-border-opacity:1;border-color:rgb(200 157 69 / var(--tw-border-opacity, 1))}.border-\[\#D4AA4E\]{--tw-border-opacity:1;border-color:rgb(212 170 78 / var(--tw-border-opacity, 1))}.border-\[\#DDD6C7\]{--tw-border-opacity:1;border-color:rgb(221 214 199 / var(--tw-border-opacity, 1))}.border-\[\#faf7f0\]{--tw-border-opacity:1;border-color:rgb(250 247 240 / var(--tw-border-opacity, 1))}.border-\[\#C89D45\]\/80{border-color:rgb(200 157 69 / 0.8)}.border-\[\#c4b496\]{--tw-border-opacity:1;border-color:rgb(196 180 150 / var(--tw-border-opacity, 1))}.border-\[\#cfa84c\]{--tw-border-opacity:1;border-color:rgb(207 168 76 / var(--tw-border-opacity, 1))}.border-\[\#d6c7a4\]{--tw-border-opacity:1;border-color:rgb(214 199 164 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-r-\[\#B58428\]{--tw-border-opacity:1;border-right-color:rgb(181 132 40 / var(--tw-border-opacity, 1))}.border-r-blue-600{--tw-border-opacity:1;border-right-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.bg-\[\#221F1B\]{--tw-bg-opacity:1;background-color:rgb(34 31 27 / var(--tw-bg-opacity, 1))}.bg-\[\#23221e\]{--tw-bg-opacity:1;background-color:rgb(35 34 30 / var(--tw-bg-opacity, 1))}.bg-\[\#2e2c27\]{--tw-bg-opacity:1;background-color:rgb(46 44 39 / var(--tw-bg-opacity, 1))}.bg-\[\#2e2c27\]\/60{background-color:rgb(46 44 39 / 0.6)}.bg-\[\#2e2c27\]\/80{background-color:rgb(46 44 39 / 0.8)}.bg-\[\#5C492E\]{--tw-bg-opacity:1;background-color:rgb(92 73 46 / var(--tw-bg-opacity, 1))}.bg-\[\#D8CCB8\]\/95{background-color:rgb(216 204 184 / 0.95)}.bg-\[\#E8DEC9\]\/90{background-color:rgb(232 222 201 / 0.9)}.bg-\[\#EBF1EC\]{--tw-bg-opacity:1;background-color:rgb(235 241 236 / var(--tw-bg-opacity, 1))}.bg-\[\#EDE5D5\]{--tw-bg-opacity:1;background-color:rgb(237 229 213 / var(--tw-bg-opacity, 1))}.bg-\[\#FCFBF7\]{--tw-bg-opacity:1;background-color:rgb(252 251 247 / var(--tw-bg-opacity, 1))}.bg-\[\#cfa84c\]{--tw-bg-opacity:1;background-color:rgb(207 168 76 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-transparent{background-color:transparent}.bg-violet-500{--tw-bg-opacity:1;background-color:rgb(139 92 246 / var(--tw-bg-opacity, 1))}.bg-\[\#1c1b18\]{--tw-bg-opacity:1;background-color:rgb(28 27 24 / var(--tw-bg-opacity, 1))}.bg-\[\#221F1B\]\/75{background-color:rgb(34 31 27 / 0.75)}.bg-\[\#C89D45\]{--tw-bg-opacity:1;background-color:rgb(200 157 69 / var(--tw-bg-opacity, 1))}.bg-\[\#F5ECD7\]{--tw-bg-opacity:1;background-color:rgb(245 236 215 / var(--tw-bg-opacity, 1))}.bg-\[\#b9a787\]{--tw-bg-opacity:1;background-color:rgb(185 167 135 / var(--tw-bg-opacity, 1))}.bg-\[\#e8dfd0\]{--tw-bg-opacity:1;background-color:rgb(232 223 208 / var(--tw-bg-opacity, 1))}.bg-\[\#faf8f2\]{--tw-bg-opacity:1;background-color:rgb(250 248 242 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-\[\#F5ECD7\]{--tw-gradient-from:#F5ECD7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 236 215 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#F9F3E4\]{--tw-gradient-to:rgb(249 243 228 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #F9F3E4 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#FCFBF7\]{--tw-gradient-to:#FCFBF7 var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1{padding:0.25rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.pb-20{padding-bottom:5rem}.pl-7{padding-left:1.75rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-9{padding-left:2.25rem}.pr-3\.5{padding-right:0.875rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.align-\[-2px\]{vertical-align:-2px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#1c1b18\]{--tw-text-opacity:1;color:rgb(28 27 24 / var(--tw-text-opacity, 1))}.text-\[\#221F1B\]{--tw-text-opacity:1;color:rgb(34 31 27 / var(--tw-text-opacity, 1))}.text-\[\#3D5A45\]{--tw-text-opacity:1;color:rgb(61 90 69 / var(--tw-text-opacity, 1))}.text-\[\#4A4236\]{--tw-text-opacity:1;color:rgb(74 66 54 / var(--tw-text-opacity, 1))}.text-\[\#5E584E\]{--tw-text-opacity:1;color:rgb(94 88 78 / var(--tw-text-opacity, 1))}.text-\[\#FCFBF7\]{--tw-text-opacity:1;color:rgb(252 251 247 / var(--tw-text-opacity, 1))}.text-\[\#a39f93\]{--tw-text-opacity:1;color:rgb(163 159 147 / var(--tw-text-opacity, 1))}.text-\[\#b8b4a8\]{--tw-text-opacity:1;color:rgb(184 180 168 / var(--tw-text-opacity, 1))}.text-\[\#e5e2d9\]{--tw-text-opacity:1;color:rgb(229 226 217 / var(--tw-text-opacity, 1))}.text-\[\#f3f1ea\]{--tw-text-opacity:1;color:rgb(243 241 234 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#3e382e\]{--tw-text-opacity:1;color:rgb(62 56 46 / var(--tw-text-opacity, 1))}.text-\[\#4a4337\]{--tw-text-opacity:1;color:rgb(74 67 55 / var(--tw-text-opacity, 1))}.text-\[\#5C4312\]{--tw-text-opacity:1;color:rgb(92 67 18 / var(--tw-text-opacity, 1))}.text-\[\#5c5547\]{--tw-text-opacity:1;color:rgb(92 85 71 / var(--tw-text-opacity, 1))}.text-\[\#f3efe2\]{--tw-text-opacity:1;color:rgb(243 239 226 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.placeholder-\[\#5E584E\]::placeholder{--tw-placeholder-opacity:1;color:rgb(94 88 78 / var(--tw-placeholder-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-\[\#F5ECD7\] *::selection{--tw-bg-opacity:1;background-color:rgb(245 236 215 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#221F1B\] *::selection{--tw-text-opacity:1;color:rgb(34 31 27 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#F5ECD7\]::selection{--tw-bg-opacity:1;background-color:rgb(245 236 215 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#221F1B\]::selection{--tw-text-opacity:1;color:rgb(34 31 27 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#B58428\]:hover{--tw-border-opacity:1;border-color:rgb(181 132 40 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#3a3832\]:hover{--tw-bg-opacity:1;background-color:rgb(58 56 50 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#3e382e\]:hover{--tw-bg-opacity:1;background-color:rgb(62 56 46 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#DCE7DE\]:hover{--tw-bg-opacity:1;background-color:rgb(220 231 222 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#FCFBF7\]:hover{--tw-bg-opacity:1;background-color:rgb(252 251 247 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#dfb95d\]:hover{--tw-bg-opacity:1;background-color:rgb(223 185 93 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EFE2C6\]:hover{--tw-bg-opacity:1;background-color:rgb(239 226 198 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#f2ece0\]:hover{--tw-bg-opacity:1;background-color:rgb(242 236 224 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#f3efe6\]:hover{--tw-bg-opacity:1;background-color:rgb(243 239 230 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/60:hover{background-color:rgb(255 255 255 / 0.6)}.hover\:text-\[\#221F1B\]:hover{--tw-text-opacity:1;color:rgb(34 31 27 / var(--tw-text-opacity, 1))}.hover\:text-\[\#273C2D\]:hover{--tw-text-opacity:1;color:rgb(39 60 45 / var(--tw-text-opacity, 1))}.hover\:text-\[\#faf9f5\]:hover{--tw-text-opacity:1;color:rgb(250 249 245 / var(--tw-text-opacity, 1))}.hover\:text-\[\#1c1b18\]:hover{--tw-text-opacity:1;color:rgb(28 27 24 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:bg-\[\#FCFBF7\]:focus{--tw-bg-opacity:1;background-color:rgb(252 251 247 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#B58428\]\/50:focus{--tw-ring-color:rgb(181 132 40 / 0.5)}.focus\:ring-\[\#B58428\]\/60:focus{--tw-ring-color:rgb(181 132 40 / 0.6)}.focus\:ring-\[\#B58428\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(181 132 40 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-\[\#221F1B\]{--tw-bg-opacity:1;background-color:rgb(34 31 27 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:mt-2\.5{margin-top:0.625rem}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:h-32{height:8rem}.sm\:w-auto{width:auto}.sm\:max-w-\[215px\]{max-width:215px}.sm\:max-w-\[260px\]{max-width:260px}.sm\:max-w-\[310px\]{max-width:310px}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-6{gap:1.5rem}.sm\:self-auto{align-self:auto}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:pt-2\.5{padding-top:0.625rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:inline-flex{display:inline-flex}.md\:hidden{display:none}.md\:w-56{width:14rem}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 1024px){.lg\:flex-row{flex-direction:row}.lg\:text-right{text-align:right}}</style></head>
+</head>
 <body class="min-h-screen flex flex-col selection:bg-[#F5ECD7] selection:text-[#221F1B]">
 
     <!-- Top Header & Navigation (Warm Archival Sandstone Theme) -->
@@ -1296,50 +395,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                             תולדות פנחס ואלטה־חנה פירר
                         </h1>
                     </div>
-
-                    <!-- Mobile Theme Toggle (aligned cleanly on title row) -->
-                    <button id="themeToggleBtnMobile" type="button" role="switch" aria-checked="false" title="מעבר למצב לילה" aria-label="מעבר למצב לילה" class="md:hidden inline-flex w-7 h-7 rounded-full bg-[#E8DEC9]/90 hover:bg-[#FCFBF7] text-[#4A4236] border border-[#B3A284] transition-colors duration-200 cursor-pointer items-center justify-center shrink-0 focus:outline-none focus:ring-1 focus:ring-[#B58428]/50">
-                        <svg class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                        </svg>
-                        <svg class="theme-icon-sun w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                        </svg>
-                    </button>
                 </div>
 
-                <!-- Developer Quick Action Bar (Quick Jump, Export HTML, Search & Desktop Theme Toggle) -->
+                <!-- Developer Quick Action Bar (Search) -->
                 <div class="flex items-center gap-2 w-full md:w-auto">
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button id="jumpToFooterBtn" class="px-2.5 py-1 rounded-full bg-[#EDE5D5] hover:bg-[#FCFBF7] text-[#221F1B] font-medium text-[11px] leading-tight border border-[#B3A284] transition cursor-pointer inline-flex items-center gap-1">
-                            <span>⬇️</span>
-                            <span id="jumpToFooterText">פוטר</span>
-                        </button>
-
-                        <button id="topDownloadHtmlBtn" class="px-2.5 py-1 rounded-full bg-[#EBF1EC] hover:bg-[#DCE7DE] text-[#3D5A45] hover:text-[#273C2D] font-semibold text-[11px] leading-tight border border-[#7D9B84] transition cursor-pointer inline-flex items-center gap-1">
-                            <span>💾</span>
-                            <span id="topDownloadHtmlText">HTML</span>
-                        </button>
-                    </div>
-
                     <div id="topSearchContainer" class="relative flex-1 md:w-56">
                         <input id="treeSearchInput" type="text" value="" placeholder="חיפוש בעץ משפחה..." class="w-full pr-8 pl-7 py-1 rounded-full bg-[#FCFBF7] hover:bg-white focus:bg-white text-[#221F1B] placeholder-[#5E584E] border border-[#B3A284] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#B58428]/60 transition">
                         <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5E584E] pointer-events-none text-xs sm:text-sm">🔍</span>
                         <button id="clearSearchBtn" type="button" title="נקה חיפוש" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-[#5E584E] hover:text-[#221F1B] text-xs font-bold cursor-pointer">✕</button>
                     </div>
-
-                    <button id="themeToggleBtn" type="button" role="switch" aria-checked="false" title="מעבר למצב לילה" aria-label="מעבר למצב לילה" class="hidden md:inline-flex w-7 h-7 rounded-full bg-[#E8DEC9]/90 hover:bg-[#FCFBF7] text-[#4A4236] border border-[#B3A284] transition-colors duration-200 cursor-pointer items-center justify-center shrink-0 focus:outline-none focus:ring-1 focus:ring-[#B58428]/50">
-                        <!-- Crescent Moon Icon (shown in Day mode to switch to Night) -->
-                        <svg id="themeIconMoon" class="theme-icon-moon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-                        </svg>
-                        <!-- Sun Icon (shown in Night mode to switch to Day) -->
-                        <svg id="themeIconSun" class="theme-icon-sun w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-                        </svg>
-                    </button>
                 </div>
             </div>
 
@@ -2717,7 +1781,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 1 FAMC @F15@
 1 FAMS @F16@
 1 NOTE מקומות מגורים / מסלול: בני ברק > עפרה
-1 NOTE תאריכים ופרטים: 15.5.1937 - 19.2.2015 (ל' שבט תשע"ה) | יצחק: 7.8.1923 - 14.12.2008 (י"ז כסלו תשס"ט) | נישואין: 1.2.1965 (💍 אור לר"ח אדר א' תשכ"ה)
+1 NOTE תאריכים ופרטים: 15.5.1937 - 19.2.2015 (ל' שבט תשע"ה) | יצחק: 7.8.1923 - 14.12.2008 (י"ז כסלו תשס"ט) | נישואין: 1.2.1965 (אור לר"ח אדר א' תשכ"ה)
 0 @I167@ INDI
 1 NAME יצחק /לב/
 2 GIVN יצחק
@@ -6103,23 +5167,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             { branch: 'all', name: 'פנחס בן שמואל פירר', hebDate: 'ז\' בשבט תשי"ג', gregDate: '23.1.1953', relation: 'אבי המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'all', name: 'אלטה־חנה בת בנימין־זאב פירר <span class="font-normal text-slate-600">(ליפסקר)</span>', hebDate: 'ה\' בשבט תש"ל', gregDate: '12.1.1970', relation: 'אם המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'rachel_goldberg', name: 'רחל לאופר <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ז\' באדר תשל"א', gregDate: '4.3.1971', relation: 'בת חמישית', place: 'ניו יורק / ישראל' },
-            { branch: 'toni_klotz', name: 'שלמה־זלמן קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע (טוני)', place: 'הר המנוחות, ירושלים' },
-            { branch: 'toni_klotz', name: 'טויבע (טוני) קלוץ <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ד\' באב תשל"ט', gregDate: '28.7.1979', relation: 'בת בכורה', place: 'הר המנוחות, ירושלים' },
+            { branch: 'toni_klotz', name: 'שלמה־זלמן קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע', place: 'הר המנוחות, ירושלים' },
+            { branch: 'toni_klotz', name: 'טויבע קלוץ <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ד\' באב תשל"ט', gregDate: '28.7.1979', relation: 'בת בכורה', place: 'הר המנוחות, ירושלים' },
             { branch: 'liza_pitovsky', name: 'משה פיטובסקי הכהן', hebDate: 'ל\' בניסן תשמ"ד', gregDate: '2.5.1984', relation: 'בעלה של ליזה־לואיזה', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'שרה פירר <span class="font-normal text-slate-600">(מושקוביץ)</span>', hebDate: 'י"א בתמוז תשמ"ט', gregDate: '14.7.1989', relation: 'אשת מנחם־מנדל', place: 'כפר פינס' },
-            { branch: 'avraham_fuhrer', name: 'גולדה (גוסטי) פירר <span class="font-normal text-slate-600">(אופן)</span>', hebDate: 'תש"ן', gregDate: '1990', relation: 'אשת אברהם־אריה', place: 'ניו יורק' },
+            { branch: 'avraham_fuhrer', name: 'גולדה פירר <span class="font-normal text-slate-600">(אופן)</span>', hebDate: 'תש"ן', gregDate: '1990', relation: 'אשת אברהם־אריה', place: 'ניו יורק' },
             { branch: 'menachem_fuhrer', name: 'מנחם־מנדל פירר', hebDate: 'ח\' באייר תשנ"ז', gregDate: '15.5.1997', relation: 'בן שלישי', place: 'כפר פינס' },
-            { branch: 'yeshayahu_fuhrer', name: 'ישעיהו (איזי) פירר', hebDate: 'י"ח באב תשנ"ז', gregDate: '21.8.1997', relation: 'בן שביעי (צעיר הבנים)', place: 'ניו יורק' },
+            { branch: 'yeshayahu_fuhrer', name: 'ישעיהו פירר', hebDate: 'י"ח באב תשנ"ז', gregDate: '21.8.1997', relation: 'בן שביעי (צעיר הבנים)', place: 'ניו יורק' },
             { branch: 'rachel_goldberg', name: 'אריה לאופר', hebDate: 'כ"ז בניסן תשנ"ט', gregDate: '13.4.1999', relation: 'בעלה של רחל', place: 'ניו יורק' },
             { branch: 'liza_pitovsky', name: 'ליזה־לואיזה פיטובסקי <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'כ"א באב תשס"ב', gregDate: '30.7.2002', relation: 'בת רביעית', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'יצחק לב', hebDate: 'י"ז בכסלו תשס"ט', gregDate: '14.12.2008', relation: 'בעלה של רות לב (נכדה)', place: 'עפרה' },
-            { branch: 'avraham_fuhrer', name: 'אברהם־אריה־לייב (לייביש) פירר', hebDate: 'י\' באלול תשס"ט', gregDate: '30.8.2009', relation: 'בן שני (חי עד גיל 102)', place: 'ברוקלין, ניו יורק' },
+            { branch: 'avraham_fuhrer', name: 'אברהם־אריה־לייב פירר', hebDate: 'י\' באלול תשס"ט', gregDate: '30.8.2009', relation: 'בן שני (חי עד גיל 102)', place: 'ברוקלין, ניו יורק' },
             { branch: 'liza_pitovsky', name: 'איתמר פיטובסקי הכהן', hebDate: 'כ"ז בשבט תש"ע', gregDate: '11.2.2010', relation: 'בן ליזה ומשה פיטובסקי', place: 'הר המנוחות, ירושלים' },
-            { branch: 'yeshayahu_fuhrer', name: 'חנה פירר', hebDate: 'ט"ו בסיוון תשע"ב', gregDate: '5.6.2012', relation: 'אשת ישעיהו (איזי)', place: 'ניו יורק' },
+            { branch: 'yeshayahu_fuhrer', name: 'חנה פירר', hebDate: 'ט"ו בסיוון תשע"ב', gregDate: '5.6.2012', relation: 'אשת ישעיהו', place: 'ניו יורק' },
             { branch: 'menachem_fuhrer', name: 'נועה־תהילה כפיר ז"ל', hebDate: 'כ"ט באלול תשע"ד', gregDate: '24.9.2014', relation: 'בת אלי ומיכל כפיר', place: 'מודיעין' },
             { branch: 'menachem_fuhrer', name: 'רות לב <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ל\' בשבט תשע"ה', gregDate: '19.2.2015', relation: 'בת מנחם־מנדל ושרה פירר', place: 'עפרה' },
-            { branch: 'shmuel_fuhrer', name: 'שמואל (מוללו) פירר', hebDate: 'י"ח בתמוז תשע"ז', gregDate: '11.7.2017', relation: 'בן שישי', place: 'הר המנוחות, ירושלים' },
-            { branch: 'shmuel_fuhrer', name: 'גבריאלה־גולדה (גבי) פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל (מוללו)', place: 'הר המנוחות, ירושלים' },
+            { branch: 'shmuel_fuhrer', name: 'שמואל פירר', hebDate: 'י"ח בתמוז תשע"ז', gregDate: '11.7.2017', relation: 'בן שישי', place: 'הר המנוחות, ירושלים' },
+            { branch: 'shmuel_fuhrer', name: 'גבריאלה־גולדה פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'בנימין־זאב כפיר הי"ד', hebDate: 'ט\' באב תש"ל', gregDate: '11.8.1970', relation: 'בן מנחם־מנדל ושרה פירר (נפל ברמת מגשימים)', place: 'רמת הגולן / כפר פינס' }
         ];
 
@@ -6133,35 +5197,31 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 stops: [
                     {
                         year: "1882–1911",
-                        name: "צאנז, גליציה",
+                        pillName: "צאנז ודוקלה",
+                        name: "צאנז ודוקלה, גליציה",
                         mapQuery: "Nowy Sącz, Poland",
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland",
+                        secondaryLocation: {
+                            name: "דוקלה, גליציה",
+                            lat: 49.5586,
+                            lng: 21.6828,
+                            mapUrl: "https://www.google.com/maps/search/?api=1&query=Dukla,+Poland"
+                        },
+                        mapLinks: [
+                            { label: "צאנז", url: "https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland" },
+                            { label: "דוקלה", url: "https://www.google.com/maps/search/?api=1&query=Dukla,+Poland" }
+                        ],
                         region: "גליציה (האימפריה האוסטרו־הונגרית / פולין)",
-                        role: "עיר הולדתו של פנחס וביתם הראשון לאחר הנישואין",
-                        desc: "פנחס נולד בצאנז (1882).<br>לאחר נישואיהם בדוקלה קבעו פנחס ואלטה־חנה את ביתם הראשון בצאנז, שם נולדו שלושת ילדיהם הבכורים: טוני, לייביש ומנחם־מנדל.",
+                        role: "ערי השורשים: הולדתם בצאנז ובדוקלה, נישואיהם (1904) והקמת ביתם בצאנז",
+                        desc: "<div class=\"space-y-2\"><p><strong>צאנז:</strong> עיר הולדתו של פנחס (1882).<br>לאחר נישואיהם קבעו פנחס ואלטה־חנה את ביתם הראשון בצאנז ושם נולדו שלושת ילדיהם הבכורים: טוני (1906), אברהם־אריה (1907) ומנחם־מנדל (1909).</p><p><strong>דוקלה:</strong> עיירת הולדתה של אלטה־חנה (1883).<br>בדוקלה נישאו השניים ב־1904 ואליה גם שבה אלטה־חנה עם הבנים ב־1911 בעת שפנחס יצא לאנטוורפן להתבסס בעבודה.</p><p>שלושת הילדים נרשמו במרשם האוכלוסין תחת שם משפחתה של חנה \"ליפסקר\" משום שהשלטונות האוסטרו־הונגריים לא הכירו בנישואים דתיים יהודיים.</p></div>",
                         highlights: [
-                            "לידת פנחס בן שמואל ומרים פירר (6.2.1882)",
-                            "לידת טויבע (טוני) (1906), אברהם־אריה (1907) ומנחם־מנדל (1909)"
+                            "לידת פנחס בצאנז (6.2.1882) ולידת אלטה־חנה בדוקלה (21.4.1883)",
+                            "נישואי פנחס ואלטה־חנה בדוקלה: 24.8.1904 (י\"ג באלול תרס\"ד)",
+                            "הקמת ביתם בצאנז ולידת טויבע (1906), אברהם־אריה (1907) ומנחם־מנדל (1909)"
                         ],
                         lat: 49.6249,
                         lng: 20.6970,
-                        zoom: 9
-                    },
-                    {
-                        year: "1883–1904",
-                        name: "דוקלה, גליציה",
-                        mapQuery: "Dukla, Poland",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Dukla,+Poland",
-                        region: "גליציה (האימפריה האוסטרו־הונגרית / פולין)",
-                        role: "עיר הולדתה של אלטה־חנה ומקום נישואיהם (1904)",
-                        desc: "אלטה־חנה (ליפסקר) נולדה בדוקלה (1883).<br>בעיירה זו נישאו ב־1904.",
-                        highlights: [
-                            "לידת אלטה־חנה (ליפסקר) (21.4.1883)",
-                            "נישואי פנחס ואלטה־חנה בדוקלה: 24.8.1904 (י\"ג באלול תרס\"ד)"
-                        ],
-                        lat: 49.5586,
-                        lng: 21.6828,
-                        zoom: 9
+                        zoom: 8
                     },
                     {
                         year: "1911–1914",
@@ -6170,7 +5230,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
                         region: "בלגיה",
                         role: "לימוד ליטוש יהלומים ומעבר המשפחה מערבה",
-                        desc: "ב־1911 יצא פנחס לאנטוורפן ללמוד ליטוש יהלומים. בתקופה זו שהתה אלטה־חנה עם הבנים בדוקלה וטוני נשארה בצאנז. בהמשך הצטרפו כולם לאנטוורפן, שם נולדה ליזה.",
+                        desc: "ב־1911 יצא פנחס לאנטוורפן ללמוד ליטוש יהלומים. חנה והבנים חזרו בינתיים להוריה בדוקלה וטוני נשארה בצאנז. בהמשך הצטרפו כולם לאנטוורפן, שם נולדה ליזה.",
                         highlights: [
                             "לימוד מלאכת ליטוש היהלומים באנטוורפן (1911)",
                             "לידת הבת ליזה־לואיזה באנטוורפן (22.1.1912)"
@@ -6186,7 +5246,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany",
                         region: "ריינלנד־פפאלץ, גרמניה",
                         role: "עסקי מסחר, חיי קהילה ומעבר המשפחה לקלן",
-                        desc: "<mark class=\"yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs\">בשל מעמדם כ'נתיני אויב' אוסטרו־הונגרים בבלגיה, התיישבה אלטה־חנה ב־1913 בלנדשטול ופתחה עסק לגביית תשלומים ברחבי פרובינציית הריין, ועם פרוץ מלחה\"ע ה־1 (1914) הצטרפו אליה פנחס והילדים.</mark>",
+                        desc: "<mark class=\"yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs\">בשל מעמדם כ'נתיני אויב' אוסטרו־הונגרים בבלגיה, התיישבה חנה ב־1913 בלנדשטול ופתחה עסק לגביית תשלומים ברחבי פרובינציית הריין, ועם פרוץ מלחה\"ע ה־1 (1914) הצטרפו אליה פנחס והילדים.</mark>",
                         highlights: [
                             "פתיחת עסק למכירה וגביית תשלומים ברחבי פרובינציית הריין (1913) ואיחוד המשפחה (1914)",
                             "בהיעדר חינוך יהודי מספק בלנדשטול נסעו למקום אחר בכל חג — הסיבה המרכזית למעבר לקלן בינואר 1917"
@@ -6202,7 +5262,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
                         region: "",
                         role: "",
-                        desc: "בקלן ניהלה אלטה־חנה חנות ופנחס ניהל את החשבונות.<br>הם התגוררו בלב העיר העתיקה עד עלייתם ארצה במרץ 1936.<br>המשפחה נמנתה על קהילת 'עדת ישורון'.<br>בקלן נולדו רחל, שמואל (מוללו) וישעיהו (איזי).",
+                        desc: "בקלן ניהלה חנה חנות ופנחס ניהל את החשבונות.<br>הם התגוררו בלב העיר העתיקה עד עלייתם ארצה במרץ 1936.<br>המשפחה נמנתה על קהילת 'עדת ישורון'.",
                         highlights: [
                             "מגורים בלב העיר העתיקה (רובע Altstadt-Süd): רחוב אגריפה (Agrippastraße) עד 1930, קרומר ביכל (Krummer Büchel 6–10) ובלאובך (Blaubach 67)",
                             "שחרור רשמי מהצבא האוסטרו־הונגרי (27.1.1917) ורישום כסוחר (Kaufmann) בקלן",
@@ -6218,7 +5278,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapQuery: "תורה ועבודה 32, כפר פינס",
                         mapUrl: "https://maps.app.goo.gl/JGMw7C9Luy4jQicSA",
                         region: "השרון הצפוני, ארץ ישראל",
-                        desc: "פנחס וחנה הגיעו באונייה לנמל חיפה, שם פגש אותם מנחם־מנדל ויחד נסעו לכפר פינס.<br>לקראת בואם בנה מנחם־מנדל עבורם בית של שני חדרים, מטבח קטן ומרפסת פתוחה.",
+                        desc: "פנחס וחנה הגיעו באונייה לנמל חיפה, שם פגש אותם מנחם ויחד נסעו לכפר פינס.<br>לקראת בואם בנו מנחם ושרה עבורם בית של שני חדרים, מטבח קטן ומרפסת פתוחה.",
                         highlights: [
                             "עלייה לארץ ישראל במרץ 1936 והגעה דרך נמל חיפה לכפר פינס",
                             "מגורים בכפר פינס אצל בנם מנחם־מנדל (בבית בן שני חדרים, מטבח קטן ומרפסת פתוחה שבנה עבורם, 1936–1940)"
@@ -6234,7 +5294,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://maps.app.goo.gl/f4R2mjfpBjNtu7pz7",
                         region: "ירושלים",
                         role: "מגורים ברחוב מאה שערים ומנוחת עולמים בהר המנוחות",
-                        desc: "בינואר 1940 עברו פנחס וחנה לדירה שכורה ברחוב מאה שערים בירושלים.<br>פנחס נפטר ב־1953 ונטמן בהר המנוחות שבגבעת שאול בירושלים; לאחר פטירתו חזרה אלטה־חנה לכפר פינס, נפטרה שם ב־1970 ונטמנה לצדו בהר המנוחות בירושלים.",
+                        desc: "בינואר 1940 עברו פנחס וחנה לדירה שכורה ברחוב מאה שערים בירושלים.<br>פנחס נפטר ב־1953 ונטמן בהר המנוחות שבגבעת שאול בירושלים; לאחר פטירתו חזרה חנה לכפר פינס, נפטרה שם ב־1970 ונטמנה לצדו בהר המנוחות.",
                         highlights: [
                             "מעבר לרחוב מאה שערים בירושלים (ינואר 1940)",
                             "מנוחת עולמים בהר המנוחות שבגבעת שאול, ירושלים"
@@ -6256,7 +5316,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland",
                         region: "גליציה (פולין)",
                         role: "לידה וילדות מוקדמת",
-                        desc: "טויבע (טוני) נולדה בצאנז ב־1906.<br>בתם הבכורה של פנחס וחנה פירר.",
+                        desc: "טויבע (טוני) נולדה בצאנז ב־1906, בתם הבכורה של פנחס וחנה פירר.",
                         highlights: ["לידת טויבע (טוני) בצאנז (11.6.1906)"],
                         lat: 49.6249,
                         lng: 20.6970,
@@ -6355,7 +5415,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     }
                 ],
                 milestones: [
-                    { icon: "💍", label: "נישואין: 1928 (קלן, גרמניה)", stopIndex: 2 }
+                    { icon: "", label: "נישואין: 1928 (קלן, גרמניה)", stopIndex: 2 }
                 ]
             },
             avraham_fuhrer: {
@@ -6369,7 +5429,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland",
                         region: "גליציה (פולין)",
                         role: "לידה וילדות מוקדמת",
-                        desc: "אברהם־אריה־לייב (לייביש) נולד בצאנז שבגליציה ב־14.9.1907, כבנם השני של פנחס ואלטה־חנה פירר.",
+                        desc: "אברהם־אריה־לייב (לייביש) נולד בצאנז ב־1907, בנם השני של פנחס וחנה פירר.",
                         highlights: ["לידת אברהם־אריה־לייב (לייביש) בצאנז (14.9.1907)"],
                         lat: 49.6249,
                         lng: 20.6970,
@@ -6382,7 +5442,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
                         region: "בלגיה",
                         role: "ילדות באנטוורפן עם משפחת פירר",
-                        desc: "בשנת 1911 עבר עם הוריו ואחיו מצאנז ל<strong>אנטוורפן</strong> שבבלגיה, שם התגוררו עד פרוץ מלחמת העולם הראשונה ב־1914.",
+                        desc: "בשנת 1911 עבר עם הוריו, אחיו ואחותו מצאנז לאנטוורפן, שם התגוררו עד פרוץ מלחמת העולם הראשונה ב־1914.",
                         highlights: [
                             "ילדות באנטוורפן עם משפחת פירר (1911–1914)"
                         ],
@@ -6412,7 +5472,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapQuery: "Mendelssohnstraße 6, Berlin, Germany",
                         region: "ברלין, גרמניה",
                         role: "נישואין לגולדה (גוסטי) בת ר' חיים אופן (ח' באדר תרצ\"ז)",
-                        desc: "על פי הזמנת החתונה המקורית, נישא אברהם־אריה־לייב לגולדה (גוסטי) — בתם של <strong>ר' חיים אופן ורעייתו</strong> (הי\"ד) מברלין — ביום שישי עש\"ק פרשת תצווה, <strong>ח' באדר תרצ\"ז (19 בפברואר 1937)</strong>, ברחוב <strong>Mendelssohnstr. 6</strong> בברלין. לאחר מכן נמלטו לאנטוורפן ולבריסל שבבלגיה.",
+                        desc: "לייביש נישא לגולדה (גוסטי) - בתם של ר' חיים אופן ורעייתו (הי\"ד) מברלין - ביום שישי עש\"ק פרשת תצווה, ח' באדר תרצ\"ז (19 בפברואר 1937) בברלין.",
                         highlights: [
                             "נישואי אברהם־אריה־לייב וגולדה (גוסטי) בת ר' חיים אופן בברלין: 19.2.1937 (ח' באדר תרצ\"ז), Mendelssohnstr. 6",
                             "בריחה מגרמניה אל בלגיה ערב מלחמת העולם השנייה"
@@ -6427,7 +5487,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapQuery: "Brussels, Belgium",
                         region: "מחוז בריסל, בלגיה",
                         role: "מסתור בחווה מחוץ לבריסל ולידת שמואל (1940)",
-                        desc: "במהלך מלחמת העולם השנייה הסתתרו אברהם־אריה וגולדה (גוסטי) בחווה מחוץ לבריסל שבבלגיה, ושם נולד בנם שמואל (סם) בשנת 1940.",
+                        desc: "במהלך מלחמת העולם השנייה <mark class=\"yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs\">ברחו מברלין</mark> והסתתרו בחווה מחוץ לבריסל ושם נולד בנם שמואל (סם) בשנת 1940.",
                         highlights: [
                             "מסתור בחווה מחוץ לבריסל במלחה\"ע ה־2",
                             "לידת הבן שמואל בעת המסתור (1940)"
@@ -6453,11 +5513,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     },
                     {
                         year: "1948–2003",
-                        name: "ניו יורק, ארה\"ב",
+                        name: "מנהטן, ניו יורק",
                         mapQuery: "Washington Heights, New York, NY",
                         region: "וושינגטון הייטס, מנהטן, ארה\"ב",
                         role: "הגירה לארה\"ב והקמת בית בוושינגטון הייטס (1948)",
-                        desc: "בשנת 1948 היגרו אברהם־אריה, גולדה (גוסטי) וילדיהם לוושינגטון הייטס שבצפון מנהטן, ניו יורק, ושם התגוררו במשך שנים רבות (גולדה (גוסטי) נפטרה בשנת 1990).",
+                        desc: "בשנת 1948 היגרו לייביש, גוסטי וילדיהם לשכונת וושינגטון הייטס שבצפון מנהטן, ניו יורק, ושם התגוררו במשך שנים רבות.<br>גוסטי נפטרה בשנת 1990.",
                         highlights: [
                             "הגירה לוושינגטון הייטס, ניו יורק (1948)",
                             "פטירת גולדה (גוסטי) (1990)"
@@ -6468,11 +5528,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     },
                     {
                         year: "2003–2009",
-                        name: "ניו יורק, ארה\"ב",
+                        name: "ברוקלין, ניו יורק",
                         mapQuery: "Brooklyn, New York, NY",
                         region: "ברוקלין, ניו יורק, ארה\"ב",
                         role: "מעבר לדיור מוגן \"עטרת אבות\" בברוקלין ופטירה בגיל 102",
-                        desc: "בשנת 2003 עבר אברהם־אריה לבית הדיור המוגן \"עטרת אבות\" בברוקלין. הוא זכה לאריכות ימים מופלגת ונפטר ב־30.8.2009 (י' באלול תשס\"ט) בגיל 102.",
+                        desc: "בשנת 2003 עבר לייביש לבית הדיור המוגן \"עטרת אבות\" בברוקלין. הוא זכה לאריכות ימים מופלגת ונפטר ב־2009 בגיל 102.",
                         highlights: [
                             "מעבר לבית הדיור המוגן \"עטרת אבות\" בברוקלין (2003)",
                             "נפטר ב־30.8.2009 (י' באלול תשס\"ט) בגיל 102"
@@ -6483,7 +5543,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     }
                 ],
                 milestones: [
-                    { icon: "💍", label: "נישואין: 19.2.1937 / ח' באדר תרצ\"ז (ברלין, גרמניה)", stopIndex: 3 }
+                    { icon: "", label: "נישואין: 19.2.1937 / ח' באדר תרצ\"ז (ברלין, גרמניה)", stopIndex: 3 }
                 ]
             },
             menachem_fuhrer: {
@@ -6497,7 +5557,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland",
                         region: "גליציה (פולין)",
                         role: "לידה וילדות מוקדמת",
-                        desc: "מנחם־מנדל נולד בצאנז שבגליציה בו' באדר תרס\"ט (27.2.1909) (ונרשם במרשם האוכלוסין תחת שם משפחת אמו 'ליפסקר').",
+                        desc: "מנחם־מנדל נולד בצאנז ב־1909, בנם השלישי של פנחס וחנה פירר.",
                         highlights: ["לידת מנחם־מנדל בצאנז: ו' באדר תרס\"ט (27.2.1909)"],
                         lat: 49.6249,
                         lng: 20.6970,
@@ -6510,29 +5570,48 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://maps.app.goo.gl/TMMTaQiyBP5An1vWA",
                         region: "בלגיה",
                         role: "מעבר למערב אירופה עם המשפחה",
-                        desc: "בילדותו עבר עם הוריו ואחיו מצאנז לאנטוורפן שבבלגיה (1911–1914), שם התגוררו עד פרוץ מלחמת העולם הראשונה (זכר כיצד בגיל 4 הלך לאיבוד ברחובותיה השקטים וחזר לחנות שבה אמו קנתה קודם).",
+                        desc: "בשנת 1911 עבר עם הוריו, אחיו ואחותו מצאנז לאנטוורפן, שם התגוררו עד פרוץ מלחמת העולם הראשונה ב־1914.",
                         highlights: ["מגורים באנטוורפן עם משפחת פירר (1911–1914)"],
                         lat: 51.2155,
                         lng: 4.4210,
                         zoom: 12
                     },
                     {
-                        year: "1917–1932",
-                        pillName: "קלן, רודגס וגרינגסהוף",
-                        name: "קלן והכשרות רודגס וגרינגסהוף, גרמניה",
+                        year: "1917–1930",
+                        name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
                         mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
                         region: "גרמניה",
-                        role: "לימודים בקלן, עבודה ב'ליסאוער', ציונות מוקדמת והכשרה ברודגס ובגרינגסהוף (1930)",
-                        desc: "בקלן למד במשמרות בימי מלחה\"ע ה־1 (כשבתי הספר הוסבו לבתי חולים), ולאחר המלחמה סיים 8 כיתות בבית ספר עממי חדש, למד בתלמוד תורה של הרב ד\"ר פינחס וולף, ומגיל 14 עבד בבית מסחר ענק למתכות (השני בגודלו בגרמניה, <strong>\"ליסאוער\" - Lissauer</strong>) ולמד פעמיים בשבוע בבית ספר לפקידות. מצעירותו היה ציוני נלהב — התרגש מהמברק שהדפיס מורהו על החלטת ועידת <strong>סן רמו</strong> (1920), היה פעיל בקק\"ל ובצעירי המזרחי, ורק בגיל 21 (כשהוריו חדלו למנוע בעדו) יצא בשנת <strong>תר\"ץ (1930)</strong> להכשרה בחוות <strong>רודגס (Rodges)</strong> וב<strong>גרינגסהוף (Gehringshof)</strong> — שם התגורר אצל איכר גרמני וכתב עבורו מדי יום ראשון מכתבים (כולל מכתבים לממשלת גרמניה), והכיר את <strong>שרה (מושקוביץ)</strong>.",
+                        role: "לימודים בקלן, עבודה ב'ליסאוער' ופעילות ציונית",
+                        desc: "בקלן למד במשמרות בימי מלחה\"ע ה־1 (כשבתי הספר הוסבו לבתי חולים), ולאחר המלחמה סיים 8 כיתות בבית ספר עממי חדש, למד בתלמוד תורה של הרב ד\"ר פינחס וולף, ומגיל 14 עבד בבית מסחר ענק למתכות (Lissauer) ולמד פעמיים בשבוע בבית ספר לפקידות. מצעירותו היה ציוני נלהב, היה פעיל בקק\"ל וב<a href=\"https://he.wikipedia.org/wiki/%D7%A6%D7%A2%D7%99%D7%A8%D7%99_%D7%9E%D7%96%D7%A8%D7%97%D7%99\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: צעירי מזרחי\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">צעירי המזרחי</a>.",
                         highlights: [
                             "לימודים במשמרות במלחה\"ע ה־1, סיום 8 כיתות בבי\"ס עממי חדש, עבודה מגיל 14 בחברת המתכות \"ליסאוער\" ולימודים בבית ספר לפקידות",
-                            "פעילות בקק\"ל ובצעירי המזרחי (מברק ועידת סן רמו, 1920), ויציאה בגיל 21 להכשרה בחוות רודגס (1930) — מגורים אצל איכר גרמני וכתיבת מכתבים עבורו",
-                            "היכרות עם שרה (מושקוביץ) — בת יהודה ונעמי מושקוביץ ממיכלובצה, צ'כוסלובקיה"
+                            "פעילות בקק\"ל ובצעירי המזרחי"
                         ],
                         lat: 50.9278,
                         lng: 6.9585,
-                        zoom: 9
+                        zoom: 11
+                    },
+                    {
+                        year: "1930–1932",
+                        pillName: "רודגס וגרינגסהוף",
+                        name: "הכשרות רודגס וגרינגסהוף, גרמניה",
+                        mapQuery: "Rodges, Fulda, Germany",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Rodges,+Fulda,+Germany",
+                        mapLinks: [
+                            { label: "Rodges", url: "https://www.google.com/maps/search/?api=1&query=Rodges,+Fulda,+Germany" },
+                            { label: "Gehringshof", url: "https://www.google.com/maps/search/?api=1&query=Gehringshof,+Hattenhof,+Neuhof,+Germany" }
+                        ],
+                        region: "הסן (ליד פולדה), גרמניה",
+                        role: "יציאה להכשרה חקלאית ברודגס ובגרינגסהוף והיכרות עם שרה",
+                        desc: "מנחם הצטרף לבח\"ד (<a href=\"https://he.wikipedia.org/wiki/%D7%91%D7%A8%D7%99%D7%AA_%D7%97%D7%9C%D7%95%D7%A6%D7%99%D7%9D_%D7%93%D7%AA%D7%99%D7%99%D7%9D\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: ברית חלוצים דתיים\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">ברית חלוצים דתיים</a>) ובגיל 21 (1930, כשהוריו חדלו למנוע בעדו) יצא להכשרות בחוות החקלאיות ב<a href=\"https://www.tiratzvi.org.il/viewpage_mobile.asp?pagesCatID=6548&siteName=tiratzvi\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"הכשרת רודגס\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">רודגס</a> (Rodges) וב<a href=\"https://he.wikipedia.org/wiki/%D7%92%D7%A8%D7%99%D7%A0%D7%92%D7%A1%D7%94%D7%95%D7%A3\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: גרינגסהוף\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">גרינגסהוף</a> (Gehringshof) - שם התגורר אצל איכר גרמני. בגרינגסהוף הכיר את אשתו לעתיד - שרה לבית מושקוביץ.",
+                        highlights: [
+                            "יציאה בגיל 21 להכשרה בחוות רודגס וגרינגסהוף (1930) — מגורים אצל איכר גרמני וכתיבת מכתבים עבורו",
+                            "היכרות עם שרה (מושקוביץ) — בת יהודה ונעמי מושקוביץ ממיכלובצה, צ'כוסלובקיה"
+                        ],
+                        lat: 50.5628,
+                        lng: 9.6194,
+                        zoom: 10
                     },
                     {
                         year: "1932–1934",
@@ -6542,7 +5621,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://maps.app.goo.gl/VgDFcjFWfp3jonwV8",
                         region: "ארץ ישראל",
                         role: "עלייה לארץ ישראל (ספטמבר 1932), קבוצת רודגס ונישואין עם שרה (1934)",
-                        desc: "עלה לארץ ישראל ב<strong>תרצ\"ב / ספטמבר 1932</strong>: על פי תעודת העלייה המקורית (מס' 18/32, שהונפקה במשרד הארץ־ישראלי בברלין ב־2.9.1932), הפליג מנמל <strong>טריאסטה</strong> באונייה <strong>\"אדריה\" (Adria)</strong>, והצטרף ל<a href=\"https://shimur.org/signs/%D7%A7%D7%99%D7%91%D7%95%D7%A5-%D7%A8%D7%95%D7%93%D7%92%D7%A1/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"שלט שימור: קיבוץ רודגס (המועצה לשימור אתרים)\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">קיבוץ רודגס</a> בפתח תקווה (עבד בחקלאות ובבניין) ולחברי <strong>\"ארגון א' אינטנסיבי של הפועל המזרחי\"</strong> שהקים את כפר פינס. נישא לשרה (מושקוביץ) בשנת תרצ\"ד (1934).",
+                        desc: "על פי תעודת העלייה המקורית שהונפקה במשרד הארץ־ישראלי בברלין - עלה לארץ ישראל בספטמבר 1932. הפליג ארצה מנמל טריאסטה, איטליה באונייה Adria, והצטרף ל<a href=\"https://shimur.org/signs/%D7%A7%D7%99%D7%91%D7%95%D7%A5-%D7%A8%D7%95%D7%93%D7%92%D7%A1/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"שלט שימור: קיבוץ רודגס (המועצה לשימור אתרים)\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">קבוצת רודגס</a> בפתח תקווה, שם עבד בחקלאות ובבניין. ב־1934 נישאו מנחם ושרה בקבוצה.",
                         highlights: [
                             "עלייה ארצה בספטמבר 1932 באונייה \"אדריה\" מטריאסטה, הצטרפות לקבוצת רודגס בפתח תקווה ול\"ארגון א' אינטנסיבי של הפועל המזרחי\"",
                             "נישואין לשרה (מושקוביץ) בשנת תרצ\"ד (1934)"
@@ -6558,7 +5637,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         mapUrl: "https://maps.app.goo.gl/JGMw7C9Luy4jQicSA",
                         region: "השרון הצפוני, ישראל",
                         role: "ממייסדי כפר פינס (1934), ענפי הלול, הרפת והפרדס והמאבק מול הבדואים (1935)",
-                        desc: "בשנת תרצ\"ד (1934) היה מנחם־מנדל ממייסדי מושב <strong>כפר פינס</strong>. לאחר החתונה קיבלו שרה ומנחם־מנדל דירה זעירה של <strong>8 מ\"ר</strong>, ובנה את צריפם בלילות אחרי העבודה בעזרת חבר ואשתו (עם הלוואה של 30 ל\"י מ\"הלוואה וחיסכון כרכור\"). כשהוריו פנחס ואלטה־חנה קיבלו סרטיפיקט (מרץ 1936), בנה עבורם בית של <strong>שני חדרים, מטבח קטן ומרפסת פתוחה</strong> (בעלות 250 ל\"י — בעזרת הלוואות של 100 ל\"י מחברה יהודית בדרום אפריקה, 25 ל\"י מקרן הרצפלד ו־5 ל\"י מגמ\"ח כרכור), כשבהיעדר כבישים הובילו חומרי בניין על גבי <strong>גמלים</strong>. ניסה להשיג סרטיפיקט גם לאחיו הגדול לייביש אך לא הצליח, ולעומת זאת השיג סרטיפיקט לסבו וסבתו (<strong>בנימין־זאב ודינה ליפסקר</strong>) תוך <strong>חמישה ימים</strong>!<br>ב־<strong>1935</strong> פלש שבט בדואי בהסתת משפחת <strong>עבדול האדי</strong> בלילה לאדמות כפר פינס ועין עירון; כשקצין המשטרה בחדרה סירב להתערב ורוב החברים חלו בקדחת, ניהל מנחם־מנדל (כחבר הוועד והמזכירות) את גידור השטח מכל חסכונות הכפר ואת המשפט בבית המשפט בחיפה — שבו נפסק שעל הבדואים לפנות את האדמה. בשנת <strong>1937</strong> התקבל התקציב הראשון ל<strong>לול (100 עופות מגן שומרון + הלוואת 100 ל\"י מ\"פאזה\")</strong>, מנחם־מנדל עבד חצי יום בגן השומרון כדי ללמוד לולנות ומונה למדריך הלול של כל המושב, ובשנת <strong>1939</strong> התקבל התקציב ל<strong>פרה הראשונה ועגלה</strong>. החזיק רפת של עד 6 פרות במשך <strong>28 שנה</strong> (עד 1967) ולול במשך <strong>42 שנה</strong>, ונטע עצי פרי ופרדס (עצי ולנסיה).",
+                        desc: "ב־1934 הצטרפו מנחם ושרה לחברי \"ארגון א' אינטנסיבי של הפועל המזרחי\" והיו ממייסדי המושב כפר פינס. בתחילה גרו בשטח זעיר של 8 מ\"ר, ובמקביל בנו את צריפם בלילות אחרי העבודה בעזרת חברים. ב־1936 השיג סרטיפיקט עבור הוריו ואחיו הצעירים (רחל, מוללו ואיזי). ניסה להשיג סרטיפיקט גם לאחיו הגדול לייביש אך לא הצליח, ולעומת זאת השיג סרטיפיקט לסבו וסבתו מצד אמו (בנימין־זאב ודינה ליפסקר) תוך חמישה ימים בלבד.<br>ב־1937 התקבל התקציב הראשון ללול עופות וב־1939 הגיעה הפרה הראשונה. החזיק רפת של עד 6 פרות במשך 28 שנה ולול במשך 42 שנה, ונטע עצי פרי ופרדס.",
                         highlights: [
                             "ממייסדי כפר פינס (1934): מגורים בדירת 8 מ\"ר, בניית צריף בלילות ובניית בית להורים (2 חדרים, מטבח ומרפסת; הובלת חומרים על גמלים)",
                             "השגת סרטיפיקט לסבים בנימין־זאב ודינה ליפסקר תוך 5 ימים (1937)",
@@ -6571,8 +5650,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     }
                 ],
                 milestones: [
-                    { icon: "aliyah", label: "עלייה: ספטמבר 1932 (באונייה \"אדריה\" מטריאסטה)", stopIndex: 3 },
-                    { icon: "💍", label: "נישואין: 1934 (קבוצת רודגס, פתח תקווה)", stopIndex: 3 }
+                    { icon: "aliyah", label: "עלייה: ספטמבר 1932 (באונייה \"אדריה\" מטריאסטה)", stopIndex: 4 },
+                    { icon: "", label: "נישואין: 1934 (קבוצת רודגס, פתח תקווה)", stopIndex: 4 }
                 ]
             },
             liza_pitovsky: {
@@ -6628,7 +5707,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 ],
                 milestones: [
                     { icon: "aliyah", label: "עלייה: 1933", stopIndex: 2 },
-                    { icon: "💍", label: "נישואין: 1934 (ירושלים)", stopIndex: 2 }
+                    { icon: "", label: "נישואין: 1934 (ירושלים)", stopIndex: 2 }
                 ]
             },
             rachel_goldberg: {
@@ -6688,7 +5767,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 ],
                 milestones: [
                     { icon: "aliyah", label: "עלייה: מרץ 1936", stopIndex: 1 },
-                    { icon: "💍", label: "נישואין: 1940 (ישראל)", stopIndex: 2 }
+                    { icon: "", label: "נישואין: 1940 (ישראל)", stopIndex: 2 }
                 ]
             },
             shmuel_fuhrer: {
@@ -6849,7 +5928,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 ],
                 milestones: [
                     { icon: "aliyah", label: "עלייה: מרץ 1936 • שיבה ארצה: ספטמבר 1969", stopIndex: 1 },
-                    { icon: "💍", label: "נישואין: 1953 (ניו יורק, ארה\"ב)", stopIndex: 8 }
+                    { icon: "", label: "נישואין: 1953 (ניו יורק, ארה\"ב)", stopIndex: 8 }
                 ]
             },
             yeshayahu_fuhrer: {
@@ -6912,7 +5991,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 ],
                 milestones: [
                     { icon: "aliyah", label: "עלייה: מרץ 1936", stopIndex: 1 },
-                    { icon: "💍", label: "נישואין: 1944 (ירושלים)", stopIndex: 2 }
+                    { icon: "", label: "נישואין: 1944 (ירושלים)", stopIndex: 2 }
                 ]
             }
         };
@@ -6966,7 +6045,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     bodyHtml: `<div class="space-y-2">
                             <p>התייתם מאביו עוד בהיות אמו בהיריון וגדל בבית סבו. בצעירותו למד אצל המהר"ל מ${externalLink('https://maps.app.goo.gl/8KuFXDTn4eGCEeHo9', 'פראג ב-Google Maps', 'פראג')}, וכבר בגיל 18 התמנה לדיין בבית דינו של המהר"ל - תפקיד שבו כיהן במשך 28 שנים. ב־1623 התקבל לרבה של ${externalLink('https://maps.app.goo.gl/svxE5G9SykFm6oQ49', 'ניקלשבורג ב-Google Maps', 'ניקלשבורג')}. בהמשך כיהן כאב"ד ור"מ בפראג וב${externalLink('https://maps.app.goo.gl/Z3dcopMm1Y1q3kVE6', 'לודמיר ב-Google Maps', 'לודמיר')}, וב־1643 נקרא לכהן ברבנות ${externalLink('https://maps.app.goo.gl/v7U6aAx3JMXd8sXp7', 'קרקוב ב-Google Maps', 'קרקוב')} במקומו של הב"ח (רבי יואל סירקיס).</p>
                             <p>בימי ${wikiLink('מלחמת שלושים השנים', '"מלחמת שלושים השנה"')} עמד בראש ועדת הערכה לחלוקת מס כבד שהוטל על יהודי בוהמיה ופראג. מתנגדים שלא רצו לשלם את חלקם הגישו קובלנה והלשינו עליו בפני המלך פרדיננד השני כאילו ספריו ("מעדני מלך" ו"לחם חמודות") פוגעים בממשלה ובנצרות. בקיץ 1629 נאסר בוינה, ובית דין של כמרים קתולים גזר עליו דין מוות; לאחר תחינות ובקשות "חנן" אותו הקיסר והמיר את העונש בקנס כבד ובהגבלת פעילות. את יום מאסרו - ה' בתמוז - קבע רבי יום־טוב ליפמן הלר כתענית לצאצאיו לדורות.</p>
-                            <p>לאחר ${wikiLink('גזרות ת"ח–ת"ט', 'גזרות ת"ח–ת"ט')} (1648–1649), כאשר רבות מנשי ישראל נתעגנו, עמל מאוד להתירן. מלבד פירושו הגדול למשנה ("תוספות יום טוב"), חיבר עשרות ספרים - בהם <em>"מעדני מלך"</em>, <em>"לחם חמודות"</em>, <em>"פלפלא חריפתא"</em>, <em>"מלבושי יום טוב"</em>, <em>"טוב טעם"</em>, <em>"צורת בית המקדש"</em>, <em>"ברית מלח"</em>, <em>"דרכי הוראה"</em>, הגהות על טושו"ע אה"ע ו<em>"לקט שושנים"</em> - הכתובים בעברית צחה ובהירה ומשקפים ידיעות רחבות במתמטיקה, אסטרונונומיה ומדע.</p>
+                            <p>לאחר ${wikiLink('גזרות ת"ח–ת"ט', 'גזרות ת"ח–ת"ט')} (1648–1649), כאשר רבות מנשי ישראל נתעגנו, עמל מאוד להתירן. מלבד פירושו הגדול למשנה ("תוספות יום טוב"), חיבר עשרות ספרים - בהם <em>"מעדני מלך"</em>, <em>"לחם חמודות"</em>, <em>"פלפלא חריפתא"</em>, <em>"מלבושי יום טוב"</em>, <em>"טוב טעם"</em>, <em>"צורת בית המקדש"</em>, <em>"ברית מלח"</em>, <em>"דרכי הוראה"</em>, הגהות על טושו"ע אה"ע ו<em>"לקט שושנים"</em> - הכתובים בעברית צחה ובהירה ומשקפים ידיעות רחבות במתמטיקה, אסטרונומיה ומדע.</p>
                            </div>`,
                     bridge: '* דורות שתיעודם חלקי או לא ידוע'
                 },
@@ -7164,7 +6243,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                 </div>
                             </div>
 
-                            <button id="printHistoryBtn" type="button" title="הדפסה / שמירה כ־PDF" aria-label="הדפסה / שמירה כ־PDF" class="no-print mr-auto px-3.5 py-1.5 rounded-xl bg-[#f3efe2] hover:bg-[#ebe4d1] text-[#1c1b18] shadow-2xs border border-[#cfa84c] transition cursor-pointer inline-flex items-center gap-2 shrink-0">
+                            <button id="printHistoryBtn" type="button" title="הדפסה / שמירה כ־PDF" aria-label="הדפסה / שמירה כ־PDF" class="no-print hidden sm:inline-flex mr-auto px-3.5 py-1.5 rounded-xl bg-[#f3efe2] hover:bg-[#ebe4d1] text-[#1c1b18] shadow-2xs border border-[#cfa84c] transition cursor-pointer items-center gap-2 shrink-0">
                                 <svg class="w-4 h-4 text-[#1c1b18]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="6 9 6 2 18 2 18 9" />
                                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -7346,13 +6425,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             if (!str) return str;
             const candleSvg = `<svg class="inline-block w-3.5 h-3.5 align-[-2px] me-0.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2C10.5 4.4 9.7 5.9 9.7 7.2c0 1.3 1 2.3 2.3 2.3s2.3-1 2.3-2.3c0-1.3-.8-2.8-2.3-5z" fill="#f59e0b"/><path d="M12 4.5c-.7 1.1-1.1 1.9-1.1 2.6 0 .6.5 1.1 1.1 1.1s1.1-.5 1.1-1.1c0-.7-.4-1.5-1.1-2.6z" fill="#fef08a"/><rect x="11.3" y="9" width="1.4" height="2" rx="0.5" fill="#78350f"/><rect x="8.2" y="10.8" width="7.6" height="9.4" rx="1.4" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/><rect x="6.5" y="19.6" width="11" height="2.4" rx="1.2" fill="#92400e"/></svg>`;
             if (str.trim().startsWith('נישואין:')) {
-                if (!str.includes('💍')) {
-                    if (/\(([^)]+)\)/.test(str)) {
-                        return str.replace(/\(([^)]+)\)/, '(💍 $1)');
-                    }
-                    return str.replace(/^(נישואין:\s*)(.+)$/, '$1💍 $2');
-                }
-                return str;
+                return str.replace(/💍\s*/g, '');
             }
             return str.replace(/\(([^)]*(?:תשרי|חשוון|מרחשוון|כסלו|טבת|שבט|אדר|ניסן|אייר|סיוון|סיון|תמוז|אב|אלול)[^)]*)\)/g, `(${candleSvg}$1)`);
         }
@@ -7786,7 +6859,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                     <option value="all" ${state.selectedBranch === 'all' ? 'selected' : ''}>🌿 כל הענפים (פנחס ואלטה־חנה)</option>
                                     <option value="toni_klotz" ${state.selectedBranch === 'toni_klotz' ? 'selected' : ''}>1. טוני ושלמה־זלמן קלוץ</option>
                                     <option value="avraham_fuhrer" ${state.selectedBranch === 'avraham_fuhrer' ? 'selected' : ''}>2. לייביש וגוסטי פירר</option>
-                                    <option value="menachem_fuhrer" ${state.selectedBranch === 'menachem_fuhrer' ? 'selected' : ''}>3. מנחם־מנדל ושרה פירר</option>
+                                    <option value="menachem_fuhrer" ${state.selectedBranch === 'menachem_fuhrer' ? 'selected' : ''}>3. מנחם ושרה פירר</option>
                                     <option value="liza_pitovsky" ${state.selectedBranch === 'liza_pitovsky' ? 'selected' : ''}>4. ליזה ומשה פיטובסקי</option>
                                     <option value="rachel_goldberg" ${state.selectedBranch === 'rachel_goldberg' ? 'selected' : ''}>5. רחל ואריה לאופר</option>
                                     <option value="shmuel_fuhrer" ${state.selectedBranch === 'shmuel_fuhrer' ? 'selected' : ''}>6. מוללו וגבי פירר</option>
@@ -7833,7 +6906,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         </div>
 
                         ${(!state.showBranchStats && state.treeMode === 'list') ? `
-                            <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ־PDF" aria-label="${printButtonAriaLabel} / שמירה כ־PDF" class="mr-auto px-3 py-1.5 rounded-xl bg-[#faf8f2] hover:bg-[#f2ece0] text-[#1c1b18] border border-[#d6c7a4] transition cursor-pointer inline-flex items-center gap-1.5 max-w-full sm:max-w-[260px]">
+                            <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ־PDF" aria-label="${printButtonAriaLabel} / שמירה כ־PDF" class="hidden sm:inline-flex mr-auto px-3 py-1.5 rounded-xl bg-[#faf8f2] hover:bg-[#f2ece0] text-[#1c1b18] border border-[#d6c7a4] transition cursor-pointer items-center gap-1.5 max-w-full sm:max-w-[260px]">
                                 <svg class="w-4 h-4 text-[#4a4337] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="6 9 6 2 18 2 18 9" />
                                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -7888,7 +6961,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                         </div>
                                         <div class="flex items-start gap-2 text-xs font-normal text-slate-600 leading-relaxed">
                                             <span class="w-1.5 h-1.5 rounded-full bg-[#C89D45] mt-1.5 shrink-0" aria-hidden="true"></span>
-                                            <span>${formatTreeDetailLine("נישואין: 24.8.1904 (💍 י\"ג באלול תרס\"ד)")}</span>
+                                            <span>${formatTreeDetailLine("נישואין: 24.8.1904 (י\"ג באלול תרס\"ד)")}</span>
                                         </div>
                                     </div>
                                     <p class="text-xs sm:text-sm font-semibold text-[#5E584E] pt-0.5">
@@ -7972,7 +7045,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                     <option value="all" ${state.mapBranch === 'all' ? 'selected' : ''}>🌿 מסלול ההורים: פנחס ואלטה־חנה</option>
                                     <option value="toni_klotz" ${state.mapBranch === 'toni_klotz' ? 'selected' : ''}>1. ענף טוני ושלמה־זלמן קלוץ</option>
                                     <option value="avraham_fuhrer" ${state.mapBranch === 'avraham_fuhrer' ? 'selected' : ''}>2. ענף לייביש וגוסטי פירר</option>
-                                    <option value="menachem_fuhrer" ${state.mapBranch === 'menachem_fuhrer' ? 'selected' : ''}>3. ענף מנחם־מנדל ושרה פירר</option>
+                                    <option value="menachem_fuhrer" ${state.mapBranch === 'menachem_fuhrer' ? 'selected' : ''}>3. ענף מנחם ושרה פירר</option>
                                     <option value="liza_pitovsky" ${state.mapBranch === 'liza_pitovsky' ? 'selected' : ''}>4. ענף ליזה ומשה פיטובסקי</option>
                                     <option value="rachel_goldberg" ${state.mapBranch === 'rachel_goldberg' ? 'selected' : ''}>5. ענף רחל ואריה לאופר</option>
                                     <option value="shmuel_fuhrer" ${state.mapBranch === 'shmuel_fuhrer' ? 'selected' : ''}>6. ענף מוללו וגבי פירר</option>
@@ -8023,26 +7096,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                         תחנה ${activeIdx + 1} מתוך ${stops.length}
                                     </span>
 
-                                    <a href="${activeStop.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeStop.mapQuery || activeStop.name.replace(/\s*\(\d+\)/g, '').split('←').pop().trim())}`}" target="_blank" rel="noopener noreferrer" title="פתיחה ב-Google Maps" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 hover:bg-blue-50 text-blue-800 border border-slate-300 hover:border-blue-400 text-xs font-bold transition shadow-2xs">
-                                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                                            <path fill="#1a73e8" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.26-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
-                                            <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 1.19.3 2.31.82 3.3L12 6.12V2z"/>
-                                            <path fill="#4285f4" d="M12 2v4.12l6.18 6.18c.52-.99.82-2.11.82-3.3 0-3.87-3.13-7-7-7z"/>
-                                            <path fill="#fbbc04" d="M5.82 12.3c.5.94 1.14 1.81 1.79 2.7L12 10.62 5.82 12.3z"/>
-                                            <path fill="#34a853" d="M12 10.62L7.61 15c.72.98 1.43 2.02 1.96 3.24.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.26-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4.3-.49.55-.99.76-1.51L12 10.62z"/>
-                                            <circle fill="#ffffff" cx="12" cy="9" r="2.7"/>
-                                        </svg>
-                                        <span dir="ltr">Google Maps</span>
-                                    </a>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${(activeStop.mapLinks || [{
+                                            label: 'Google Maps',
+                                            url: activeStop.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeStop.mapQuery || activeStop.name.replace(/\s*\(\d+\)/g, '').split('←').pop().trim())}`
+                                        }]).map(link => `
+                                            <a href="${link.url}" target="_blank" rel="noopener noreferrer" title="פתיחה ב-${link.label}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 hover:bg-blue-50 text-blue-800 border border-slate-300 hover:border-blue-400 text-xs font-bold transition shadow-2xs">
+                                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path fill="#1a73e8" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.26-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+                                                    <path fill="#ea4335" d="M12 2C8.13 2 5 5.13 5 9c0 1.19.3 2.31.82 3.3L12 6.12V2z"/>
+                                                    <path fill="#4285f4" d="M12 2v4.12l6.18 6.18c.52-.99.82-2.11.82-3.3 0-3.87-3.13-7-7-7z"/>
+                                                    <path fill="#fbbc04" d="M5.82 12.3c.5.94 1.14 1.81 1.79 2.7L12 10.62 5.82 12.3z"/>
+                                                    <path fill="#34a853" d="M12 10.62L7.61 15c.72.98 1.43 2.02 1.96 3.24.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.26-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4.3-.49.55-.99.76-1.51L12 10.62z"/>
+                                                    <circle fill="#ffffff" cx="12" cy="9" r="2.7"/>
+                                                </svg>
+                                                <span>${link.label}</span>
+                                            </a>
+                                        `).join('')}
+                                    </div>
                                 </div>
 
                                 <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
                                     ${activeStop.name}
                                 </h3>
 
-                                <p class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
+                                <div class="text-sm sm:text-base text-slate-700 leading-relaxed pt-1">
                                     ${activeStop.desc}
-                                </p>
+                                </div>
                             </div>
 
                             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
@@ -8068,6 +7148,134 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             `;
         }
 
+        function renderMigrationStopsOnLayer(layerGroup, stops, activeIdx) {
+            for (let i = 0; i < stops.length - 1; i++) {
+                const start = [stops[i].lat, stops[i].lng];
+                const end = [stops[i + 1].lat, stops[i + 1].lng];
+                const curve = createCurvedLatLngs(start, end);
+                const isVisited = i < activeIdx;
+                L.polyline(curve, {
+                    color: isVisited ? '#059669' : '#1d4ed8',
+                    weight: isVisited ? 4 : 3,
+                    opacity: isVisited ? 0.9 : 0.65,
+                    dashArray: isVisited ? null : '8, 6'
+                }).addTo(layerGroup);
+            }
+
+            stops.forEach((s, idx) => {
+                const isActive = idx === activeIdx;
+                const isVisited = idx < activeIdx;
+
+                // If stop has a twin root city (e.g. Dukla alongside Nowy Sącz), draw connecting line & twin pin
+                if (s.secondaryLocation) {
+                    const sec = s.secondaryLocation;
+                    L.polyline([[s.lat, s.lng], [sec.lat, sec.lng]], {
+                        color: isActive ? '#b45309' : (isVisited ? '#059669' : '#1d4ed8'),
+                        weight: isActive ? 3.5 : 2.5,
+                        opacity: 0.85,
+                        dashArray: '5, 5'
+                    }).addTo(layerGroup);
+
+                    const secMarkerHtml = `
+                        <div class="relative flex items-center justify-center w-8 h-8">
+                            ${isActive ? '<span class="absolute inset-0 rounded-full bg-amber-500 map-marker-pulse"></span>' : ''}
+                            <div class="relative w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-[11px] shadow-md border-2 transition ${
+                                isActive
+                                    ? 'bg-amber-700 text-white border-white scale-110'
+                                    : isVisited
+                                        ? 'bg-emerald-600 text-white border-white'
+                                        : 'bg-white text-slate-800 border-amber-700'
+                            }">
+                                ${idx + 1}ב
+                            </div>
+                        </div>
+                    `;
+                    const secIcon = L.divIcon({
+                        html: secMarkerHtml,
+                        className: '',
+                        iconSize: [32, 32],
+                        iconAnchor: [16, 16]
+                    });
+                    const secMarker = L.marker([sec.lat, sec.lng], { icon: secIcon }).addTo(layerGroup);
+                    secMarker.bindTooltip(`${sec.name.split(',')[0]}`, {
+                        permanent: isActive,
+                        direction: 'bottom',
+                        offset: [0, 14],
+                        className: 'font-bold text-xs px-2 py-1 rounded-lg shadow-sm'
+                    });
+                    secMarker.on('click', () => {
+                        state.mapStepIndex = idx;
+                        state.mapOverviewMode = false;
+                        renderCurrentView();
+                    });
+                }
+
+                const markerBadgeText = s.secondaryLocation ? `${idx + 1}א` : `${idx + 1}`;
+                const markerHtml = `
+                    <div class="relative flex items-center justify-center w-8 h-8">
+                        ${isActive ? '<span class="absolute inset-0 rounded-full bg-blue-500 map-marker-pulse"></span>' : ''}
+                        <div class="relative w-8 h-8 rounded-full flex items-center justify-center font-extrabold ${s.secondaryLocation ? 'text-[11px]' : 'text-xs'} shadow-md border-2 transition ${
+                            isActive
+                                ? 'bg-blue-700 text-white border-white scale-110'
+                                : isVisited
+                                    ? 'bg-emerald-600 text-white border-white'
+                                    : 'bg-white text-slate-800 border-blue-700'
+                        }">
+                            ${markerBadgeText}
+                        </div>
+                    </div>
+                `;
+                const icon = L.divIcon({
+                    html: markerHtml,
+                    className: '',
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16]
+                });
+
+                const marker = L.marker([s.lat, s.lng], { icon }).addTo(layerGroup);
+                const primaryShortName = s.secondaryLocation
+                    ? s.name.split('ו')[0].trim()
+                    : s.name.split(',')[0].replace(/\s*\(Altstadt-Süd\)/g, '').trim();
+                const label = s.secondaryLocation
+                    ? `${primaryShortName}`
+                    : `${idx + 1}. ${primaryShortName} (<span dir="ltr">${s.year}</span>)`;
+                marker.bindTooltip(label, {
+                    permanent: isActive,
+                    direction: 'top',
+                    offset: [0, -14],
+                    className: 'font-bold text-xs px-2 py-1 rounded-lg shadow-sm'
+                });
+
+                marker.on('click', () => {
+                    state.mapStepIndex = idx;
+                    state.mapOverviewMode = false;
+                    renderCurrentView();
+                });
+            });
+        }
+
+        function focusLeafletStopOrOverview(map, stops, activeStop) {
+            if (state.mapOverviewMode) {
+                const allCoords = [];
+                stops.forEach(s => {
+                    allCoords.push([s.lat, s.lng]);
+                    if (s.secondaryLocation) allCoords.push([s.secondaryLocation.lat, s.secondaryLocation.lng]);
+                });
+                const bounds = L.latLngBounds(allCoords);
+                map.fitBounds(bounds, { padding: [45, 45], maxZoom: 11 });
+            } else if (activeStop.secondaryLocation) {
+                const twinBounds = L.latLngBounds([
+                    [activeStop.lat, activeStop.lng],
+                    [activeStop.secondaryLocation.lat, activeStop.secondaryLocation.lng]
+                ]);
+                map.fitBounds(twinBounds, { padding: [65, 65], maxZoom: 9 });
+            } else {
+                map.flyTo([activeStop.lat, activeStop.lng], activeStop.zoom || 8, {
+                    duration: 1.4
+                });
+            }
+        }
+
         function initOrUpdateLeafletMap() {
             const container = document.getElementById('leafletMigrationMap');
             if (!container || typeof L === 'undefined') return;
@@ -8079,68 +7287,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             if (state.leafletMap && document.getElementById('leafletMigrationMap')._leaflet_id) {
                 const layerGroup = state.leafletLayerGroup;
                 layerGroup.clearLayers();
-
-                for (let i = 0; i < stops.length - 1; i++) {
-                    const start = [stops[i].lat, stops[i].lng];
-                    const end = [stops[i + 1].lat, stops[i + 1].lng];
-                    const curve = createCurvedLatLngs(start, end);
-                    const isVisited = i < state.mapStepIndex;
-                    L.polyline(curve, {
-                        color: isVisited ? '#059669' : '#1d4ed8',
-                        weight: isVisited ? 4 : 3,
-                        opacity: isVisited ? 0.9 : 0.65,
-                        dashArray: isVisited ? null : '8, 6'
-                    }).addTo(layerGroup);
-                }
-
-                stops.forEach((s, idx) => {
-                    const isActive = idx === state.mapStepIndex;
-                    const isVisited = idx < state.mapStepIndex;
-                    const markerHtml = `
-                        <div class="relative flex items-center justify-center w-8 h-8">
-                            ${isActive ? '<span class="absolute inset-0 rounded-full bg-blue-500 map-marker-pulse"></span>' : ''}
-                            <div class="relative w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-xs shadow-md border-2 transition ${
-                                isActive
-                                    ? 'bg-blue-700 text-white border-white scale-110'
-                                    : isVisited
-                                        ? 'bg-emerald-600 text-white border-white'
-                                        : 'bg-white text-slate-800 border-blue-700'
-                            }">
-                                ${idx + 1}
-                            </div>
-                        </div>
-                    `;
-                    const icon = L.divIcon({
-                        html: markerHtml,
-                        className: '',
-                        iconSize: [32, 32],
-                        iconAnchor: [16, 16]
-                    });
-
-                    const marker = L.marker([s.lat, s.lng], { icon }).addTo(layerGroup);
-                    const label = `${idx + 1}. ${s.name.split(',')[0].replace(/\s*\(Altstadt-Süd\)/g, '').trim()} (<span dir="ltr">${s.year}</span>)`;
-                    marker.bindTooltip(label, {
-                        permanent: isActive,
-                        direction: 'top',
-                        offset: [0, -14],
-                        className: 'font-bold text-xs px-2 py-1 rounded-lg shadow-sm'
-                    });
-
-                    marker.on('click', () => {
-                        state.mapStepIndex = idx;
-                        state.mapOverviewMode = false;
-                        renderCurrentView();
-                    });
-                });
-
-                if (state.mapOverviewMode) {
-                    const bounds = L.latLngBounds(stops.map(s => [s.lat, s.lng]));
-                    state.leafletMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 11 });
-                } else {
-                    state.leafletMap.flyTo([activeStop.lat, activeStop.lng], activeStop.zoom || 8, {
-                        duration: 1.4
-                    });
-                }
+                renderMigrationStopsOnLayer(layerGroup, stops, state.mapStepIndex);
+                focusLeafletStopOrOverview(state.leafletMap, stops, activeStop);
                 return;
             }
 
@@ -8165,70 +7313,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             const layerGroup = L.layerGroup().addTo(map);
             state.leafletLayerGroup = layerGroup;
 
-            for (let i = 0; i < stops.length - 1; i++) {
-                const start = [stops[i].lat, stops[i].lng];
-                const end = [stops[i + 1].lat, stops[i + 1].lng];
-                const curve = createCurvedLatLngs(start, end);
-                const isVisited = i < state.mapStepIndex;
-                L.polyline(curve, {
-                    color: isVisited ? '#059669' : '#1d4ed8',
-                    weight: isVisited ? 4 : 3,
-                    opacity: isVisited ? 0.9 : 0.65,
-                    dashArray: isVisited ? null : '8, 6'
-                }).addTo(layerGroup);
-            }
-
-            stops.forEach((s, idx) => {
-                const isActive = idx === state.mapStepIndex;
-                const isVisited = idx < state.mapStepIndex;
-                const markerHtml = `
-                    <div class="relative flex items-center justify-center w-8 h-8">
-                        ${isActive ? '<span class="absolute inset-0 rounded-full bg-blue-500 map-marker-pulse"></span>' : ''}
-                        <div class="relative w-8 h-8 rounded-full flex items-center justify-center font-extrabold text-xs shadow-md border-2 transition ${
-                            isActive
-                                ? 'bg-blue-700 text-white border-white scale-110'
-                                : isVisited
-                                    ? 'bg-emerald-600 text-white border-white'
-                                    : 'bg-white text-slate-800 border-blue-700'
-                        }">
-                            ${idx + 1}
-                        </div>
-                    </div>
-                `;
-                const icon = L.divIcon({
-                    html: markerHtml,
-                    className: '',
-                    iconSize: [32, 32],
-                    iconAnchor: [16, 16]
-                });
-
-                const marker = L.marker([s.lat, s.lng], { icon }).addTo(layerGroup);
-                const label = `${idx + 1}. ${s.name.split(',')[0].replace(/\s*\(Altstadt-Süd\)/g, '').trim()} (<span dir="ltr">${s.year}</span>)`;
-                marker.bindTooltip(label, {
-                    permanent: isActive,
-                    direction: 'top',
-                    offset: [0, -14],
-                    className: 'font-bold text-xs px-2 py-1 rounded-lg shadow-sm'
-                });
-
-                marker.on('click', () => {
-                    state.mapStepIndex = idx;
-                    state.mapOverviewMode = false;
-                    renderCurrentView();
-                });
-            });
+            renderMigrationStopsOnLayer(layerGroup, stops, state.mapStepIndex);
 
             setTimeout(() => {
                 if (state.leafletMap) {
                     state.leafletMap.invalidateSize();
-                    if (state.mapOverviewMode) {
-                        const bounds = L.latLngBounds(stops.map(s => [s.lat, s.lng]));
-                        state.leafletMap.fitBounds(bounds, { padding: [45, 45], maxZoom: 11 });
-                    } else {
-                        state.leafletMap.flyTo([activeStop.lat, activeStop.lng], activeStop.zoom || 8, {
-                            duration: 0.8
-                        });
-                    }
+                    focusLeafletStopOrOverview(state.leafletMap, stops, activeStop);
                 }
             }, 100);
         }
@@ -8340,7 +7430,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                         <option value="all" ${state.selectedBranch === 'all' ? 'selected' : ''}>🌿 כל הענפים (פנחס ואלטה־חנה)</option>
                                         <option value="toni_klotz" ${state.selectedBranch === 'toni_klotz' ? 'selected' : ''}>1. טוני ושלמה־זלמן קלוץ</option>
                                         <option value="avraham_fuhrer" ${state.selectedBranch === 'avraham_fuhrer' ? 'selected' : ''}>2. לייביש וגוסטי פירר</option>
-                                        <option value="menachem_fuhrer" ${state.selectedBranch === 'menachem_fuhrer' ? 'selected' : ''}>3. מנחם־מנדל ושרה פירר</option>
+                                        <option value="menachem_fuhrer" ${state.selectedBranch === 'menachem_fuhrer' ? 'selected' : ''}>3. מנחם ושרה פירר</option>
                                         <option value="liza_pitovsky" ${state.selectedBranch === 'liza_pitovsky' ? 'selected' : ''}>4. ליזה ומשה פיטובסקי</option>
                                         <option value="rachel_goldberg" ${state.selectedBranch === 'rachel_goldberg' ? 'selected' : ''}>5. רחל ואריה לאופר</option>
                                         <option value="shmuel_fuhrer" ${state.selectedBranch === 'shmuel_fuhrer' ? 'selected' : ''}>6. מוללו וגבי פירר</option>
@@ -8351,7 +7441,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                     </svg>
                                 </div>
 
-                                <button id="printYahrzeitBtn" type="button" title="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" aria-label="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" class="mr-auto px-3.5 py-2 rounded-xl bg-[#f3efe2] hover:bg-[#ebe4d1] text-[#1c1b18] shadow-2xs border border-[#cfa84c] transition cursor-pointer inline-flex items-center gap-2 shrink-0">
+                                <button id="printYahrzeitBtn" type="button" title="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" aria-label="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" class="no-print hidden sm:inline-flex mr-auto px-3.5 py-2 rounded-xl bg-[#f3efe2] hover:bg-[#ebe4d1] text-[#1c1b18] shadow-2xs border border-[#cfa84c] transition cursor-pointer items-center gap-2 shrink-0">
                                     <svg class="w-4 h-4 text-[#1c1b18] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <polyline points="6 9 6 2 18 2 18 9" />
                                         <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -8393,7 +7483,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
 
         // ==========================================
-        // 8. MAIN RENDER & EVENT BINDING
+        // 7. STATISTICS & FOOTER HELPERS
         // ==========================================
         function computeBranchBreakdownStats() {
             const allBranchStats = BRANCH_DEFS.map(b => {
@@ -8484,7 +7574,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                             const isDimmed = state.selectedBranch !== 'all' && !isSelected;
                             const totalHeightPct = Math.max(6, Math.round((b.totalDirect / maxChartVal) * 100));
 
-                            // Segment percentages inside the stacked column
                             const seg1 = (b.gen1 / b.totalDirect) * 100;
                             const seg2 = (b.gen2 / b.totalDirect) * 100;
                             const seg3 = (b.gen3 / b.totalDirect) * 100;
@@ -8690,19 +7779,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         }
 
         function triggerCleanPrint(onAfterCleanup) {
-            const wasDark = document.documentElement.classList.contains('dark-mode');
-            if (wasDark) {
-                document.documentElement.classList.remove('dark-mode');
-            }
-
             let cleanedUp = false;
             const cleanup = () => {
                 if (cleanedUp) return;
                 cleanedUp = true;
                 window.removeEventListener('afterprint', cleanup);
-                if (wasDark) {
-                    document.documentElement.classList.add('dark-mode');
-                }
                 if (typeof onAfterCleanup === 'function') {
                     onAfterCleanup();
                 }
@@ -9109,39 +8190,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         // 8. INITIALIZATION
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
-            const themeToggleBtns = [
-                document.getElementById('themeToggleBtn'),
-                document.getElementById('themeToggleBtnMobile')
-            ].filter(Boolean);
-
-            function applyThemeMode(isDark) {
-                document.documentElement.classList.toggle('dark-mode', isDark);
-                document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', isDark));
-                document.querySelectorAll('.theme-icon-sun').forEach(el => el.classList.toggle('hidden', !isDark));
-                const label = isDark ? 'מעבר למצב יום' : 'מעבר למצב לילה';
-                themeToggleBtns.forEach(btn => {
-                    btn.title = label;
-                    btn.setAttribute('aria-label', label);
-                    btn.setAttribute('aria-checked', isDark ? 'true' : 'false');
-                });
-            }
-
-            let initialDark = false;
-            try {
-                initialDark = sessionStorage.getItem('fuhrer_theme_mode') === 'dark';
-            } catch (e) {}
-            applyThemeMode(initialDark);
-
-            themeToggleBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const nextDark = !document.documentElement.classList.contains('dark-mode');
-                    applyThemeMode(nextDark);
-                    try {
-                        sessionStorage.setItem('fuhrer_theme_mode', nextDark ? 'dark' : 'light');
-                    } catch (e) {}
-                });
-            });
-
             // Home Logo Icon (🌳) -> Reset filters/state within current view & scroll to top
             const homeLogoBtn = document.getElementById('homeLogoBtn');
             if (homeLogoBtn) {
@@ -9288,31 +8336,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows].join('\r\n');
                 triggerFileDownload(csvContent, 'fuhrer-family-tree.csv', 'text/csv;charset=utf-8');
             });
-
-            function downloadFullHtmlFile() {
-                const clonedDoc = document.documentElement.cloneNode(true);
-                const clonedMain = clonedDoc.querySelector('#mainContent');
-                if (clonedMain) clonedMain.innerHTML = '<!-- Dynamic Content Rendered Here -->';
-                const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
-                triggerFileDownload(fullHtml, 'fuhrer-family-app.html', 'text/html;charset=utf-8');
-            }
-
-            const topDownloadHtmlBtn = document.getElementById('topDownloadHtmlBtn');
-            if (topDownloadHtmlBtn) {
-                topDownloadHtmlBtn.addEventListener('click', downloadFullHtmlFile);
-            }
-
-            const jumpToFooterBtn = document.getElementById('jumpToFooterBtn');
-            if (jumpToFooterBtn) {
-                jumpToFooterBtn.addEventListener('click', () => {
-                    const footerEl = document.getElementById('appFooter');
-                    if (footerEl) {
-                        footerEl.scrollIntoView({ behavior: 'smooth' });
-                    } else {
-                        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
-                    }
-                });
-            }
 
             const photoLightboxModal = document.getElementById('photoLightboxModal');
             const closePhotoLightboxBtn = document.getElementById('closePhotoLightboxBtn');
