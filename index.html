@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="he" dir="rtl"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,31 +17,30 @@
     <style>
         body {
             font-family: 'Heebo', 'Inter', sans-serif;
-            background-color: #F4EFE6;
+            background-color: #F4F6F9;
             background-image:
-                url("BG.jpg"),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cdefs%3E%3Cfilter id='distressedPaper' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.022' numOctaves='5' seed='27' stitchTiles='stitch' result='folds'/%3E%3CfeDiffuseLighting in='folds' lighting-color='%23fbf8f2' surfaceScale='2.2' result='litFolds'%3E%3CfeDistantLight azimuth='135' elevation='54'/%3E%3C/feDiffuseLighting%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' seed='9' stitchTiles='stitch' result='grain'/%3E%3CfeColorMatrix in='grain' type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.38  0 0 0 0 0.32  0 0 0 0.08 0' result='grainTint'/%3E%3CfeBlend mode='multiply' in='litFolds' in2='grainTint'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='512' height='512' fill='%23f4efe6'/%3E%3Crect width='512' height='512' filter='url(%23distressedPaper)' opacity='0.65'/%3E%3C/svg%3E");
-            background-size: 512px 512px, 512px 512px;
-            background-repeat: repeat, repeat;
-            background-attachment: fixed, scroll;
-            color: #221F1B;
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cdefs%3E%3Cfilter id='cottonPaper' x='0%25' y='0%25' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.024' numOctaves='4' seed='19' stitchTiles='stitch' result='folds'/%3E%3CfeDiffuseLighting in='folds' lighting-color='%23ffffff' surfaceScale='1.6' result='litFolds'%3E%3CfeDistantLight azimuth='135' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' seed='7' stitchTiles='stitch' result='grain'/%3E%3CfeColorMatrix in='grain' type='matrix' values='0 0 0 0 0.12  0 0 0 0 0.23  0 0 0 0 0.37  0 0 0 0.04 0' result='grainTint'/%3E%3CfeBlend mode='multiply' in='litFolds' in2='grainTint'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='512' height='512' fill='%23F4F6F9'/%3E%3Crect width='512' height='512' filter='url(%23cottonPaper)' opacity='0.55'/%3E%3C/svg%3E");
+            background-size: 512px 512px;
+            background-repeat: repeat;
+            background-attachment: scroll;
+            color: #162232;
         }
-        /* Archive Paper Cards Override ("קלף ארכיוני ודיו חם") */
+        /* Cotton Paper & Navy Ink Cards Override ("דיו כחול ונייר כותנה") */
         #mainContent .bg-white {
-            background-color: rgba(252, 251, 247, 0.92) !important;
-            border-color: #DDD6C7 !important;
+            background-color: rgba(255, 255, 255, 0.96) !important;
+            border-color: #D5DDE8 !important;
         }
         #mainContent .bg-slate-50,
         #mainContent .bg-slate-50\/90,
         #mainContent .bg-slate-50\/60,
         #mainContent .bg-slate-50\/50,
         #mainContent .bg-slate-50\/80 {
-            background-color: #F6F2E8 !important;
-            border-color: #E3DCCD !important;
+            background-color: #EEF2F7 !important;
+            border-color: #D8E0EB !important;
         }
         /* Restore Generation Right-Border Colors on Tree Cards */
         #mainContent .border-r-blue-600 {
-            border-right-color: #2563eb !important;
+            border-right-color: #1E3A5F !important;
         }
         #mainContent .border-r-emerald-600 {
             border-right-color: #059669 !important;
@@ -56,39 +55,39 @@
             border-right-color: #0891b2 !important;
         }
         #mainContent .text-slate-900 {
-            color: #221F1B !important;
+            color: #132133 !important;
         }
         #mainContent .text-slate-700,
         #mainContent .text-slate-800 {
-            color: #36312A !important;
+            color: #26364A !important;
         }
         #mainContent .text-slate-500,
         #mainContent .text-slate-600 {
-            color: #5E584E !important;
+            color: #516278 !important;
         }
-        /* Warm Antique Gold & Olive Accent Refinements */
+        /* Royal Navy & Bronze-Gold Accent Refinements */
         #mainContent .bg-amber-50,
         #mainContent .bg-amber-50\/90,
         #mainContent .bg-amber-50\/70 {
-            background-color: #F5ECD7 !important;
-            border-color: #D8BE86 !important;
+            background-color: #F4F7FB !important;
+            border-color: #B9C8DC !important;
         }
         #mainContent .text-amber-950,
         #mainContent .text-amber-900 {
-            color: #6B4C12 !important;
+            color: #1E3A5F !important;
         }
         #mainContent .text-emerald-700 {
-            color: #3D5A45 !important;
+            color: #1E4E79 !important;
         }
         #mainContent .text-emerald-700:hover,
         #mainContent .hover\:text-emerald-900:hover {
-            color: #273C2D !important;
+            color: #123250 !important;
         }
         #mainContent .bg-emerald-50\/90 {
-            background-color: #EBF1EC !important;
+            background-color: #E8EFF7 !important;
         }
         #mainContent .decoration-emerald-500\/70 {
-            text-decoration-color: rgba(61, 90, 69, 0.55) !important;
+            text-decoration-color: rgba(30, 78, 121, 0.5) !important;
         }
         .leaflet-container {
             font-family: 'Heebo', 'Inter', sans-serif !important;
@@ -100,15 +99,15 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #e5e2d9;
+            background: #e2e8f0;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb {
-            background: #b8b3a4;
+            background: #94a3b8;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #969080;
+            background: #64748b;
         }
         @keyframes pulseRing {
             0% { transform: scale(0.95); opacity: 0.7; }
@@ -141,13 +140,13 @@
             top: 0;
             width: 50%;
             height: 22px;
-            border-top: 2px solid #b5a487;
+            border-top: 2px solid #93A8C1;
         }
         /* In RTL flex-direction: row, ::before covers the RIGHT half (right: 0, width: 50%)
            and ::after covers the LEFT half (left: 0, width: 50%), meeting at the exact 50% center! */
         .fc-tree-li::before {
             right: 0;
-            border-left: 2px solid #b5a487;
+            border-left: 2px solid #93A8C1;
         }
         .fc-tree-li::after {
             left: 0;
@@ -164,7 +163,7 @@
             display: none;
         }
         .fc-tree-li:first-child::after {
-            border-right: 2px solid #b5a487;
+            border-right: 2px solid #93A8C1;
             border-top-right-radius: 8px;
         }
         /* Last child is on the LEFT edge: hide left half (::after) and round top-left of right half (::before) */
@@ -179,7 +178,7 @@
             position: absolute;
             top: 0;
             left: 50%;
-            border-left: 2px solid #b5a487;
+            border-left: 2px solid #93A8C1;
             width: 0;
             height: 22px;
         }
@@ -392,16 +391,16 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#F5ECD7] selection:text-[#221F1B]">
+<body class="min-h-screen flex flex-col selection:bg-[#DCE6F2] selection:text-[#132133]">
 
-    <!-- Top Header & Navigation (Warm Archival Sandstone Theme) -->
-    <header class="bg-[#D8CCB8]/95 backdrop-blur-md text-[#221F1B] shadow-md border-b-2 border-[#B8924A] sticky top-0 z-40">
+    <!-- Top Header & Navigation (Royal Navy & Cotton Paper Theme) -->
+    <header class="bg-[#1E3A5F]/95 backdrop-blur-md text-white shadow-md border-b-2 border-[#B8862D] sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 sm:py-2">
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 sm:gap-3">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <button id="homeLogoBtn" type="button" title="חזרה לדף הנחיתה הראשי (עץ משפחה)" aria-label="חזרה לדף הנחיתה הראשי (עץ משפחה)" class="text-lg sm:text-2xl hover:scale-110 active:scale-95 transition transform cursor-pointer select-none focus:outline-none shrink-0">🌳</button>
-                        <h1 id="appMainTitle" class="text-base sm:text-xl md:text-2xl font-extrabold tracking-tight text-[#221F1B] truncate">
+                        <h1 id="appMainTitle" class="text-base sm:text-xl md:text-2xl font-extrabold tracking-tight text-white truncate">
                             תולדות פנחס ואלטה־חנה פירר
                         </h1>
                     </div>
@@ -410,26 +409,26 @@
                 <!-- Developer Quick Action Bar (Search) -->
                 <div class="flex items-center gap-2 w-full md:w-auto">
                     <div id="topSearchContainer" class="relative flex-1 md:w-56">
-                        <input id="treeSearchInput" type="text" value="" placeholder="חיפוש בעץ משפחה..." class="w-full pr-8 pl-7 py-1 rounded-full bg-[#FCFBF7] hover:bg-white focus:bg-white text-[#221F1B] placeholder-[#5E584E] border border-[#B3A284] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#B58428]/60 transition">
-                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5E584E] pointer-events-none text-xs sm:text-sm">🔍</span>
-                        <button id="clearSearchBtn" type="button" title="נקה חיפוש" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-[#5E584E] hover:text-[#221F1B] text-xs font-bold cursor-pointer">✕</button>
+                        <input id="treeSearchInput" type="text" value="" placeholder="חיפוש בעץ המשפחה..." class="w-full pr-8 pl-7 py-1 rounded-full bg-white/95 hover:bg-white focus:bg-white text-[#132133] placeholder-[#516278] border border-[#8BA3C1] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4A446] transition">
+                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#516278] pointer-events-none text-xs sm:text-sm">🔍</span>
+                        <button id="clearSearchBtn" type="button" title="נקה חיפוש" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 text-[#516278] hover:text-[#132133] text-xs font-bold cursor-pointer">✕</button>
                     </div>
                 </div>
             </div>
 
             <!-- Navigation Tabs & Branch Filter Bar -->
-            <div class="mt-2 sm:mt-2.5 pt-2 sm:pt-2.5 border-t border-[#B3A284] flex items-center justify-between gap-2">
+            <div class="mt-2 sm:mt-2.5 pt-2 sm:pt-2.5 border-t border-white/20 flex items-center justify-between gap-2">
                 <nav class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full sm:w-auto" role="tablist">
-                    <button data-view="tree" class="view-tab-btn active-tab-pill px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold transition cursor-pointer bg-[#5C492E] text-[#FCFBF7] border-2 border-[#D4AA4E] shadow-sm text-center whitespace-nowrap">
+                    <button data-view="tree" class="view-tab-btn active-tab-pill px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold transition cursor-pointer bg-white text-[#1E3A5F] border-2 border-[#D4A446] shadow-sm text-center whitespace-nowrap">
                         🌿 <span data-i18n="tabTree">עץ משפחה</span>
                     </button>
-                    <button data-view="history" class="view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#EDE5D5] hover:bg-[#FCFBF7] text-[#221F1B] border border-[#B3A284] text-center whitespace-nowrap">
+                    <button data-view="history" class="view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#284B77] hover:bg-[#325C8F] text-white border border-white/25 text-center whitespace-nowrap">
                         📜 <span data-i18n="tabHistory">תולדות וייחוס</span>
                     </button>
-                    <button data-view="map" class="view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#EDE5D5] hover:bg-[#FCFBF7] text-[#221F1B] border border-[#B3A284] text-center whitespace-nowrap">
+                    <button data-view="map" class="view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#284B77] hover:bg-[#325C8F] text-white border border-white/25 text-center whitespace-nowrap">
                         🗺️ <span data-i18n="tabMap">מפות נדודים</span>
                     </button>
-                    <button data-view="yahrzeit" class="view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#EDE5D5] hover:bg-[#FCFBF7] text-[#221F1B] border border-[#B3A284] text-center whitespace-nowrap">
+                    <button data-view="yahrzeit" class="view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#284B77] hover:bg-[#325C8F] text-white border border-white/25 text-center whitespace-nowrap">
                         🕯️ <span data-i18n="tabYahrzeit">ימי זיכרון</span>
                     </button>
                 </nav>
@@ -441,79 +440,79 @@
     <main id="mainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"><!-- Dynamic Content Rendered Here --></main>
 
     <!-- Footer -->
-    <footer id="appFooter" class="bg-[#23221e] text-[#b8b4a8] pt-6 pb-20 sm:pb-6 px-4 mt-10 border-t border-[#383630]">
+    <footer id="appFooter" class="bg-[#152842] text-[#cbd5e1] pt-6 pb-20 sm:pb-6 px-4 mt-10 border-t-2 border-[#B8862D]">
         <!-- Family Statistics & Generation Color Legend Bar -->
         <div id="footerStatsLegendBar" class="max-w-7xl mx-auto flex flex-col items-center justify-center gap-2.5 text-xs">
             <!-- Dynamic Summary Line -->
-            <div id="footerStatsContent" class="flex flex-wrap items-center justify-center gap-2 text-[#e5e2d9]">
-                <span class="px-3 py-1 rounded-full bg-[#2e2c27] border border-[#44413a] text-[#f3f1ea] font-semibold">
+            <div id="footerStatsContent" class="flex flex-wrap items-center justify-center gap-2 text-slate-100">
+                <span class="px-3 py-1 rounded-full bg-[#1E3A5F] border border-[#345988] text-white font-semibold">
                     492 נפשות בעץ ( 382 צאצאים • 109 בתי אב )
                 </span>
             </div>
 
             <!-- Unified Generation Color Legend & Counts -->
             <div id="footerLegendContent" class="flex flex-wrap items-center justify-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2e2c27]/80 border border-[#44413a] text-[#e5e2d9] text-[11px] font-medium">
-                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
                     <span>דור א' - ילדים</span>
                     <strong class="text-white font-bold">(7)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2e2c27]/80 border border-[#44413a] text-[#e5e2d9] text-[11px] font-medium">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
                     <span>דור ב' - נכדים</span>
                     <strong class="text-white font-bold">(17)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2e2c27]/80 border border-[#44413a] text-[#e5e2d9] text-[11px] font-medium">
-                    <span class="w-2.5 h-2.5 rounded-full bg-violet-500 shrink-0"></span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full bg-violet-400 shrink-0"></span>
                     <span>דור ג' - נינים</span>
                     <strong class="text-white font-bold">(56)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2e2c27]/80 border border-[#44413a] text-[#e5e2d9] text-[11px] font-medium">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
                     <span class="w-2.5 h-2.5 rounded-full bg-orange-400 shrink-0"></span>
                     <span>דור ד' - חימשים</span>
                     <strong class="text-white font-bold">(188)</strong>
                 </span>
             
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2e2c27]/80 border border-[#44413a] text-[#e5e2d9] text-[11px] font-medium">
-                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 shrink-0"></span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
                     <span>דור ה' - בני חימשים</span>
                     <strong class="text-white font-bold">(114)</strong>
                 </span>
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto mt-5 pt-4 border-t border-[#383630] flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto mt-5 pt-4 border-t border-[#284770] flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div class="text-center lg:text-right">
-                <p class="font-semibold text-[#f3f1ea]" id="footerTitle">ארכיון ותולדות משפחת פירר - צאצאי פנחס ואלטה־חנה פירר</p>
-                <p class="text-xs text-[#a39f93] mt-0.5" id="footerSub">נערך לאחרונה: דצמבר 2026</p>
+                <p class="font-semibold text-white" id="footerTitle">ארכיון ותולדות משפחת פירר - צאצאי פנחס ואלטה־חנה פירר</p>
+                <p class="text-xs text-[#9fb3cc] mt-0.5" id="footerSub">נערך לאחרונה: דצמבר 2026</p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 <!-- Export / Download Family Tree Bar (Subtle with SVG Download Icon) -->
-                <div class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#2e2c27]/60 border border-[#44413a] text-[#b8b4a8]">
-                    <span id="footerExportIcon" title="הורדת נתוני העץ" class="inline-flex items-center justify-center text-[#b8b4a8] px-0.5" aria-label="הורדת נתוני העץ">
+                <div class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#1E3A5F]/80 border border-[#345988] text-[#cbd5e1]">
+                    <span id="footerExportIcon" title="הורדת נתוני העץ" class="inline-flex items-center justify-center text-[#cbd5e1] px-0.5" aria-label="הורדת נתוני העץ">
                         <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
                     </span>
-                    <button id="downloadGedcomBtn" title="הורדת קובץ GEDCOM" class="px-1.5 py-0.5 rounded-full bg-transparent hover:bg-[#3a3832] text-[#b8b4a8] hover:text-[#faf9f5] text-[10px] leading-none font-normal tracking-tight transition cursor-pointer">
+                    <button id="downloadGedcomBtn" title="הורדת קובץ GEDCOM" class="px-1.5 py-0.5 rounded-full bg-transparent hover:bg-[#2B4F7E] text-[#cbd5e1] hover:text-white text-[10px] leading-none font-normal tracking-tight transition cursor-pointer">
                         GEDCOM
                     </button>
-                    <button id="downloadJsonBtn" title="הורדת קובץ JSON" class="px-1.5 py-0.5 rounded-full bg-transparent hover:bg-[#3a3832] text-[#b8b4a8] hover:text-[#faf9f5] text-[10px] leading-none font-normal tracking-tight transition cursor-pointer">
+                    <button id="downloadJsonBtn" title="הורדת קובץ JSON" class="px-1.5 py-0.5 rounded-full bg-transparent hover:bg-[#2B4F7E] text-[#cbd5e1] hover:text-white text-[10px] leading-none font-normal tracking-tight transition cursor-pointer">
                         JSON
                     </button>
-                    <button id="downloadCsvBtn" title="הורדת קובץ CSV (Excel)" class="px-1.5 py-0.5 rounded-full bg-transparent hover:bg-[#3a3832] text-[#b8b4a8] hover:text-[#faf9f5] text-[10px] leading-none font-normal tracking-tight transition cursor-pointer">
+                    <button id="downloadCsvBtn" title="הורדת קובץ CSV (Excel)" class="px-1.5 py-0.5 rounded-full bg-transparent hover:bg-[#2B4F7E] text-[#cbd5e1] hover:text-white text-[10px] leading-none font-normal tracking-tight transition cursor-pointer">
                         CSV
                     </button>
                 </div>
 
-                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pinilev@gmail.com&amp;su=%D7%AA%D7%95%D7%9C%D7%93%D7%95%D7%AA%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%20%D7%A4%D7%99%D7%A8%D7%A8" target="_blank" rel="noopener noreferrer" title="שליחת אימייל דרך Gmail" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2e2c27]/60 hover:bg-[#3a3832] text-[#b8b4a8] hover:text-[#faf9f5] border border-[#44413a] text-[11px] font-medium transition cursor-pointer">
-                    <svg class="w-3.5 h-3.5 text-[#b8b4a8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=pinilev@gmail.com&amp;su=%D7%AA%D7%95%D7%9C%D7%93%D7%95%D7%AA%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%20%D7%A4%D7%99%D7%A8%D7%A8" target="_blank" rel="noopener noreferrer" title="שליחת אימייל דרך Gmail" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1E3A5F]/80 hover:bg-[#2B4F7E] text-[#cbd5e1] hover:text-white border border-[#345988] text-[11px] font-medium transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-[#cbd5e1] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                     </svg>
@@ -524,19 +523,19 @@
     </footer>
 
     <!-- Floating Back-to-Top Button -->
-    <button id="backToTopBtn" title="חזרה לראש העמוד" aria-label="חזרה לראש העמוד" class="fixed bottom-5 left-5 z-30 w-11 h-11 rounded-full bg-[#cfa84c] hover:bg-[#dfb95d] text-[#1c1b18] font-extrabold text-lg shadow-xl border-2 border-[#faf7f0] flex items-center justify-center transition transform hover:scale-105 active:scale-95 cursor-pointer">
+    <button id="backToTopBtn" title="חזרה לראש העמוד" aria-label="חזרה לראש העמוד" class="fixed bottom-5 left-5 z-30 w-11 h-11 rounded-full bg-[#1E3A5F] hover:bg-[#2A4F7E] text-white font-extrabold text-lg shadow-xl border-2 border-[#D4A446] flex items-center justify-center transition transform hover:scale-105 active:scale-95 cursor-pointer">
         ↑
     </button>
 
     <!-- Photo Lightbox Modal -->
     <div id="photoLightboxModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="photoLightboxCaption">
-        <div class="relative max-w-3xl w-full bg-[#FCFBF7] rounded-2xl p-3 sm:p-4 shadow-2xl border-2 border-[#C89D45] flex flex-col items-center">
-            <button id="closePhotoLightboxBtn" type="button" title="סגור תמונה" aria-label="סגור תמונה" class="absolute -top-3.5 -left-3.5 w-9 h-9 rounded-full bg-[#221F1B] hover:bg-[#3e382e] text-[#FCFBF7] border-2 border-[#C89D45] shadow-lg flex items-center justify-center text-base font-bold cursor-pointer transition">✕</button>
-            <img id="photoLightboxImg" src="Pinhas&amp;Hanna.jpg" alt="פנחס ואלטה־חנה פירר - קלן, שנות השלושים" class="max-h-[76vh] w-auto max-w-full object-contain rounded-xl border border-[#DDD6C7]">
-            <p id="photoLightboxCaption" class="mt-3 text-sm sm:text-base font-extrabold text-[#221F1B] text-center">
+        <div class="relative max-w-3xl w-full bg-white rounded-2xl p-3 sm:p-4 shadow-2xl border-2 border-[#B8862D] flex flex-col items-center">
+            <button id="closePhotoLightboxBtn" type="button" title="סגור תמונה" aria-label="סגור תמונה" class="absolute -top-3.5 -left-3.5 w-9 h-9 rounded-full bg-[#1E3A5F] hover:bg-[#2A4F7E] text-white border-2 border-[#D4A446] shadow-lg flex items-center justify-center text-base font-bold cursor-pointer transition">✕</button>
+            <img id="photoLightboxImg" src="Pinhas&amp;Hanna.jpg" alt="פנחס ואלטה־חנה פירר - קלן, שנות השלושים" class="max-h-[76vh] w-auto max-w-full object-contain rounded-xl border border-[#D5DDE8]">
+            <p id="photoLightboxCaption" class="mt-3 text-sm sm:text-base font-extrabold text-[#132133] text-center">
                 פנחס ואלטה־חנה פירר
             </p>
-            <p class="mt-0.5 text-xs sm:text-sm font-medium text-[#5E584E] text-center">
+            <p class="mt-0.5 text-xs sm:text-sm font-medium text-[#516278] text-center">
                 קלן, שנות השלושים
             </p>
         </div>
@@ -3632,7 +3631,7 @@
 1 FAMC @F3@
 1 FAMS @F15@
 1 NOTE מקומות מגורים / מסלול: צאנז, גליציה > דוקלה, גליציה > אנטוורפן, בלגיה > לנדשטול, גרמניה > קלן, גרמניה (בי"ס עממי ובי"ס לפקידות; עבד מגיל 14 בחברת המתכות "ליסאוער" - Lissauer) > הכשרה חקלאית ברודגס ובגרינגסהוף, גרמניה (1930) > קבוצת רודגס, פ"ת (עלייה ספטמבר 1932 באונייה "אדריה" מטריאסטה; נישואין 1934) > ממקימי כפר פינס (1934, ארגון א' אינטנסיבי של הפועל המזרחי)
-1 NOTE תאריכים ופרטים: מנחם־מנדל: 27.2.1909 - 15.5.1997 (ח' אייר תשנ"ז) | עלייה: ספטמבר 1932 (תעודת עלייה מס' 18/32 מהמשרד הא"י בברלין, 2.9.1932; הפלגה מטריאסטה באונייה "אדריה") | שרה: 29.12.1914 - 14.7.1989 (י"א תמוז תשמ"ט)
+1 NOTE תאריכים ופרטים: מנחם: 27.2.1909 - 15.5.1997 (ח' אייר תשנ"ז) | עלייה: ספטמבר 1932 (תעודת עלייה מס' 18/32 מהמשרד הא"י בברלין, 2.9.1932; הפלגה מטריאסטה באונייה "אדריה") | שרה: 29.12.1914 - 14.7.1989 (י"א תמוז תשמ"ט)
 0 @I442@ INDI
 1 NAME שרה /פירר/
 2 GIVN שרה
@@ -5286,7 +5285,7 @@
                         year: "1917–1936",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "",
                         role: "",
                         desc: "בקלן ניהלה חנה חנות ופנחס ניהל את החשבונות.<br>הם התגוררו בלב העיר העתיקה עד עלייתם ארצה במרץ 1936.<br>המשפחה נמנתה על קהילת 'עדת ישורון'.",
@@ -5370,7 +5369,7 @@
                         year: "1917–1938",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "גרמניה",
                         role: "נעורים ונישואין לזלמן קלוץ (1928)",
                         desc: "טוני גדלה והתבגרה בקלן.<br>בשנת 1928 נישאה לזלמן קלוץ באולם גדול בבית כנסת חסידי בעיר (לחתונה הגיעה הכלה בכרכרה מקושטת רתומה לסוסים).",
@@ -5485,7 +5484,7 @@
                         year: "1917–1937",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "גרמניה",
                         role: "התבגרות בקלן וניהול עסק עצמאי (משנת 1927)",
                         desc: "עבר עם המשפחה לקלן שבגרמניה, שם גדל והתבגר. משנת 1927 ניהל בקלן עסק עצמאי משלו לייצור כתפיות (<em>\"שעלקעס\"</em>) ומחזיקי גרביים ושרוולים.",
@@ -5611,7 +5610,7 @@
                         year: "1917–1930",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "גרמניה",
                         role: "לימודים בקלן, עבודה ב'ליסאוער' ופעילות ציונית",
                         desc: "בקלן למד במשמרות בימי מלחה\"ע ה־1 (כשבתי הספר הוסבו לבתי חולים), ולאחר המלחמה סיים 8 כיתות בבית ספר עממי חדש, למד בתלמוד תורה של הרב ד\"ר פינחס וולף, ומגיל 14 עבד בבית מסחר ענק למתכות (Lissauer) ולמד פעמיים בשבוע בבית ספר לפקידות. מצעירותו היה ציוני נלהב, היה פעיל בקק\"ל וב<a href=\"https://he.wikipedia.org/wiki/%D7%A6%D7%A2%D7%99%D7%A8%D7%99_%D7%9E%D7%96%D7%A8%D7%97%D7%99\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: צעירי מזרחי\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">צעירי המזרחי</a>.",
@@ -5706,7 +5705,7 @@
                         year: "1917–1933",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "גרמניה",
                         role: "ילדות ונעורים בקלן עד העלייה ארצה (1933)",
                         desc: "גדלה והתחנכה בקלן שבגרמניה יחד עם משפחת פירר, ובשנת 1933 עלתה לארץ ישראל.",
@@ -5749,7 +5748,7 @@
                         year: "1918–1936",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "גרמניה",
                         role: "לידה וילדות בקלן",
                         desc: "רחל נולדה בקלן ב־1.9.1918 ועלתה לארץ ישראל יחד עם הוריה ושני אחיה הצעירים במרץ 1936.",
@@ -5836,7 +5835,7 @@
                         year: "1920–1936",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "גרמניה",
                         role: "ילדות ונעורים, גימנסיה 'יבנה' ומועדון 'הכוח'",
                         desc: "שמואל (מוּללוּ) נולד בקלן ב־1920. למד ב\"חיידר\" אצל המלמד יואל ריין, בתלמוד תורה של הרב ד\"ר פינחס וולף, בבי\"ס יסודי יהודי ובגימנסיה \"<a href=\"https://he.wikipedia.org/wiki/%D7%99%D7%91%D7%A0%D7%94_(%D7%A7%D7%9C%D7%9F)\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: יבנה (קלן)\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">יבנה</a>\"; היה אתלט במועדון \"הכוח\" (ריצות 800–1500 מ') וצלם חובב מגיל 11. עלה לארץ ישראל עם הוריו במרץ 1936.",
@@ -5997,7 +5996,7 @@
                         year: "1922–1936",
                         name: "קלן, גרמניה",
                         mapQuery: "Altstadt-Süd, Cologne, Germany",
-                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Altstadt-S%C3%BCd,+Cologne,+Germany",
+                        mapUrl: "https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6",
                         region: "גרמניה",
                         role: "בן הזקונים של פנחס ואלטה־חנה",
                         desc: "ישעיהו (איזי) נולד בקלן ב־1922, בן הזקונים של פנחס וחנה.",
@@ -6317,19 +6316,15 @@
 
                         <div class="space-y-4 text-slate-700 leading-relaxed text-base">
                             <p>
-                                <strong>פנחס פירר</strong> נולד בעיר ${mapLink('https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland', 'צאנז (Nowy Sącz) ב-Google Maps', 'צאנז')} שבגליציה ב־6.2.1882, בנם של ר' שמואל ומרים (מנדל) פירר, ו<strong>אלטה־חנה</strong> נולדה בעיירה ${mapLink('https://www.google.com/maps/search/?api=1&query=Dukla,+Poland', 'דוקלה (Dukla) ב-Google Maps', 'דוקלה')} שבגליציה ב־21.4.1883, בתם של ר' בנימין־זאב ודינה (פרידמן) ליפסקר. השניים נישאו בבית הכנסת של חסידות צאנז דוקלה בי"ג באלול תרס"ד (24.8.1904) - וקבעו את ביתם הראשון בצאנז, שם נולדו שלושת ילדיהם הבכורים: טוני־טויבע (1906), אברהם־אריה (1907) ומנחם־מנדל (1909).
+                                <mark class="yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs">ב־1913 [?] התיישבה אלטה־חנה בעיר ${mapLink('https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany', 'לנדשטול (Landstuhl) ב-Google Maps', 'לנדשטול')} ופתחה שם עסק להלוואה וגביית תשלומים (?), שבמסגרתו נסעה ברחבי פרובינציית הריין. עם פרוץ מלה"ע ה-1 (1914) הצטרפו אליה פנחס והילדים. מכיוון שבלנדשטול לא היה חינוך יהודי מספק בעיירה, נסעה המשפחה למקום אחר בכל חג כדי לחגוג, וזו הייתה הסיבה המרכזית למעבר ל${mapLink('https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6', 'קלן ב-Google Maps', 'קלן')}, גרמניה בינואר 1917, מה גם ששם התגורר כבר אחיה של חנה.</mark>
                             </p>
 
                             <p>
-                                סבו של פנחס <mark class="yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs font-medium">(שמעון? אברהם־לייב?)</mark> היה בעל בית מסחר סיטונאי לקמח ופנחס הלך בעקבותיו ופתח גם הוא עסק דומה, אך מכיוון שהייתה תחרות גדולה ע"י קואופורטיבים החל לחשוב על מעבר למערב אירופה. כבר בנובמבר 1909 הצטייד פנחס בתעודת יושר מעיריית צאנז לקראת חיפוש תעסוקה (התעודה חתומה ע"י ראש העיר, מצוין בה שהוא נשוי כדת משה וישראל, עוסק במסחר ומנהל אורח חיים שקט, מוסרי וללא דופי), וב־1911 יצא לעיר ${mapLink('https://maps.app.goo.gl/TMMTaQiyBP5An1vWA', 'אנטוורפן ב-Google Maps', 'אנטוורפן')} שבבלגיה בעקבות אחיו הגדול, כדי ללמוד את מלאכת ליטוש היהלומים. בתקופת ההתאקלמות שלו שם שהתה חנה עם הבנים אצל הוריה בדוקלה שנה נוספת וטויבע הקטנה נשארה בצאנז. בהמשך הצטרפו כולם לאנטוורפן, שם נולדה בתם הרביעית ליזה־לואיזה (1912).
+                                סבו של פנחס <mark class="yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs font-medium">(שמעון? אברהם־לייב?)</mark> היה בעל בית מסחר סיטונאי לקמח ופנחס הלך בעקבותיו ופתח גם הוא עסק דומה, אך מכיוון שהייתה תחרות גדולה ע"י קואופורטיבים החל לחשוב על מעבר למערב אירופה. כבר בנובמבר 1909 הצטייד פנחס בתעודת יושר מעיריית צאנז לקראת חיפוש תעסוקה (התעודה חתומה ע"י ראש העיר, מצוין בה שהוא נשוי כדת משה וישראל, עוסק במסחר ומנהל אורח חיים שקט, מוסרי וללא דופי), וב־1911 יצא לעיר ${mapLink('https://maps.app.goo.gl/TMMTaQiyBP5An1vWA', 'אנטוורפן ב-Google Maps', 'אנטוורפן')} שבבלגיה בעקבות אחיו הגדול, כדי ללמוד את מלאכת ליטוש היהלומים. בתקופת ההתאקלמות שלו שם שהתה חנה עם הבנים אצל הוריה בדוקלה שנה נוספת וטויבע הקטנה נשארה בצאנז ולמדה בבית הספר המקומי גם בסתיו 1912 (כפי שמאשרת תעודת בית הספר שלה מנובמבר 1912). בהמשך הצטרפו כולם לאנטוורפן, שם נולדה בתם הרביעית ליזה־לואיזה (1912).
                             </p>
 
                             <p>
-                                עם פרוץ מלה"ע ה-1 (1914) ביקשו בלגיה והולנד להיות נייטרליות, אבל הגרמנים נכנסו לשטחם נגד רצונם. הבלגים גירשו את כל מי שבשל מעמדם כ"נתיני אויב" אוסטרו־הונגרים אזרחותו הייתה של השותפות לגרמנים. בני משפחת פירר השאירו הכול באנטוורפן והלכו דרך ארוכה ברגל עד גבול הולנד, ומשם שלחו הגרמנים רכבת לגרמניה.
-                            </p>
-
-                            <p>
-                                <mark class="yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs">ב־1913 [?] התיישבה אלטה־חנה בעיר ${mapLink('https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany', 'לנדשטול (Landstuhl) ב-Google Maps', 'לנדשטול')} ופתחה שם עסק למכירה וגביית תשלומים, שבמסגרתו נסעה ברחבי פרובינציית הריין. עם פרוץ מלה"ע ה-1 (1914) הצטרפו אליה פנחס והילדים. מכיוון שבלנדשטול לא היה חינוך יהודי מספק בעיירה, נסעה המשפחה למקום אחר בכל חג כדי לחגוג, וזו הייתה הסיבה המרכזית למעבר לקלן בינואר 1917, מה גם ששם התגורר כבר אחיה של חנה.</mark>
+                                עם פרוץ מלה"ע ה-1 (1914) ביקשו בלגיה והולנד להיות נייטרליות, אבל הגרמנים נכנסו לשטחם נגד רצונם. הבלגים גירשו את כל אלו שבשל מעמדם כ"נתיני אויב" אוסטרו־הונגרים אזרחותם הייתה של אחת מהמדינות השותפות לגרמנים. <mark class="yellow-marker bg-amber-200/90 text-slate-900 px-1 py-0.5 rounded-xs">בני משפחת פירר השאירו הכול באנטוורפן והלכו דרך ארוכה ברגל עד גבול הולנד, ומשם שלחו הגרמנים רכבת לגרמניה.</mark>
                             </p>
 
                             <p>
@@ -6636,8 +6631,8 @@
                         ${totalDesc > 0 ? `
                             <button type="button" data-toggle-node="${node.id}" class="toggle-node-btn px-2 sm:px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold border transition cursor-pointer shrink-0 ${
                                 isExpanded
-                                    ? 'bg-[#EDE6D6]/80 text-[#4A4236] border-[#C8BCA4] hover:bg-[#E4DAC4]'
-                                    : 'bg-[#F5ECD7] text-[#5C4312] border-[#C89D45] hover:bg-[#EFE2C6]'
+                                    ? 'bg-[#E6ECF4] text-[#1E3A5F] border-[#B4C4D8] hover:bg-[#D9E3F0]'
+                                    : 'bg-[#1E3A5F] text-white border-[#1E3A5F] hover:bg-[#2A4F7E]'
                             }">
                                 ${isExpanded ? `▾ הסתר (${totalDesc})` : `▸ צאצאים (${totalDesc})`}
                             </button>
@@ -6705,8 +6700,8 @@
                             <div class="mt-2 pt-1.5 border-t border-slate-100 flex justify-center">
                                 <button type="button" data-toggle-node="${node.id}" class="toggle-node-btn w-full py-1 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                                     isExpanded
-                                        ? 'bg-[#EDE6D6]/80 text-[#4A4236] border-[#C8BCA4] hover:bg-[#E4DAC4]'
-                                        : 'bg-[#F5ECD7] text-[#5C4312] border-[#C89D45] hover:bg-[#EFE2C6]'
+                                        ? 'bg-[#E6ECF4] text-[#1E3A5F] border-[#B4C4D8] hover:bg-[#D9E3F0]'
+                                        : 'bg-[#1E3A5F] text-white border-[#1E3A5F] hover:bg-[#2A4F7E]'
                                 }">
                                     ${isExpanded ? `▾ הסתר (${totalDesc})` : `▸ צאצאים (${totalDesc})`}
                                 </button>
@@ -6755,7 +6750,7 @@
                             <button id="flowZoomInBtn" type="button" title="הגדל תצוגה" class="w-7 h-7 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-extrabold text-sm cursor-pointer">
                                 +
                             </button>
-                            <button id="flowZoomFitBtn" type="button" title="התאם את כל רוחב התרשים למסך" class="px-2.5 py-1 rounded-lg bg-[#F5ECD7] hover:bg-[#EFE2C6] border border-[#C89D45] font-bold text-[#5C4312] cursor-pointer">
+                            <button id="flowZoomFitBtn" type="button" title="התאם את כל רוחב התרשים למסך" class="px-2.5 py-1 rounded-lg bg-[#E8EFF7] hover:bg-[#DCE7F4] border border-[#9BB3CF] font-bold text-[#1E3A5F] cursor-pointer">
                                 התאם למסך
                             </button>
                             <button id="flowZoomResetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 font-bold text-slate-700 cursor-pointer">
@@ -6765,10 +6760,10 @@
                     </div>
 
                     <!-- Scrollable & Draggable Flowchart Viewport -->
-                    <div id="flowchartViewport" class="w-full overflow-auto max-h-[74vh] p-4 sm:p-6 cursor-grab active:cursor-grabbing bg-[#faf8f3]" dir="ltr">
+                    <div id="flowchartViewport" class="w-full overflow-auto max-h-[74vh] p-4 sm:p-6 cursor-grab active:cursor-grabbing bg-[#F6F8FB]" dir="ltr">
                         <div id="flowchartCanvas" dir="rtl" class="inline-flex flex-col items-center min-w-full origin-top transition-transform duration-150" style="transform: scale(${state.flowZoom});">
                             <!-- Root Patriarch & Matriarch Node -->
-                            <div id="flowchartRootCard" class="w-72 sm:w-80 rounded-2xl bg-[#faf9f5] border-2 border-[#cfa84c] p-3.5 shadow-md text-center">
+                            <div id="flowchartRootCard" class="w-72 sm:w-80 rounded-2xl bg-white border-2 border-[#1E3A5F] p-3.5 shadow-md text-center">
                                 <div class="text-base sm:text-lg font-extrabold text-slate-900">
                                     פנחס ואלטה־חנה <span class="font-normal text-slate-600">(ליפסקר)</span> פירר
                                 </div>
@@ -6823,7 +6818,7 @@
                 if (treeRoot.datesText) {
                     const cleanedSelfDates = removeMarriageAndAliyahFromDates(treeRoot.datesText);
                     const rootObj = PARSED_GEDCOM.indis[b.indiId];
-                    const rootLabel = rootObj?.givn || rootObj?.name || '';
+                    const rootLabel = b.indiId === '@I441@' ? 'מנחם' : (rootObj?.givn || rootObj?.name || '');
                     const rootNick = (rootObj?.nick || '').trim();
                     if (cleanedSelfDates) {
                         const alreadyHasRootPrefix = (rootLabel && cleanedSelfDates.startsWith(`${rootLabel}:`)) || (rootNick && cleanedSelfDates.startsWith(`${rootNick}:`));
@@ -6831,7 +6826,7 @@
                     }
                 } else {
                     const rootObj = PARSED_GEDCOM.indis[b.indiId];
-                    const rootLabel = rootObj?.givn || rootObj?.name || '';
+                    const rootLabel = b.indiId === '@I441@' ? 'מנחם' : (rootObj?.givn || rootObj?.name || '');
                     const fallbackParts = [];
                     if (treeRoot.birtDate) fallbackParts.push(`לידה: ${treeRoot.birtDate}${treeRoot.birtPlac ? ` (${treeRoot.birtPlac})` : ''}`);
                     if (treeRoot.deatDate) fallbackParts.push(`פטירה: ${treeRoot.deatDate}${treeRoot.deatPlac ? ` (${treeRoot.deatPlac})` : ''}`);
@@ -6879,8 +6874,8 @@
                                 <div class="flex justify-end pt-1">
                                     <button type="button" data-toggle-node="${treeRoot.id}" class="toggle-node-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer shrink-0 ${
                                         isExpanded
-                                            ? 'bg-[#EDE6D6]/80 text-[#4A4236] border-[#C8BCA4] hover:bg-[#E4DAC4]'
-                                            : 'bg-[#F5ECD7] text-[#5C4312] border-[#C89D45] hover:bg-[#EFE2C6]'
+                                            ? 'bg-[#E6ECF4] text-[#1E3A5F] border-[#B4C4D8] hover:bg-[#D9E3F0]'
+                                            : 'bg-[#1E3A5F] text-white border-[#1E3A5F] hover:bg-[#2A4F7E]'
                                     }">
                                         ${isExpanded ? `▾ הסתר (${totalDesc})` : `▸ צאצאים (${totalDesc})`}
                                     </button>
@@ -6917,7 +6912,7 @@
                         <div class="flex flex-wrap items-center gap-2.5 min-w-0">
                             <!-- Branch Selector Pill in Body -->
                             <div class="relative flex items-center w-full sm:w-auto sm:max-w-[310px] min-w-0">
-                                <select id="treeBranchFilterSelect" aria-label="בחירת ענף להצגה" class="appearance-none bg-[#F5ECD7] hover:bg-[#EFE2C6] focus:bg-[#FCFBF7] text-[#221F1B] text-sm sm:text-base font-extrabold rounded-xl pr-3.5 pl-9 py-2 border-2 border-[#C89D45] focus:outline-none focus:ring-2 focus:ring-[#B58428]/50 cursor-pointer transition w-full truncate shadow-xs">
+                                <select id="treeBranchFilterSelect" aria-label="בחירת ענף להצגה" class="appearance-none bg-[#EEF3F9] hover:bg-[#E2EAF4] focus:bg-white text-[#1E3A5F] text-sm sm:text-base font-extrabold rounded-xl pr-3.5 pl-9 py-2 border-2 border-[#8BA3C1] focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/40 cursor-pointer transition w-full truncate shadow-xs">
                                     <option value="all" ${state.selectedBranch === 'all' ? 'selected' : ''}>🌿 פנחס ואלטה־חנה (כל הענפים)</option>
                                     <option value="toni_klotz" ${state.selectedBranch === 'toni_klotz' ? 'selected' : ''}>א. טוני וזלמן קלוץ</option>
                                     <option value="avraham_fuhrer" ${state.selectedBranch === 'avraham_fuhrer' ? 'selected' : ''}>ב. לייביש וגוסטי פירר</option>
@@ -6927,25 +6922,25 @@
                                     <option value="shmuel_fuhrer" ${state.selectedBranch === 'shmuel_fuhrer' ? 'selected' : ''}>ו. מוללו וגבי פירר</option>
                                     <option value="yeshayahu_fuhrer" ${state.selectedBranch === 'yeshayahu_fuhrer' ? 'selected' : ''}>ז. איזי וחנה פירר</option>
                                 </select>
-                                <svg class="w-4 h-4 text-[#4A4236] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg class="w-4 h-4 text-[#1E3A5F] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
                             </div>
 
                             <!-- View Mode Switcher: List vs Flowchart (Hidden on mobile so only List view is shown) -->
-                            <div class="hidden sm:inline-flex items-center rounded-xl bg-[#e8dfd0] p-1 border border-[#c4b496] shadow-2xs shrink-0" role="group" aria-label="סגנון תצוגת עץ">
+                            <div class="hidden sm:inline-flex items-center rounded-xl bg-[#E3EAF2] p-1 border border-[#B9C8DC] shadow-2xs shrink-0" role="group" aria-label="סגנון תצוגת עץ">
                                 <button type="button" data-tree-mode="list" class="tree-mode-btn px-3 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer ${
                                     (!state.showBranchStats && state.treeMode === 'list')
-                                        ? 'bg-white text-[#1c1b18] font-extrabold border border-[#cfa84c] shadow-xs'
-                                        : 'text-[#3e382e] hover:text-[#1c1b18] hover:bg-white/60 font-bold'
+                                        ? 'bg-white text-[#1E3A5F] font-extrabold border border-[#1E3A5F] shadow-xs'
+                                        : 'text-[#2C4563] hover:text-[#1E3A5F] hover:bg-white/60 font-bold'
                                 }">
                                     רשימה
                                 </button>
-                                <span class="w-px h-4 bg-[#b9a787] mx-0.5" aria-hidden="true"></span>
+                                <span class="w-px h-4 bg-[#A5B7CE] mx-0.5" aria-hidden="true"></span>
                                 <button type="button" data-tree-mode="flow" class="tree-mode-btn px-3 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer ${
                                     (!state.showBranchStats && state.treeMode === 'flow')
-                                        ? 'bg-white text-[#1c1b18] font-extrabold border border-[#cfa84c] shadow-xs'
-                                        : 'text-[#3e382e] hover:text-[#1c1b18] hover:bg-white/60 font-bold'
+                                        ? 'bg-white text-[#1E3A5F] font-extrabold border border-[#1E3A5F] shadow-xs'
+                                        : 'text-[#2C4563] hover:text-[#1E3A5F] hover:bg-white/60 font-bold'
                                 }">
                                     תרשים
                                 </button>
@@ -6957,10 +6952,10 @@
                                 </button>
                             ` : ''}
 
-                            <button id="toggleBranchStatsBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                            <button id="toggleBranchStatsBtn" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
                                 state.showBranchStats
-                                    ? 'bg-[#1c1b18] text-[#faf7f0] font-bold shadow-2xs'
-                                    : 'bg-transparent hover:bg-[#f3efe6] text-[#5c5547] hover:text-[#1c1b18] font-semibold border border-slate-200/90'
+                                    ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
+                                    : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-slate-200/90'
                             }">
                                 <span>📊</span>
                                 <span>סטטיסטיקה</span>
@@ -6968,14 +6963,14 @@
                         </div>
 
                         ${(!state.showBranchStats && state.treeMode === 'list') ? `
-                            <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ־PDF" aria-label="${printButtonAriaLabel} / שמירה כ־PDF" class="hidden sm:inline-flex mr-auto px-3 py-1.5 rounded-xl bg-[#faf8f2] hover:bg-[#f2ece0] text-[#1c1b18] border border-[#d6c7a4] transition cursor-pointer items-center gap-1.5 max-w-full sm:max-w-[260px]">
-                                <svg class="w-4 h-4 text-[#4a4337] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ־PDF" aria-label="${printButtonAriaLabel} / שמירה כ־PDF" class="hidden sm:inline-flex mr-auto px-3 py-1.5 rounded-xl bg-[#F4F7FB] hover:bg-[#E7EEF7] text-[#1E3A5F] border border-[#B9C8DC] transition cursor-pointer items-center gap-1.5 max-w-full sm:max-w-[260px]">
+                                <svg class="w-4 h-4 text-[#1E3A5F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="6 9 6 2 18 2 18 9" />
                                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                                     <rect x="6" y="14" width="12" height="8" />
                                 </svg>
-                                <span class="text-xs sm:text-sm font-semibold text-[#1c1b18] truncate">${printButtonLabel}</span>
-                                <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#1c1b18] text-[#f3efe2] text-[10px] font-extrabold tracking-wider leading-none shrink-0">PDF</span>
+                                <span class="text-xs sm:text-sm font-semibold text-[#1E3A5F] truncate">${printButtonLabel}</span>
+                                <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#1E3A5F] text-white text-[10px] font-extrabold tracking-wider leading-none shrink-0">PDF</span>
                             </button>
                         ` : ''}
                     </div>
@@ -7006,47 +7001,47 @@
                             ? renderFlowchartTree(branchesToShow, q)
                             : `
                         <!-- Patriarch & Matriarch Root Card -->
-                        <div class="patriarch-root-card bg-gradient-to-l from-[#F5ECD7] via-[#F9F3E4] to-[#FCFBF7] rounded-2xl p-5 sm:p-6 shadow-md border-2 border-[#C89D45] border-r-[6px] border-r-[#B58428]">
+                        <div class="patriarch-root-card bg-gradient-to-l from-[#EBF1F8] via-[#F5F8FC] to-white rounded-2xl p-5 sm:p-6 shadow-md border-2 border-[#B8862D] border-r-[6px] border-r-[#1E3A5F]">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
                                 <div class="space-y-2 flex-1 min-w-0">
-                                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#221F1B]">
+                                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#132133]">
                                         פנחס ואלטה־חנה <span class="font-normal text-slate-600">(ליפסקר)</span> פירר
                                     </h2>
                                     <div class="flex flex-col items-start gap-1.5 pt-0.5">
                                         <div class="flex items-start gap-2 text-xs font-normal text-slate-600 leading-relaxed">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-[#C89D45] mt-1.5 shrink-0" aria-hidden="true"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#B8862D] mt-1.5 shrink-0" aria-hidden="true"></span>
                                             <span>${formatTreeDetailLine(addMemorialCandleToHebrewDeathDates("פנחס: 6.2.1882 - 23.1.1953 (ז' שבט תשי\"ג)"))}</span>
                                         </div>
                                         <div class="flex items-start gap-2 text-xs font-normal text-slate-600 leading-relaxed">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-[#C89D45] mt-1.5 shrink-0" aria-hidden="true"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#B8862D] mt-1.5 shrink-0" aria-hidden="true"></span>
                                             <span>${formatTreeDetailLine(addMemorialCandleToHebrewDeathDates("חנה: 21.4.1883 - 12.1.1970 (ה' שבט תש\"ל)"))}</span>
                                         </div>
                                         <div class="flex items-start gap-2 text-xs font-normal text-slate-600 leading-relaxed">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-[#C89D45] mt-1.5 shrink-0" aria-hidden="true"></span>
+                                            <span class="w-1.5 h-1.5 rounded-full bg-[#B8862D] mt-1.5 shrink-0" aria-hidden="true"></span>
                                             <span>${formatTreeDetailLine("נישואין: 24.8.1904 (י\"ג באלול תרס\"ד)")}</span>
                                         </div>
                                     </div>
-                                    <p class="text-xs sm:text-sm font-semibold text-[#5E584E] pt-0.5">
+                                    <p class="text-xs sm:text-sm font-semibold text-[#2C4563] pt-0.5">
                                         📍 צאנז • אנטוורפן • קלן • כפר פינס • ירושלים
                                     </p>
                                 </div>
 
                                 <!-- Archival Portrait on the Left (Uncropped & Clickable to Enlarge) -->
                                 <div class="shrink-0 self-center sm:self-auto flex flex-col items-center">
-                                    <button id="patriarchPortraitBtn" type="button" title="לחץ להגדלת התמונה" aria-label="לחץ להגדלת תמונת פנחס ואלטה־חנה פירר - קלן, שנות השלושים" class="group relative block p-1 rounded-xl bg-[#FCFBF7] border-2 border-[#C89D45]/80 hover:border-[#B58428] shadow-sm hover:shadow-md transition cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#B58428]">
+                                    <button id="patriarchPortraitBtn" type="button" title="לחץ להגדלת התמונה" aria-label="לחץ להגדלת תמונת פנחס ואלטה־חנה פירר - קלן, שנות השלושים" class="group relative block p-1 rounded-xl bg-white border-2 border-[#B8862D]/85 hover:border-[#1E3A5F] shadow-sm hover:shadow-md transition cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
                                         <img
                                             id="patriarchPortraitImg"
                                             src="Pinhas&amp;Hanna.jpg"
                                             alt="פנחס ואלטה־חנה פירר - קלן, שנות השלושים"
-                                            onerror="this.onerror=null;this.src='https://placehold.co/320x240/F5ECD7/4D370C?text=Pinhas+%26+Hanna';"
+                                            onerror="this.onerror=null;this.src='https://placehold.co/320x240/EEF3F9/1E3A5F?text=Pinhas+%26+Hanna';"
                                             class="h-28 sm:h-32 w-auto max-w-[185px] sm:max-w-[215px] object-contain rounded-lg transition-transform duration-200 group-hover:scale-[1.02]"
                                         />
-                                        <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-[#221F1B]/75 group-hover:bg-[#221F1B] text-[#FCFBF7] text-[10px] font-bold flex items-center gap-0.5 shadow-xs transition">
+                                        <span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-[#1E3A5F]/85 group-hover:bg-[#1E3A5F] text-white text-[10px] font-bold flex items-center gap-0.5 shadow-xs transition">
                                             <span>🔍</span>
                                             <span>הגדלה</span>
                                         </span>
                                     </button>
-                                    <span class="mt-1 text-[11px] font-semibold text-[#5E584E] text-center">
+                                    <span class="mt-1 text-[11px] font-semibold text-[#516278] text-center">
                                         קלן, שנות השלושים
                                     </span>
                                 </div>
@@ -7103,7 +7098,7 @@
 
                         <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
                             <div class="relative flex items-center w-full sm:w-auto sm:min-w-[300px] sm:max-w-[420px]">
-                                <select id="mapBranchQuickSelect" aria-label="בחירת מסלול במפה" class="appearance-none bg-[#F5ECD7] hover:bg-[#EFE2C6] focus:bg-[#FCFBF7] text-[#221F1B] text-sm sm:text-base font-extrabold rounded-xl pr-3.5 pl-9 py-2 border-2 border-[#C89D45] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#B58428]/50 cursor-pointer transition w-full truncate">
+                                <select id="mapBranchQuickSelect" aria-label="בחירת מסלול במפה" class="appearance-none bg-[#EEF3F9] hover:bg-[#E2EAF4] focus:bg-white text-[#1E3A5F] text-sm sm:text-base font-extrabold rounded-xl pr-3.5 pl-9 py-2 border-2 border-[#8BA3C1] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/40 cursor-pointer transition w-full truncate">
                                     <option value="all" ${state.mapBranch === 'all' ? 'selected' : ''}>🌿 פנחס ואלטה־חנה (ההורים)</option>
                                     <option value="toni_klotz" ${state.mapBranch === 'toni_klotz' ? 'selected' : ''}>א. טוני וזלמן קלוץ</option>
                                     <option value="avraham_fuhrer" ${state.mapBranch === 'avraham_fuhrer' ? 'selected' : ''}>ב. לייביש וגוסטי פירר</option>
@@ -7113,15 +7108,15 @@
                                     <option value="shmuel_fuhrer" ${state.mapBranch === 'shmuel_fuhrer' ? 'selected' : ''}>ו. מוללו וגבי פירר</option>
                                     <option value="yeshayahu_fuhrer" ${state.mapBranch === 'yeshayahu_fuhrer' ? 'selected' : ''}>ז. איזי וחנה פירר</option>
                                 </select>
-                                <svg class="w-4 h-4 text-[#4A4236] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg class="w-4 h-4 text-[#1E3A5F] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
                             </div>
 
                             <button id="mapFitAllBtn" type="button" title="${state.mapOverviewMode ? 'חזרה לתחנה שנבחרה' : 'הרחק תצוגה להצגת כל המסלול על המפה'}" class="mr-auto px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer inline-flex items-center gap-1.5 shadow-2xs shrink-0 ${
                                 state.mapOverviewMode
-                                    ? 'bg-blue-50 hover:bg-blue-100 text-blue-900 border-blue-400'
-                                    : 'bg-[#f5efe2] hover:bg-[#ebe2cf] text-[#4a390e] border-[#cfa84c]'
+                                    ? 'bg-[#1E3A5F] hover:bg-[#2A4F7E] text-white border-[#1E3A5F]'
+                                    : 'bg-[#EEF3F9] hover:bg-[#E2EAF4] text-[#1E3A5F] border-[#8BA3C1]'
                             }">
                                 ${state.mapOverviewMode
                                     ? '<span>📍</span><span>חזרה לתחנה</span>'
@@ -7474,21 +7469,18 @@
                         </h1>
                         <p class="text-xs text-slate-600 font-medium mt-1">
                             מעודכן לדצמבר 2026 • תאריך הדפסה: ${printDateStr}
-                        </p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-                        <div class="space-y-3 mb-2">
-                            <div class="flex items-center gap-3">
-                                <span class="text-3xl">🕯️</span>
-                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    <div class="bg-white rounded-2xl p-3.5 sm:p-6 shadow-sm border border-slate-200">
+                        <div class="space-y-2.5 sm:space-y-3 mb-2">
+                            <div class="flex items-center gap-2.5 sm:gap-3">
+                                <span class="text-2xl sm:text-3xl">🕯️</span>
+                                <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900">
                                     ימי זיכרון - משפחת פירר
                                 </h2>
                             </div>
 
-                            <div class="no-print pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="no-print pt-2 sm:pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 sm:gap-2.5">
                                 <div class="relative flex items-center w-full sm:w-auto sm:min-w-[300px] sm:max-w-[420px]">
-                                    <select id="yahrzeitBranchFilterSelect" aria-label="בחירת ענף לימי זיכרון" class="appearance-none bg-[#F5ECD7] hover:bg-[#EFE2C6] focus:bg-[#FCFBF7] text-[#221F1B] text-sm sm:text-base font-extrabold rounded-xl pr-3.5 pl-9 py-2 border-2 border-[#C89D45] focus:outline-none focus:ring-2 focus:ring-[#B58428]/50 cursor-pointer transition w-full truncate shadow-xs">
+                                    <select id="yahrzeitBranchFilterSelect" aria-label="בחירת ענף לימי זיכרון" class="appearance-none bg-[#EEF3F9] hover:bg-[#E2EAF4] focus:bg-white text-[#1E3A5F] text-xs sm:text-base font-extrabold rounded-xl pr-3 pl-8 sm:pr-3.5 sm:pl-9 py-1.5 sm:py-2 border-2 border-[#8BA3C1] focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/40 cursor-pointer transition w-full truncate shadow-xs">
                                         <option value="all" ${state.selectedBranch === 'all' ? 'selected' : ''}>🌿 פנחס ואלטה־חנה (כל הענפים)</option>
                                         <option value="toni_klotz" ${state.selectedBranch === 'toni_klotz' ? 'selected' : ''}>א. טוני וזלמן קלוץ</option>
                                         <option value="avraham_fuhrer" ${state.selectedBranch === 'avraham_fuhrer' ? 'selected' : ''}>ב. לייביש וגוסטי פירר</option>
@@ -7498,42 +7490,45 @@
                                         <option value="shmuel_fuhrer" ${state.selectedBranch === 'shmuel_fuhrer' ? 'selected' : ''}>ו. מוללו וגבי פירר</option>
                                         <option value="yeshayahu_fuhrer" ${state.selectedBranch === 'yeshayahu_fuhrer' ? 'selected' : ''}>ז. איזי וחנה פירר</option>
                                     </select>
-                                    <svg class="w-4 h-4 text-[#4A4236] pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <svg class="w-4 h-4 text-[#1E3A5F] pointer-events-none absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <polyline points="6 9 12 15 18 9"></polyline>
                                     </svg>
                                 </div>
 
-                                <button id="printYahrzeitBtn" type="button" title="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" aria-label="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" class="no-print hidden sm:inline-flex mr-auto px-3.5 py-2 rounded-xl bg-[#f3efe2] hover:bg-[#ebe4d1] text-[#1c1b18] shadow-2xs border border-[#cfa84c] transition cursor-pointer items-center gap-2 shrink-0">
-                                    <svg class="w-4 h-4 text-[#1c1b18] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <button id="printYahrzeitBtn" type="button" title="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" aria-label="${yahrzeitPrintBtnAriaLabel} / שמירה כ־PDF" class="no-print hidden sm:inline-flex mr-auto px-3.5 py-2 rounded-xl bg-[#F4F7FB] hover:bg-[#E7EEF7] text-[#1E3A5F] shadow-2xs border border-[#B9C8DC] transition cursor-pointer items-center gap-2 shrink-0">
+                                    <svg class="w-4 h-4 text-[#1E3A5F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <polyline points="6 9 6 2 18 2 18 9" />
                                         <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
                                         <rect x="6" y="14" width="12" height="8" />
                                     </svg>
-                                    <span class="text-xs sm:text-sm font-bold text-[#1c1b18]">${yahrzeitPrintBtnLabel}</span>
-                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#1c1b18] text-[#f3efe2] border border-[#3a362c] text-[10px] font-extrabold tracking-wider leading-none">PDF</span>
+                                    <span class="text-xs sm:text-sm font-bold text-[#1E3A5F]">${yahrzeitPrintBtnLabel}</span>
+                                    <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-[#1E3A5F] text-white text-[10px] font-extrabold tracking-wider leading-none">PDF</span>
                                 </button>
                             </div>
                         </div>
 
-                        <div class="mt-5 overflow-x-auto">
+                        <div class="mt-3 sm:mt-5 overflow-x-auto">
                             <table class="w-full text-right border-collapse">
                                 <thead>
-                                    <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm border-b border-slate-200">
-                                        <th class="py-3 px-4 font-bold rounded-tr-xl">שם הנפטר/ת</th>
-                                        <th class="py-3 px-4 font-bold">קרבה</th>
-                                        <th class="py-3 px-4 font-bold">תאריך עברי</th>
-                                        <th class="py-3 px-4 font-bold">תאריך לועזי</th>
-                                        <th class="py-3 px-4 font-bold rounded-tl-xl">מקום מנוחה</th>
+                                    <tr class="bg-slate-100 text-slate-700 text-[11px] sm:text-sm border-b border-slate-200">
+                                        <th class="py-1.5 px-2 sm:py-3 sm:px-4 font-bold rounded-tr-xl">שם הנפטר/ת</th>
+                                        <th class="hidden sm:table-cell py-3 px-4 font-bold">קרבה</th>
+                                        <th class="py-1.5 px-1.5 sm:py-3 sm:px-4 font-bold whitespace-nowrap">תאריך עברי</th>
+                                        <th class="py-1.5 px-2 sm:py-3 sm:px-4 font-bold rounded-tl-xl sm:rounded-none whitespace-nowrap">תאריך לועזי</th>
+                                        <th class="hidden sm:table-cell py-3 px-4 font-bold rounded-tl-xl">מקום מנוחה</th>
                                     </tr>
                                 </thead>
-                                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <tbody class="divide-y divide-slate-100 text-[11px] sm:text-sm leading-tight sm:leading-normal">
                                     ${filtered.map(row => `
                                         <tr class="hover:bg-amber-50/50 transition">
-                                            <td class="py-3.5 px-4 font-bold text-slate-900">${row.name}</td>
-                                            <td class="py-3.5 px-4 text-slate-600">${row.relation}</td>
-                                            <td class="py-3.5 px-4 font-bold text-amber-900">${row.hebDate}</td>
-                                            <td class="py-3.5 px-4 text-slate-600 font-mono">${row.gregDate}</td>
-                                            <td class="py-3.5 px-4 text-slate-500 text-xs">${row.place || '-'}</td>
+                                            <td class="py-1.5 px-2 sm:py-3.5 sm:px-4 font-bold text-slate-900">
+                                                <div>${row.name}</div>
+                                                <div class="sm:hidden text-[10px] font-normal text-slate-500 leading-tight mt-0.5">${row.relation}${row.place && row.place !== '-' ? ` • ${row.place}` : ''}</div>
+                                            </td>
+                                            <td class="hidden sm:table-cell py-3.5 px-4 text-slate-600">${row.relation}</td>
+                                            <td class="py-1.5 px-1.5 sm:py-3.5 sm:px-4 font-bold text-amber-900 whitespace-nowrap">${row.hebDate}</td>
+                                            <td class="py-1.5 px-2 sm:py-3.5 sm:px-4 text-slate-600 font-mono text-[10px] sm:text-sm whitespace-nowrap">${row.gregDate}</td>
+                                            <td class="hidden sm:table-cell py-3.5 px-4 text-slate-500 text-xs">${row.place || '-'}</td>
                                         </tr>
                                     `).join('')}
                                 </tbody>
@@ -7789,21 +7784,21 @@
             const directDescendants = stats.gen1 + stats.gen2 + stats.gen3 + stats.gen4 + stats.gen5;
 
             statsEl.innerHTML = `
-                <span class="px-3 py-1 rounded-full bg-[#2e2c27] border border-[#44413a] text-[#f3f1ea] font-semibold">
+                <span class="px-3 py-1 rounded-full bg-[#1E3A5F] border border-[#345988] text-white font-semibold">
                     ${stats.totalIndis} נפשות בעץ ( ${directDescendants} צאצאים • ${stats.totalFams} בתי אב )
                 </span>
             `;
 
             const legendItems = [
-                { dot: 'bg-blue-500', count: stats.gen1, label: "דור א' - ילדים" },
-                { dot: 'bg-emerald-500', count: stats.gen2, label: "דור ב' - נכדים" },
-                { dot: 'bg-violet-500', count: stats.gen3, label: "דור ג' - נינים" },
+                { dot: 'bg-blue-400', count: stats.gen1, label: "דור א' - ילדים" },
+                { dot: 'bg-emerald-400', count: stats.gen2, label: "דור ב' - נכדים" },
+                { dot: 'bg-violet-400', count: stats.gen3, label: "דור ג' - נינים" },
                 { dot: 'bg-orange-400', count: stats.gen4, label: "דור ד' - חימשים" },
-                { dot: 'bg-cyan-500', count: stats.gen5, label: "דור ה' - בני חימשים" }
+                { dot: 'bg-cyan-400', count: stats.gen5, label: "דור ה' - בני חימשים" }
             ];
 
             legendEl.innerHTML = legendItems.map(item => `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2e2c27]/80 border border-[#44413a] text-[#e5e2d9] text-[11px] font-medium">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
                     <span class="w-2.5 h-2.5 rounded-full ${item.dot} shrink-0"></span>
                     <span>${item.label}</span>
                     <strong class="text-white font-bold">(${item.count})</strong>
@@ -7829,9 +7824,9 @@
                 const btnView = btn.getAttribute('data-view');
                 const isActive = btnView === state.view || (btnView === 'history' && state.view === 'lineage');
                 if (isActive) {
-                    btn.className = 'view-tab-btn active-tab-pill px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold transition cursor-pointer bg-[#5C492E] text-[#FCFBF7] border-2 border-[#D4AA4E] shadow-sm text-center whitespace-nowrap';
+                    btn.className = 'view-tab-btn active-tab-pill px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold transition cursor-pointer bg-white text-[#1E3A5F] border-2 border-[#D4A446] shadow-sm text-center whitespace-nowrap';
                 } else {
-                    btn.className = 'view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#EDE5D5] hover:bg-[#FCFBF7] text-[#221F1B] border border-[#B3A284] text-center whitespace-nowrap';
+                    btn.className = 'view-tab-btn px-3.5 sm:px-4 py-1.5 rounded-full text-sm sm:text-base font-bold transition cursor-pointer bg-[#284B77] hover:bg-[#325C8F] text-white border border-white/25 text-center whitespace-nowrap';
                 }
             });
             const branchSelect = document.getElementById('branchFilterSelect');
