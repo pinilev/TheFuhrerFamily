@@ -138,9 +138,9 @@
             content: '';
             display: block;
             width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #8C6018 0%, #C89638 22%, #E8C474 50%, #C89638 78%, #8C6018 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 245, 214, 0.55), 0 1px 3px rgba(19, 33, 51, 0.25);
+            height: 1.5px;
+            background: linear-gradient(90deg, rgba(160, 125, 60, 0.35) 0%, rgba(196, 160, 90, 0.72) 25%, rgba(220, 192, 130, 0.85) 50%, rgba(196, 160, 90, 0.72) 75%, rgba(160, 125, 60, 0.35) 100%);
+            box-shadow: 0 1px 2px rgba(19, 33, 51, 0.12);
         }
         .gold-embossed-footer {
             border-top: none !important;
@@ -150,9 +150,9 @@
             content: '';
             display: block;
             width: 100%;
-            height: 3px;
-            background: linear-gradient(90deg, #8C6018 0%, #C89638 22%, #E8C474 50%, #C89638 78%, #8C6018 100%);
-            box-shadow: inset 0 1px 0 rgba(255, 245, 214, 0.55), 0 -1px 3px rgba(19, 33, 51, 0.22);
+            height: 1.5px;
+            background: linear-gradient(90deg, rgba(160, 125, 60, 0.35) 0%, rgba(196, 160, 90, 0.72) 25%, rgba(220, 192, 130, 0.85) 50%, rgba(196, 160, 90, 0.72) 75%, rgba(160, 125, 60, 0.35) 100%);
+            box-shadow: 0 -1px 2px rgba(19, 33, 51, 0.1);
         }
         /* Flowchart Tree Connector Styles (RTL Top-Down Organizational Chart) */
         .fc-tree-ul {
@@ -343,6 +343,28 @@
                 background-image: none !important;
                 color: #0f172a !important;
             }
+            #mainContent .patriarch-root-card {
+                background: #ffffff !important;
+                background-image: none !important;
+                border-color: #cbd5e1 !important;
+                box-shadow: none !important;
+            }
+            #mainContent img,
+            #mainContent #patriarchPortraitBtn,
+            #mainContent #patriarchPortraitBtn + span,
+            #photoLightboxModal {
+                display: none !important;
+            }
+            #mainContent mark,
+            #mainContent mark.yellow-marker {
+                background: #FEF9C3 !important;
+                background-color: #FEF9C3 !important;
+                color: #0f172a !important;
+                padding: 0 2pt !important;
+                border-radius: 2pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
             #mainContent [class*="border-amber"] {
                 border-color: #cbd5e1 !important;
             }
@@ -423,30 +445,31 @@
             }
         }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-left-3\.5{left:-0.875rem}.-top-3\.5{top:-0.875rem}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.left-5{left:1.25rem}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.top-0{top:0px}.top-1\/2{top:50%}.top-2\.5{top:0.625rem}.bottom-1\.5{bottom:0.375rem}.left-1\.5{left:0.375rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mb-4{margin-bottom:1rem}.me-0\.5{margin-inline-end:0.125rem}.mr-auto{margin-right:auto}.mt-1{margin-top:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.h-28{height:7rem}.max-h-\[76vh\]{max-height:76vh}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-px{width:1px}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-5xl{max-width:64rem}.max-w-\[185px\]{max-width:185px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-zoom-in{cursor:zoom-in}.select-none{-webkit-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-4{gap:1rem}.gap-1{gap:0.25rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.self-center{align-self:center}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-t{border-top-width:1px}.border-b-2{border-bottom-width:2px}.border-r-\[5px\]{border-right-width:5px}.border-r-\[6px\]{border-right-width:6px}.border-\[\#284770\]{--tw-border-opacity:1;border-color:rgb(40 71 112 / var(--tw-border-opacity, 1))}.border-\[\#345988\]{--tw-border-opacity:1;border-color:rgb(52 89 136 / var(--tw-border-opacity, 1))}.border-\[\#8BA3C1\]{--tw-border-opacity:1;border-color:rgb(139 163 193 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]{--tw-border-opacity:1;border-color:rgb(184 134 45 / var(--tw-border-opacity, 1))}.border-\[\#C89D45\]{--tw-border-opacity:1;border-color:rgb(200 157 69 / var(--tw-border-opacity, 1))}.border-\[\#D4A446\]{--tw-border-opacity:1;border-color:rgb(212 164 70 / var(--tw-border-opacity, 1))}.border-\[\#D5DDE8\]{--tw-border-opacity:1;border-color:rgb(213 221 232 / var(--tw-border-opacity, 1))}.border-\[\#D8E0EB\]{--tw-border-opacity:1;border-color:rgb(216 224 235 / var(--tw-border-opacity, 1))}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-\[\#1E3A5F\]{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]\/85{border-color:rgb(184 134 45 / 0.85)}.border-\[\#B9C8DC\]{--tw-border-opacity:1;border-color:rgb(185 200 220 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-r-\[\#1E3A5F\]{--tw-border-opacity:1;border-right-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-r-blue-600{--tw-border-opacity:1;border-right-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.bg-\[\#152842\]{--tw-bg-opacity:1;background-color:rgb(21 40 66 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]\/80{background-color:rgb(30 58 95 / 0.8)}.bg-\[\#1E3A5F\]\/85{background-color:rgb(30 58 95 / 0.85)}.bg-\[\#1E3A5F\]\/95{background-color:rgb(30 58 95 / 0.95)}.bg-\[\#284B77\]{--tw-bg-opacity:1;background-color:rgb(40 75 119 / var(--tw-bg-opacity, 1))}.bg-\[\#EEF3F9\]{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250 / var(--tw-bg-opacity, 1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-transparent{background-color:transparent}.bg-violet-400{--tw-bg-opacity:1;background-color:rgb(167 139 250 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#8BA3C1\]{--tw-bg-opacity:1;background-color:rgb(139 163 193 / var(--tw-bg-opacity, 1))}.bg-\[\#B8862D\]{--tw-bg-opacity:1;background-color:rgb(184 134 45 / var(--tw-bg-opacity, 1))}.bg-\[\#C89D45\]{--tw-bg-opacity:1;background-color:rgb(200 157 69 / var(--tw-bg-opacity, 1))}.bg-\[\#D9E3F0\]{--tw-bg-opacity:1;background-color:rgb(217 227 240 / var(--tw-bg-opacity, 1))}.bg-\[\#F4F7FB\]{--tw-bg-opacity:1;background-color:rgb(244 247 251 / var(--tw-bg-opacity, 1))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-\[\#EBF1F8\]{--tw-gradient-from:#EBF1F8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(235 241 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#F5F8FC\]{--tw-gradient-to:rgb(245 248 252 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #F5F8FC var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pl-6{padding-left:1.5rem}.pl-7{padding-left:1.75rem}.pr-4{padding-right:1rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-8{padding-left:2rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.align-\[-2px\]{vertical-align:-2px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#132133\]{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.text-\[\#162232\]{--tw-text-opacity:1;color:rgb(22 34 50 / var(--tw-text-opacity, 1))}.text-\[\#1E3A5F\]{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.text-\[\#26364A\]{--tw-text-opacity:1;color:rgb(38 54 74 / var(--tw-text-opacity, 1))}.text-\[\#516278\]{--tw-text-opacity:1;color:rgb(81 98 120 / var(--tw-text-opacity, 1))}.text-\[\#9fb3cc\]{--tw-text-opacity:1;color:rgb(159 179 204 / var(--tw-text-opacity, 1))}.text-\[\#B8862D\]{--tw-text-opacity:1;color:rgb(184 134 45 / var(--tw-text-opacity, 1))}.text-\[\#E8C474\]{--tw-text-opacity:1;color:rgb(232 196 116 / var(--tw-text-opacity, 1))}.text-\[\#cbd5e1\]{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-\[\#2C4563\]{--tw-text-opacity:1;color:rgb(44 69 99 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.placeholder-\[\#516278\]::placeholder{--tw-placeholder-opacity:1;color:rgb(81 98 120 / var(--tw-placeholder-opacity, 1))}.accent-\[\#1E3A5F\]{accent-color:#1E3A5F}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-\[\#DCE6F2\] *::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\] *::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#DCE6F2\]::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\]::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#1E3A5F\]:hover{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#2A4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(42 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#2B4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(43 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#325C8F\]:hover{--tw-bg-opacity:1;background-color:rgb(50 92 143 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#DCE7F4\]:hover{--tw-bg-opacity:1;background-color:rgb(220 231 244 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E2EAF4\]:hover{--tw-bg-opacity:1;background-color:rgb(226 234 244 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E7EEF7\]:hover{--tw-bg-opacity:1;background-color:rgb(231 238 247 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EEF3F9\]:hover{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/75:hover{background-color:rgb(255 255 255 / 0.75)}.hover\:text-\[\#132133\]:hover{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-\[\#1E3A5F\]:hover{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#D4A446\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(212 164 70 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 95 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]\/40:focus{--tw-ring-color:rgb(30 58 95 / 0.4)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:mt-2\.5{margin-top:0.625rem}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-\[18px\]{height:18px}.sm\:h-32{height:8rem}.sm\:w-\[18px\]{width:18px}.sm\:w-auto{width:auto}.sm\:max-w-\[215px\]{max-width:215px}.sm\:max-w-\[310px\]{max-width:310px}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-6{gap:1.5rem}.sm\:space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.sm\:self-auto{align-self:auto}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:pt-2\.5{padding-top:0.625rem}.sm\:pt-3\.5{padding-top:0.875rem}.sm\:pl-9{padding-left:2.25rem}.sm\:pr-3\.5{padding-right:0.875rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:w-56{width:14rem}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:justify-between{justify-content:space-between}.md\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 1024px){.lg\:flex-row{flex-direction:row}.lg\:text-right{text-align:right}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-left-3\.5{left:-0.875rem}.-top-3\.5{top:-0.875rem}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.left-5{left:1.25rem}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.top-0{top:0px}.top-1\/2{top:50%}.top-2\.5{top:0.625rem}.bottom-1\.5{bottom:0.375rem}.left-1\.5{left:0.375rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mb-4{margin-bottom:1rem}.me-0\.5{margin-inline-end:0.125rem}.mr-auto{margin-right:auto}.mt-1{margin-top:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.h-28{height:7rem}.max-h-\[76vh\]{max-height:76vh}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-px{width:1px}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-5xl{max-width:64rem}.max-w-\[185px\]{max-width:185px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-zoom-in{cursor:zoom-in}.select-none{-webkit-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-4{gap:1rem}.gap-1{gap:0.25rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.self-center{align-self:center}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-r-\[5px\]{border-right-width:5px}.border-r-\[6px\]{border-right-width:6px}.border-\[\#284770\]{--tw-border-opacity:1;border-color:rgb(40 71 112 / var(--tw-border-opacity, 1))}.border-\[\#345988\]{--tw-border-opacity:1;border-color:rgb(52 89 136 / var(--tw-border-opacity, 1))}.border-\[\#8BA3C1\]{--tw-border-opacity:1;border-color:rgb(139 163 193 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]{--tw-border-opacity:1;border-color:rgb(184 134 45 / var(--tw-border-opacity, 1))}.border-\[\#C89D45\]{--tw-border-opacity:1;border-color:rgb(200 157 69 / var(--tw-border-opacity, 1))}.border-\[\#D4A446\]{--tw-border-opacity:1;border-color:rgb(212 164 70 / var(--tw-border-opacity, 1))}.border-\[\#D5DDE8\]{--tw-border-opacity:1;border-color:rgb(213 221 232 / var(--tw-border-opacity, 1))}.border-\[\#D8E0EB\]{--tw-border-opacity:1;border-color:rgb(216 224 235 / var(--tw-border-opacity, 1))}.border-\[\#E8C474\]{--tw-border-opacity:1;border-color:rgb(232 196 116 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-\[\#1E3A5F\]{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]\/85{border-color:rgb(184 134 45 / 0.85)}.border-\[\#B9C8DC\]{--tw-border-opacity:1;border-color:rgb(185 200 220 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-r-\[\#1E3A5F\]{--tw-border-opacity:1;border-right-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-r-blue-600{--tw-border-opacity:1;border-right-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.bg-\[\#152842\]{--tw-bg-opacity:1;background-color:rgb(21 40 66 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]\/80{background-color:rgb(30 58 95 / 0.8)}.bg-\[\#1E3A5F\]\/85{background-color:rgb(30 58 95 / 0.85)}.bg-\[\#1E3A5F\]\/95{background-color:rgb(30 58 95 / 0.95)}.bg-\[\#C89D45\]{--tw-bg-opacity:1;background-color:rgb(200 157 69 / var(--tw-bg-opacity, 1))}.bg-\[\#EEF3F9\]{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF8F3\]{--tw-bg-opacity:1;background-color:rgb(250 248 243 / var(--tw-bg-opacity, 1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250 / var(--tw-bg-opacity, 1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-transparent{background-color:transparent}.bg-violet-400{--tw-bg-opacity:1;background-color:rgb(167 139 250 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#8BA3C1\]{--tw-bg-opacity:1;background-color:rgb(139 163 193 / var(--tw-bg-opacity, 1))}.bg-\[\#B8862D\]{--tw-bg-opacity:1;background-color:rgb(184 134 45 / var(--tw-bg-opacity, 1))}.bg-\[\#D9E3F0\]{--tw-bg-opacity:1;background-color:rgb(217 227 240 / var(--tw-bg-opacity, 1))}.bg-\[\#F4F7FB\]{--tw-bg-opacity:1;background-color:rgb(244 247 251 / var(--tw-bg-opacity, 1))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.from-\[\#EBF1F8\]{--tw-gradient-from:#EBF1F8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(235 241 248 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#F5F8FC\]{--tw-gradient-to:rgb(245 248 252 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #F5F8FC var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pl-6{padding-left:1.5rem}.pl-7{padding-left:1.75rem}.pr-4{padding-right:1rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-8{padding-left:2rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.align-\[-2px\]{vertical-align:-2px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#132133\]{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.text-\[\#152842\]{--tw-text-opacity:1;color:rgb(21 40 66 / var(--tw-text-opacity, 1))}.text-\[\#162232\]{--tw-text-opacity:1;color:rgb(22 34 50 / var(--tw-text-opacity, 1))}.text-\[\#1E3A5F\]{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.text-\[\#26364A\]{--tw-text-opacity:1;color:rgb(38 54 74 / var(--tw-text-opacity, 1))}.text-\[\#516278\]{--tw-text-opacity:1;color:rgb(81 98 120 / var(--tw-text-opacity, 1))}.text-\[\#9fb3cc\]{--tw-text-opacity:1;color:rgb(159 179 204 / var(--tw-text-opacity, 1))}.text-\[\#E8C474\]{--tw-text-opacity:1;color:rgb(232 196 116 / var(--tw-text-opacity, 1))}.text-\[\#cbd5e1\]{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-\[\#2C4563\]{--tw-text-opacity:1;color:rgb(44 69 99 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.placeholder-\[\#516278\]::placeholder{--tw-placeholder-opacity:1;color:rgb(81 98 120 / var(--tw-placeholder-opacity, 1))}.accent-\[\#1E3A5F\]{accent-color:#1E3A5F}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-\[\#DCE6F2\] *::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\] *::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#DCE6F2\]::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\]::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#1E3A5F\]:hover{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#2A4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(42 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#2B4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(43 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#D4A446\]:hover{--tw-bg-opacity:1;background-color:rgb(212 164 70 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#DCE7F4\]:hover{--tw-bg-opacity:1;background-color:rgb(220 231 244 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E2EAF4\]:hover{--tw-bg-opacity:1;background-color:rgb(226 234 244 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E7EEF7\]:hover{--tw-bg-opacity:1;background-color:rgb(231 238 247 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EEF3F9\]:hover{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/75:hover{background-color:rgb(255 255 255 / 0.75)}.hover\:text-\[\#132133\]:hover{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-\[\#1E3A5F\]:hover{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#D4A446\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(212 164 70 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 95 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]\/40:focus{--tw-ring-color:rgb(30 58 95 / 0.4)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-9{height:2.25rem}.sm\:h-32{height:8rem}.sm\:w-9{width:2.25rem}.sm\:w-auto{width:auto}.sm\:max-w-\[215px\]{max-width:215px}.sm\:max-w-\[310px\]{max-width:310px}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-6{gap:1.5rem}.sm\:space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.sm\:self-auto{align-self:auto}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:pt-3\.5{padding-top:0.875rem}.sm\:pl-9{padding-left:2.25rem}.sm\:pr-3\.5{padding-right:0.875rem}.sm\:text-\[15px\]{font-size:15px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:w-48{width:12rem}.lg\:w-auto{width:auto}.lg\:flex-row{flex-direction:row}.lg\:flex-nowrap{flex-wrap:nowrap}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-4{gap:1rem}.lg\:border-t-0{border-top-width:0px}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:pt-0{padding-top:0px}.lg\:text-right{text-align:right}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style></head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-left-3\.5{left:-0.875rem}.-top-3\.5{top:-0.875rem}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.left-5{left:1.25rem}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.top-0{top:0px}.top-1\/2{top:50%}.top-2\.5{top:0.625rem}.bottom-1\.5{bottom:0.375rem}.left-1\.5{left:0.375rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mb-4{margin-bottom:1rem}.me-0\.5{margin-inline-end:0.125rem}.mr-auto{margin-right:auto}.mt-1{margin-top:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.h-28{height:7rem}.max-h-\[76vh\]{max-height:76vh}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-px{width:1px}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-5xl{max-width:64rem}.max-w-\[185px\]{max-width:185px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-zoom-in{cursor:zoom-in}.select-none{-webkit-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-4{gap:1rem}.gap-1{gap:0.25rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.self-center{align-self:center}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-r-\[5px\]{border-right-width:5px}.border-r-\[6px\]{border-right-width:6px}.border-\[\#284770\]{--tw-border-opacity:1;border-color:rgb(40 71 112 / var(--tw-border-opacity, 1))}.border-\[\#345988\]{--tw-border-opacity:1;border-color:rgb(52 89 136 / var(--tw-border-opacity, 1))}.border-\[\#8BA3C1\]{--tw-border-opacity:1;border-color:rgb(139 163 193 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]{--tw-border-opacity:1;border-color:rgb(184 134 45 / var(--tw-border-opacity, 1))}.border-\[\#C89D45\]{--tw-border-opacity:1;border-color:rgb(200 157 69 / var(--tw-border-opacity, 1))}.border-\[\#D4A446\]{--tw-border-opacity:1;border-color:rgb(212 164 70 / var(--tw-border-opacity, 1))}.border-\[\#D5DDE8\]{--tw-border-opacity:1;border-color:rgb(213 221 232 / var(--tw-border-opacity, 1))}.border-\[\#D8E0EB\]{--tw-border-opacity:1;border-color:rgb(216 224 235 / var(--tw-border-opacity, 1))}.border-\[\#E8C474\]{--tw-border-opacity:1;border-color:rgb(232 196 116 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-\[\#1E3A5F\]{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-\[\#9BB3CF\]{--tw-border-opacity:1;border-color:rgb(155 179 207 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]\/85{border-color:rgb(184 134 45 / 0.85)}.border-\[\#B9C8DC\]{--tw-border-opacity:1;border-color:rgb(185 200 220 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-r-\[\#1E3A5F\]{--tw-border-opacity:1;border-right-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-r-blue-600{--tw-border-opacity:1;border-right-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.bg-\[\#152842\]{--tw-bg-opacity:1;background-color:rgb(21 40 66 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]\/80{background-color:rgb(30 58 95 / 0.8)}.bg-\[\#1E3A5F\]\/85{background-color:rgb(30 58 95 / 0.85)}.bg-\[\#1E3A5F\]\/95{background-color:rgb(30 58 95 / 0.95)}.bg-\[\#C89D45\]{--tw-bg-opacity:1;background-color:rgb(200 157 69 / var(--tw-bg-opacity, 1))}.bg-\[\#EEF3F9\]{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250 / var(--tw-bg-opacity, 1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-transparent{background-color:transparent}.bg-violet-400{--tw-bg-opacity:1;background-color:rgb(167 139 250 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#8BA3C1\]{--tw-bg-opacity:1;background-color:rgb(139 163 193 / var(--tw-bg-opacity, 1))}.bg-\[\#B8862D\]{--tw-bg-opacity:1;background-color:rgb(184 134 45 / var(--tw-bg-opacity, 1))}.bg-\[\#D9E3F0\]{--tw-bg-opacity:1;background-color:rgb(217 227 240 / var(--tw-bg-opacity, 1))}.bg-\[\#F4F7FB\]{--tw-bg-opacity:1;background-color:rgb(244 247 251 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#EFE5D8\]{--tw-gradient-from:#EFE5D8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 229 216 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#F8F3EC\]{--tw-gradient-to:rgb(248 243 236 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #F8F3EC var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#FFFEFC\]{--tw-gradient-to:#FFFEFC var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-5{padding:1.25rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pl-6{padding-left:1.5rem}.pl-7{padding-left:1.75rem}.pr-4{padding-right:1rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-8{padding-left:2rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.align-\[-2px\]{vertical-align:-2px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#132133\]{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.text-\[\#152842\]{--tw-text-opacity:1;color:rgb(21 40 66 / var(--tw-text-opacity, 1))}.text-\[\#162232\]{--tw-text-opacity:1;color:rgb(22 34 50 / var(--tw-text-opacity, 1))}.text-\[\#1E3A5F\]{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.text-\[\#26364A\]{--tw-text-opacity:1;color:rgb(38 54 74 / var(--tw-text-opacity, 1))}.text-\[\#516278\]{--tw-text-opacity:1;color:rgb(81 98 120 / var(--tw-text-opacity, 1))}.text-\[\#9fb3cc\]{--tw-text-opacity:1;color:rgb(159 179 204 / var(--tw-text-opacity, 1))}.text-\[\#E8C474\]{--tw-text-opacity:1;color:rgb(232 196 116 / var(--tw-text-opacity, 1))}.text-\[\#cbd5e1\]{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-\[\#2C4563\]{--tw-text-opacity:1;color:rgb(44 69 99 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.placeholder-\[\#516278\]::placeholder{--tw-placeholder-opacity:1;color:rgb(81 98 120 / var(--tw-placeholder-opacity, 1))}.accent-\[\#1E3A5F\]{accent-color:#1E3A5F}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-\[\#DCE6F2\] *::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\] *::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#DCE6F2\]::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\]::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#1E3A5F\]:hover{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#2A4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(42 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#2B4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(43 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#D4A446\]:hover{--tw-bg-opacity:1;background-color:rgb(212 164 70 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#DCE7F4\]:hover{--tw-bg-opacity:1;background-color:rgb(220 231 244 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E2EAF4\]:hover{--tw-bg-opacity:1;background-color:rgb(226 234 244 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E7EEF7\]:hover{--tw-bg-opacity:1;background-color:rgb(231 238 247 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EEF3F9\]:hover{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/75:hover{background-color:rgb(255 255 255 / 0.75)}.hover\:text-\[\#132133\]:hover{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-\[\#1E3A5F\]:hover{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#D4A446\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(212 164 70 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 95 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]\/40:focus{--tw-ring-color:rgb(30 58 95 / 0.4)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-9{height:2.25rem}.sm\:h-32{height:8rem}.sm\:w-9{width:2.25rem}.sm\:w-auto{width:auto}.sm\:max-w-\[215px\]{max-width:215px}.sm\:max-w-\[310px\]{max-width:310px}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-6{gap:1.5rem}.sm\:space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.sm\:self-auto{align-self:auto}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:pt-3\.5{padding-top:0.875rem}.sm\:pl-9{padding-left:2.25rem}.sm\:pr-3\.5{padding-right:0.875rem}.sm\:text-\[15px\]{font-size:15px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:w-48{width:12rem}.lg\:w-auto{width:auto}.lg\:flex-row{flex-direction:row}.lg\:flex-nowrap{flex-wrap:nowrap}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-4{gap:1rem}.lg\:border-t-0{border-top-width:0px}.lg\:pt-0{padding-top:0px}.lg\:text-right{text-align:right}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-left-3\.5{left:-0.875rem}.-top-3\.5{top:-0.875rem}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.left-5{left:1.25rem}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.top-0{top:0px}.top-1\/2{top:50%}.top-2\.5{top:0.625rem}.bottom-1\.5{bottom:0.375rem}.left-1\.5{left:0.375rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-10{margin-top:2.5rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mb-4{margin-bottom:1rem}.me-0\.5{margin-inline-end:0.125rem}.mr-auto{margin-right:auto}.mt-1{margin-top:0.25rem}.mb-2{margin-bottom:0.5rem}.mt-2\.5{margin-top:0.625rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-11{height:2.75rem}.h-2\.5{height:0.625rem}.h-3{height:0.75rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-1\.5{height:0.375rem}.h-28{height:7rem}.h-\[540px\]{height:540px}.max-h-\[76vh\]{max-height:76vh}.max-h-\[645px\]{max-height:645px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2\.5{width:0.625rem}.w-3{width:0.75rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-auto{width:auto}.w-full{width:100%}.w-1\.5{width:0.375rem}.w-px{width:1px}.w-6{width:1.5rem}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-full{max-width:100%}.max-w-5xl{max-width:64rem}.max-w-\[185px\]{max-width:185px}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-zoom-in{cursor:zoom-in}.select-none{-webkit-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-4{gap:1rem}.gap-1{gap:0.25rem}.gap-3{gap:0.75rem}.gap-5{gap:1.25rem}.gap-x-4{column-gap:1rem}.gap-y-1\.5{row-gap:0.375rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-\[3px\]{border-radius:3px}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-r-\[5px\]{border-right-width:5px}.border-r-\[6px\]{border-right-width:6px}.border-\[\#284770\]{--tw-border-opacity:1;border-color:rgb(40 71 112 / var(--tw-border-opacity, 1))}.border-\[\#345988\]{--tw-border-opacity:1;border-color:rgb(52 89 136 / var(--tw-border-opacity, 1))}.border-\[\#8BA3C1\]{--tw-border-opacity:1;border-color:rgb(139 163 193 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]{--tw-border-opacity:1;border-color:rgb(184 134 45 / var(--tw-border-opacity, 1))}.border-\[\#C89D45\]{--tw-border-opacity:1;border-color:rgb(200 157 69 / var(--tw-border-opacity, 1))}.border-\[\#D4A446\]{--tw-border-opacity:1;border-color:rgb(212 164 70 / var(--tw-border-opacity, 1))}.border-\[\#D5DDE8\]{--tw-border-opacity:1;border-color:rgb(213 221 232 / var(--tw-border-opacity, 1))}.border-\[\#D8E0EB\]{--tw-border-opacity:1;border-color:rgb(216 224 235 / var(--tw-border-opacity, 1))}.border-\[\#E8C474\]{--tw-border-opacity:1;border-color:rgb(232 196 116 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-\[\#1E3A5F\]{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-\[\#9BB3CF\]{--tw-border-opacity:1;border-color:rgb(155 179 207 / var(--tw-border-opacity, 1))}.border-\[\#B8862D\]\/85{border-color:rgb(184 134 45 / 0.85)}.border-\[\#B9C8DC\]{--tw-border-opacity:1;border-color:rgb(185 200 220 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-\[\#C6D5E6\]{--tw-border-opacity:1;border-color:rgb(198 213 230 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-r-\[\#1E3A5F\]{--tw-border-opacity:1;border-right-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.border-r-blue-600{--tw-border-opacity:1;border-right-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.bg-\[\#152842\]{--tw-bg-opacity:1;background-color:rgb(21 40 66 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}.bg-\[\#1E3A5F\]\/80{background-color:rgb(30 58 95 / 0.8)}.bg-\[\#1E3A5F\]\/85{background-color:rgb(30 58 95 / 0.85)}.bg-\[\#1E3A5F\]\/95{background-color:rgb(30 58 95 / 0.95)}.bg-\[\#C89D45\]{--tw-bg-opacity:1;background-color:rgb(200 157 69 / var(--tw-bg-opacity, 1))}.bg-\[\#EEF3F9\]{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250 / var(--tw-bg-opacity, 1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-orange-400{--tw-bg-opacity:1;background-color:rgb(251 146 60 / var(--tw-bg-opacity, 1))}.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}.bg-transparent{background-color:transparent}.bg-violet-400{--tw-bg-opacity:1;background-color:rgb(167 139 250 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-\[\#8BA3C1\]{--tw-bg-opacity:1;background-color:rgb(139 163 193 / var(--tw-bg-opacity, 1))}.bg-\[\#B8862D\]{--tw-bg-opacity:1;background-color:rgb(184 134 45 / var(--tw-bg-opacity, 1))}.bg-\[\#D9E3F0\]{--tw-bg-opacity:1;background-color:rgb(217 227 240 / var(--tw-bg-opacity, 1))}.bg-\[\#F4F7FB\]{--tw-bg-opacity:1;background-color:rgb(244 247 251 / var(--tw-bg-opacity, 1))}.bg-\[\#7c3aed\]{--tw-bg-opacity:1;background-color:rgb(124 58 237 / var(--tw-bg-opacity, 1))}.bg-\[\#DCEAF7\]{--tw-bg-opacity:1;background-color:rgb(220 234 247 / var(--tw-bg-opacity, 1))}.bg-\[\#d97706\]{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-slate-50\/80{background-color:rgb(248 250 252 / 0.8)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#EFE5D8\]{--tw-gradient-from:#EFE5D8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 229 216 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#F8F3EC\]{--tw-gradient-to:rgb(248 243 236 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #F8F3EC var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#FFFEFC\]{--tw-gradient-to:#FFFEFC var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-5{padding:1.25rem}.p-3\.5{padding:0.875rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.pb-20{padding-bottom:5rem}.pb-6{padding-bottom:1.5rem}.pl-6{padding-left:1.5rem}.pl-7{padding-left:1.75rem}.pr-4{padding-right:1rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.pt-2\.5{padding-top:0.625rem}.pt-4{padding-top:1rem}.pt-6{padding-top:1.5rem}.pb-3{padding-bottom:0.75rem}.pl-8{padding-left:2rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pl-1{padding-left:0.25rem}.pr-2{padding-right:0.5rem}.text-center{text-align:center}.text-right{text-align:right}.align-\[-2px\]{vertical-align:-2px}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#132133\]{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.text-\[\#152842\]{--tw-text-opacity:1;color:rgb(21 40 66 / var(--tw-text-opacity, 1))}.text-\[\#162232\]{--tw-text-opacity:1;color:rgb(22 34 50 / var(--tw-text-opacity, 1))}.text-\[\#1E3A5F\]{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.text-\[\#26364A\]{--tw-text-opacity:1;color:rgb(38 54 74 / var(--tw-text-opacity, 1))}.text-\[\#516278\]{--tw-text-opacity:1;color:rgb(81 98 120 / var(--tw-text-opacity, 1))}.text-\[\#9fb3cc\]{--tw-text-opacity:1;color:rgb(159 179 204 / var(--tw-text-opacity, 1))}.text-\[\#E8C474\]{--tw-text-opacity:1;color:rgb(232 196 116 / var(--tw-text-opacity, 1))}.text-\[\#cbd5e1\]{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.text-\[\#2C4563\]{--tw-text-opacity:1;color:rgb(44 69 99 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.placeholder-\[\#516278\]::placeholder{--tw-placeholder-opacity:1;color:rgb(81 98 120 / var(--tw-placeholder-opacity, 1))}.accent-\[\#1E3A5F\]{accent-color:#1E3A5F}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-\[\#DCE6F2\] *::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\] *::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.selection\:bg-\[\#DCE6F2\]::selection{--tw-bg-opacity:1;background-color:rgb(220 230 242 / var(--tw-bg-opacity, 1))}.selection\:text-\[\#132133\]::selection{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-\[\#1E3A5F\]:hover{--tw-border-opacity:1;border-color:rgb(30 58 95 / var(--tw-border-opacity, 1))}.hover\:border-\[\#8BA3C1\]:hover{--tw-border-opacity:1;border-color:rgb(139 163 193 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#2A4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(42 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#2B4F7E\]:hover{--tw-bg-opacity:1;background-color:rgb(43 79 126 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#D4A446\]:hover{--tw-bg-opacity:1;background-color:rgb(212 164 70 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#DCE7F4\]:hover{--tw-bg-opacity:1;background-color:rgb(220 231 244 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E2EAF4\]:hover{--tw-bg-opacity:1;background-color:rgb(226 234 244 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#E7EEF7\]:hover{--tw-bg-opacity:1;background-color:rgb(231 238 247 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EEF3F9\]:hover{--tw-bg-opacity:1;background-color:rgb(238 243 249 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/75:hover{background-color:rgb(255 255 255 / 0.75)}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#132133\]:hover{--tw-text-opacity:1;color:rgb(19 33 51 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-\[\#1E3A5F\]:hover{--tw-text-opacity:1;color:rgb(30 58 95 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#D4A446\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(212 164 70 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 58 95 / var(--tw-ring-opacity, 1))}.focus\:ring-\[\#1E3A5F\]\/40:focus{--tw-ring-color:rgb(30 58 95 / 0.4)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:bg-\[\#1E3A5F\]{--tw-bg-opacity:1;background-color:rgb(30 58 95 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:h-9{height:2.25rem}.sm\:h-32{height:8rem}.sm\:h-5{height:1.25rem}.sm\:h-\[620px\]{height:620px}.sm\:w-9{width:2.25rem}.sm\:w-auto{width:auto}.sm\:w-7{width:1.75rem}.sm\:max-w-\[215px\]{max-width:215px}.sm\:max-w-\[310px\]{max-width:310px}.sm\:flex-row{flex-direction:row}.sm\:flex-wrap{flex-wrap:wrap}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-2\.5{gap:0.625rem}.sm\:gap-6{gap:1.5rem}.sm\:space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.sm\:self-auto{align-self:auto}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-3{padding:0.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:pt-3\.5{padding-top:0.875rem}.sm\:pl-9{padding-left:2.25rem}.sm\:pr-3\.5{padding-right:0.875rem}.sm\:text-\[15px\]{font-size:15px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:block{display:block}.lg\:w-48{width:12rem}.lg\:w-auto{width:auto}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:flex-nowrap{flex-wrap:nowrap}.lg\:items-center{align-items:center}.lg\:justify-between{justify-content:space-between}.lg\:gap-4{gap:1rem}.lg\:border-t-0{border-top-width:0px}.lg\:pt-0{padding-top:0px}.lg\:text-right{text-align:right}.lg\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1280px){.xl\:text-2xl{font-size:1.5rem;line-height:2rem}}</style></head>
 <body class="min-h-screen flex flex-col selection:bg-[#DCE6F2] selection:text-[#132133]">
 
     <!-- Top Header & Navigation (Royal Navy & Cotton Paper Theme - Archival Single-Row on Desktop) -->
     <header class="gold-embossed-header bg-[#1E3A5F]/95 backdrop-blur-md text-white shadow-md sticky top-0 z-40">
-        <div class="w-full mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 lg:gap-4">
                 <!-- Right: Archival Gold Emblem + Title -->
                 <div class="flex items-center justify-between gap-2 shrink-0">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <button id="homeLogoBtn" type="button" title="הורדת קובץ HTML של האפליקציה (וחזרה לדף הראשי)" aria-label="הורדת קובץ HTML של האפליקציה" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#C89D45] hover:bg-[#D4A446] text-[#152842] shadow-xs flex items-center justify-center hover:scale-105 active:scale-95 transition transform cursor-pointer select-none focus:outline-none shrink-0">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 19V9"></path>
-                                <path d="M12 19c-2.2 0-4 .7-5.5 1.8"></path>
-                                <path d="M12 19c2.2 0 4 .7 5.5 1.8"></path>
-                                <path d="M12 14.5l-4.5-3.5"></path>
-                                <path d="M12 14.5l4.5-3.5"></path>
-                                <path d="M12 11.5l-3-4.5"></path>
-                                <path d="M12 11.5l3-4.5"></path>
-                                <circle cx="12" cy="5.2" r="1.5" fill="currentColor" stroke="none"></circle>
-                                <circle cx="8.2" cy="6.4" r="1.35" fill="currentColor" stroke="none"></circle>
-                                <circle cx="15.8" cy="6.4" r="1.35" fill="currentColor" stroke="none"></circle>
-                                <circle cx="6.5" cy="10.2" r="1.35" fill="currentColor" stroke="none"></circle>
-                                <circle cx="17.5" cy="10.2" r="1.35" fill="currentColor" stroke="none"></circle>
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 20.5v-8"></path>
+                                <path d="M8.5 21c1.8-1 5.2-1 7 0"></path>
+                                <path d="M12 16L7.5 12"></path>
+                                <path d="M12 15.5l4.5-3.5"></path>
+                                <path d="M12 13.5L9.5 9"></path>
+                                <path d="M12 13.5L14.5 9"></path>
+                                <circle cx="12" cy="5.2" r="1.7" fill="currentColor" stroke="none"></circle>
+                                <circle cx="8.2" cy="6.8" r="1.5" fill="currentColor" stroke="none"></circle>
+                                <circle cx="15.8" cy="6.8" r="1.5" fill="currentColor" stroke="none"></circle>
+                                <circle cx="5.8" cy="10.4" r="1.45" fill="currentColor" stroke="none"></circle>
+                                <circle cx="18.2" cy="10.4" r="1.45" fill="currentColor" stroke="none"></circle>
+                                <circle cx="9.6" cy="9.6" r="1.35" fill="currentColor" stroke="none"></circle>
+                                <circle cx="14.4" cy="9.6" r="1.35" fill="currentColor" stroke="none"></circle>
                             </svg>
                         </button>
                         <div class="min-w-0">
@@ -471,6 +494,9 @@
                     <button data-view="map" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
                         <span data-i18n="tabMap">מפות נדודים</span>
                     </button>
+                    <button data-view="archive" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
+                        <span data-i18n="tabArchive">ארכיון</span>
+                    </button>
                     <button data-view="yahrzeit" class="view-tab-btn inline-flex items-center justify-center px-2 py-1.5 text-sm sm:text-[15px] font-medium transition cursor-pointer text-white/90 hover:text-white border-b-2 border-transparent whitespace-nowrap">
                         <span data-i18n="tabYahrzeit">ימי זיכרון</span>
                     </button>
@@ -494,11 +520,11 @@
     <!-- Footer -->
     <footer id="appFooter" class="gold-embossed-footer bg-[#152842] text-[#cbd5e1] pb-20 sm:pb-6 mt-10">
         <!-- Family Statistics & Generation Color Legend Bar -->
-        <div id="footerStatsLegendBar" class="w-full mx-auto pt-6 px-4 lg:px-8 flex flex-col items-center justify-center gap-2.5 text-xs">
+        <div id="footerStatsLegendBar" class="max-w-7xl mx-auto pt-6 px-4 flex flex-col items-center justify-center gap-2.5 text-xs">
             <!-- Dynamic Summary Line -->
             <div id="footerStatsContent" class="flex flex-wrap items-center justify-center gap-2 text-slate-100">
                 <span class="px-3 py-1 rounded-full bg-[#1E3A5F] border border-[#345988] text-white font-semibold">
-                    494 נפשות בעץ ( 384 צאצאים • 109 בתי אב )
+                    467 נפשות בעץ ( 308 צאצאים • 104 בתי אב )
                 </span>
             </div>
 
@@ -513,19 +539,19 @@
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
                     <span>דור ב' - נכדים</span>
-                    <strong class="text-white font-bold">(18)</strong>
+                    <strong class="text-white font-bold">(17)</strong>
                 </span>
             
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
                     <span class="w-2.5 h-2.5 rounded-full bg-violet-400 shrink-0"></span>
                     <span>דור ג' - נינים</span>
-                    <strong class="text-white font-bold">(56)</strong>
+                    <strong class="text-white font-bold">(43)</strong>
                 </span>
             
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
                     <span class="w-2.5 h-2.5 rounded-full bg-orange-400 shrink-0"></span>
                     <span>דור ד' - חימשים</span>
-                    <strong class="text-white font-bold">(188)</strong>
+                    <strong class="text-white font-bold">(126)</strong>
                 </span>
             
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1E3A5F]/85 border border-[#345988] text-slate-100 text-[11px] font-medium">
@@ -536,14 +562,13 @@
             </div>
         </div>
 
-        <div class="w-full mx-auto px-4 lg:px-8 mt-5 pt-4 border-t border-[#284770] flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 mt-5 pt-4 border-t border-[#284770] flex flex-col lg:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
             <div class="text-center lg:text-right">
                 <p class="font-semibold text-white" id="footerTitle">ארכיון ותולדות משפחת פירר - צאצאי פנחס ואלטה־חנה פירר</p>
                 <p class="text-xs text-[#9fb3cc] mt-0.5" id="footerSub">נערך לאחרונה: דצמבר 2026</p>
                 <p class="text-xs text-[#cbd5e1] mt-1.5 leading-relaxed">
                     המידע באתר מבוסס על מקורות משפחתיים והיסטוריים, וייתכנו בו אי־דיוקים או השמטות.<br>
-                    לעדכון, לתיקון או להסרת פרטים – צרו קשר באימייל.<br>
-                    כל המסומן כרגע במרקר צהוב - מצריך אישור נוסף.
+                    לעדכון, לתיקון או להסרת פרטים – צרו קשר באימייל.
                 </p>
             </div>
 
@@ -599,17 +624,18 @@
     </div>
 
     <!-- Mobile Desktop-Tip Floating Banner (Mobile Only) -->
-    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#FAF8F3] border-2 border-[#C89D45] shadow-2xl p-4 text-[#162232]" role="dialog" aria-label="טיפ קטן לחוויה מלאה">
+    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-white/98 backdrop-blur-md border-2 border-[#C89D45] shadow-2xl p-4 text-[#162232]" role="dialog" aria-label="שימו לב">
         <button id="closeMobileTipXBtn" type="button" title="סגור" aria-label="סגור" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#EEF3F9] hover:bg-[#DCE7F4] text-[#1E3A5F] text-xs font-extrabold flex items-center justify-center cursor-pointer transition">✕</button>
         <div class="flex items-start gap-2.5 pl-6">
             <span class="text-lg leading-none shrink-0 mt-0.5" aria-hidden="true">💡</span>
             <div class="space-y-1.5 text-xs leading-relaxed">
-                <p class="font-extrabold text-sm text-[#1E3A5F]">טיפ קטן לחוויה מלאה</p>
-                <p class="text-[#26364A]">האפליקציה פועלת מצויין גם בנייד, אך בגרסת המחשב זמינות יכולות נוספות:</p>
+                <p class="font-extrabold text-sm text-[#1E3A5F]">שימו לב</p>
+                <p class="text-[#26364A]">האפליקציה פועלת מצוין גם בנייד, אך בגרסת המחשב זמינות יכולות נוספות:</p>
                 <ol class="list-decimal pr-4 space-y-0.5 text-[#26364A]">
-                    <li><strong>תרשים זרימה</strong> – צפייה רחבה ונוחה בכל השושלת.</li>
+                    <li><strong>תרשים זרימה</strong> – צפייה רחבה בכל השושלת.</li>
                     <li><strong>סטטיסטיקה וגרפים</strong> – התפלגות צאצאים ובתי אב לפי ענף ודור.</li>
                     <li><strong>הדפסה ושמירה כ־PDF.</strong></li>
+                    <li><strong>ארכיון מסמכים.</strong></li>
                 </ol>
             </div>
         </div>
@@ -655,7 +681,7 @@
 2 DATE 7 DEC 1911
 2 PLAC צאנז
 1 FAMS @F1@
-1 NOTE תאריך פטירה עברי: ט"ז בכסלו תרע"ב. בן אברהם־לייב ורחל־פרומט (ברגמן) פירר.
+1 NOTE תאריך פטירה עברי: ט"ז בכסלו תרע"ב. בן שמעון ורחל־פרומט (ברגמן) פירר.
 0 @I2@ INDI
 1 NAME מרים־בלומה /פירר/
 2 GIVN מרים־בלומה
@@ -2885,184 +2911,6 @@
 2 SURN כפיר
 1 SEX F
 1 FAMS @F52@
-0 @I315@ INDI
-1 NAME מעין /מושכל/
-2 GIVN מעין
-2 SURN מושכל
-1 SEX F
-1 FAMC @F71@
-0 @I316@ INDI
-1 NAME שחר /מושכל/
-2 GIVN שחר
-2 SURN מושכל
-1 SEX M
-1 FAMC @F71@
-0 @I317@ INDI
-1 NAME בנימין־זאב /מושכל/
-2 GIVN בנימין־זאב
-2 SURN מושכל
-1 SEX M
-1 FAMC @F70@
-1 FAMS @F71@
-0 @I318@ INDI
-1 NAME עדיאל־אליה /מושכל/
-2 GIVN עדיאל־אליה
-2 SURN מושכל
-1 SEX F
-1 FAMS @F71@
-0 @I319@ INDI
-1 NAME עדן־שפרה /מושכל/
-2 GIVN עדן־שפרה
-2 SURN מושכל
-1 SEX F
-1 FAMC @F72@
-0 @I320@ INDI
-1 NAME אור־יהודית /מושכל/
-2 GIVN אור־יהודית
-2 SURN מושכל
-1 SEX F
-1 FAMC @F72@
-0 @I321@ INDI
-1 NAME זיו־ישראל /מושכל/
-2 GIVN זיו־ישראל
-2 SURN מושכל
-1 SEX M
-1 FAMC @F72@
-0 @I322@ INDI
-1 NAME שני־שולמית /מושכל/
-2 GIVN שני־שולמית
-2 SURN מושכל
-1 SEX F
-1 FAMC @F72@
-0 @I323@ INDI
-1 NAME אביב /מושכל/
-2 GIVN אביב
-2 SURN מושכל
-1 SEX M
-1 FAMC @F72@
-0 @I324@ INDI
-1 NAME שמואל /מושכל/
-2 GIVN שמואל
-2 SURN מושכל
-1 SEX M
-1 FAMC @F70@
-1 FAMS @F72@
-0 @I325@ INDI
-1 NAME רננה /מושכל/
-2 GIVN רננה
-2 SURN מושכל
-1 SEX F
-1 FAMS @F72@
-0 @I326@ INDI
-1 NAME נעמי־נחמה /מושכל/
-2 GIVN נעמי־נחמה
-2 SURN מושכל
-1 SEX F
-1 BIRT
-2 DATE 1970
-1 FAMC @F69@
-1 FAMS @F70@
-1 NOTE מקומות מגורים / מסלול: מעלה אדומים
-1 NOTE תאריכים ופרטים: נחמה: 1970
-0 @I327@ INDI
-1 NAME דוד־יוסף /מושכל/
-2 GIVN דוד־יוסף
-2 SURN מושכל
-1 SEX M
-1 FAMS @F70@
-0 @I328@ INDI
-1 NAME עוז־משה /גלזר/
-2 GIVN עוז־משה
-2 SURN גלזר
-1 SEX M
-1 FAMC @F74@
-0 @I329@ INDI
-1 NAME שחר־שולמית /גלזר/
-2 GIVN שחר־שולמית
-2 SURN גלזר
-1 SEX M
-1 FAMC @F74@
-0 @I330@ INDI
-1 NAME גפן /גלזר/
-2 GIVN גפן
-2 SURN גלזר
-1 SEX F
-1 FAMC @F74@
-0 @I331@ INDI
-1 NAME רני־ציון /גלזר/
-2 GIVN רני־ציון
-2 SURN גלזר
-1 SEX M
-1 FAMC @F74@
-0 @I332@ INDI
-1 NAME מבשרת־שמחה /גלזר/
-2 GIVN מבשרת־שמחה
-2 SURN גלזר
-1 SEX F
-1 FAMC @F73@
-1 FAMS @F74@
-0 @I333@ INDI
-1 NAME ינון /גלזר/
-2 GIVN ינון
-2 SURN גלזר
-1 SEX M
-1 FAMS @F74@
-0 @I334@ INDI
-1 NAME הלל־אור /נאמן/
-2 GIVN הלל־אור
-2 SURN נאמן
-1 SEX M
-1 FAMC @F75@
-0 @I335@ INDI
-1 NAME ארבל /נאמן/
-2 GIVN ארבל
-2 SURN נאמן
-1 SEX M
-1 FAMC @F75@
-0 @I336@ INDI
-1 NAME פרחיה /נאמן/
-2 GIVN פרחיה
-2 SURN נאמן
-1 SEX F
-1 FAMC @F73@
-1 FAMS @F75@
-0 @I337@ INDI
-1 NAME נתנאל /נאמן/
-2 GIVN נתנאל
-2 SURN נאמן
-1 SEX M
-1 FAMS @F75@
-0 @I338@ INDI
-1 NAME לבנה /מושכל/
-2 GIVN לבנה
-2 SURN מושכל
-1 SEX F
-1 FAMC @F73@
-0 @I339@ INDI
-1 NAME שרה /מושכל/
-2 GIVN שרה
-2 SURN מושכל
-1 SEX F
-1 FAMC @F73@
-0 @I340@ INDI
-1 NAME מנחם /מושכל/
-2 GIVN מנחם
-2 SURN מושכל
-1 SEX M
-1 FAMC @F73@
-0 @I341@ INDI
-1 NAME ישראל־ברוך /מושכל/
-2 GIVN ישראל־ברוך
-2 SURN מושכל
-1 SEX M
-1 FAMC @F69@
-1 FAMS @F73@
-0 @I342@ INDI
-1 NAME אלה /מושכל/
-2 GIVN אלה
-2 SURN מושכל
-1 SEX F
-1 FAMS @F73@
 0 @I343@ INDI
 1 NAME בנימין־זאב /כפיר/
 2 GIVN בנימין־זאב
@@ -3072,11 +2920,10 @@
 2 DATE 5 OCT 1945
 1 DEAT Y
 2 DATE 11 AUG 1970
-1 FAMC @F15@
-1 FAMS @F69@
 1 NOTE מקומות מגורים / מסלול: נפל ברמת מגשימים, רמת הגולן
 1 NOTE תאריכים ופרטים: בנימין־זאב: 5.10.1945 - 11.8.1970 (ט' אב תש"ל)
 1 NOTE תואר: הי"ד
+1 FAMS @F69@
 0 @I344@ INDI
 1 NAME אידה /ברונפמן/
 2 GIVN אידה
@@ -3088,180 +2935,181 @@
 1 SEX F
 1 FAMS @F69@
 1 NOTE תואר: תבלח"א
-0 @I345@ INDI
-1 NAME מוריה /כפיר/
-2 GIVN מוריה
-2 SURN כפיר
+0 @I326@ INDI
+1 NAME נעמי־נחמה /מושכל/
+2 GIVN נעמי־נחמה
+2 SURN מושכל
 1 SEX F
-1 FAMC @F77@
-0 @I346@ INDI
-1 NAME יהונתן /כפיר/
-2 GIVN יהונתן
-2 SURN כפיר
+1 FAMC @F69@
+1 FAMS @F70@
+1 NOTE מקומות מגורים / מסלול: מעלה אדומים
+0 @I327@ INDI
+1 NAME דוד־יוסף /מושכל/
+2 GIVN דוד־יוסף
+2 SURN מושכל
 1 SEX M
-1 FAMC @F77@
-0 @I347@ INDI
-1 NAME גלעד /כפיר/
-2 GIVN גלעד
-2 SURN כפיר
+1 FAMS @F70@
+0 @I328@ INDI
+1 NAME בנימין־זאב /מושכל/
+2 GIVN בנימין־זאב
+2 SURN מושכל
 1 SEX M
-1 FAMC @F77@
-0 @I348@ INDI
-1 NAME יאיר /כפיר/
-2 GIVN יאיר
-2 SURN כפיר
-1 SEX M
-1 FAMC @F77@
-0 @I349@ INDI
-1 NAME מעיין /כפיר/
-2 GIVN מעיין
-2 SURN כפיר
+1 FAMC @F70@
+1 FAMS @F71@
+0 @I329@ INDI
+1 NAME עדיאל־אליה /מושכל/
+2 GIVN עדיאל־אליה
+2 SURN מושכל
 1 SEX F
-1 FAMC @F77@
-0 @I350@ INDI
-1 NAME חננאל־מאיר /כפיר/
-2 GIVN חננאל־מאיר
-2 SURN כפיר
-1 SEX M
-1 BIRT
-2 DATE 1969
-1 FAMC @F76@
-1 FAMS @F77@
-1 NOTE מקומות מגורים / מסלול: עפרה
-1 NOTE תאריכים ופרטים: חננאל: 1969
-0 @I351@ INDI
-1 NAME ורדית /כפיר/
-2 GIVN ורדית
-2 SURN כפיר
+1 FAMS @F71@
+0 @I320@ INDI
+1 NAME מעין /מושכל/
+2 GIVN מעין
+2 SURN מושכל
 1 SEX F
-1 FAMS @F77@
-0 @I352@ INDI
-1 NAME נעמה /טייב/
-2 GIVN נעמה
-2 SURN טייב
+1 FAMC @F71@
+0 @I321@ INDI
+1 NAME שחר /מושכל/
+2 GIVN שחר
+2 SURN מושכל
+1 SEX U
+1 FAMC @F71@
+0 @I330@ INDI
+1 NAME שמואל /מושכל/
+2 GIVN שמואל
+2 SURN מושכל
+1 SEX M
+1 FAMC @F70@
+1 FAMS @F72@
+0 @I331@ INDI
+1 NAME רננה /מושכל/
+2 GIVN רננה
+2 SURN מושכל
 1 SEX F
-1 FAMC @F78@
-1 FAMS @F79@
-0 @I353@ INDI
-1 NAME אבידן /טייב/
-2 GIVN אבידן
-2 SURN טייב
-1 SEX M
-1 FAMS @F79@
-0 @I354@ INDI
-1 NAME ברוריה /לישה/
-2 GIVN ברוריה
-2 SURN לישה
+1 FAMS @F72@
+0 @I322@ INDI
+1 NAME עדן־שפרה /מושכל/
+2 GIVN עדן־שפרה
+2 SURN מושכל
 1 SEX F
-1 FAMC @F78@
-1 FAMS @F80@
-0 @I355@ INDI
-1 NAME יוחנן /לישה/
-2 GIVN יוחנן
-2 SURN לישה
-1 SEX M
-1 FAMS @F80@
-0 @I356@ INDI
-1 NAME יונתן /כץ/
-2 GIVN יונתן
-2 SURN כץ
-1 SEX M
-1 BIRT
-2 DATE 1991
-1 FAMC @F78@
-1 FAMS @F81@
-1 NOTE תאריכים ופרטים: יונתן: 1991
-0 @I357@ INDI
-1 NAME תהילה /כץ/
-2 GIVN תהילה
-2 SURN כץ
+1 FAMC @F72@
+0 @I323@ INDI
+1 NAME אור־יהודית /מושכל/
+2 GIVN אור־יהודית
+2 SURN מושכל
 1 SEX F
-1 FAMS @F81@
-0 @I358@ INDI
-1 NAME יהודה /כץ/
-2 GIVN יהודה
-2 SURN כץ
+1 FAMC @F72@
+0 @I324@ INDI
+1 NAME זיו־ישראל /מושכל/
+2 GIVN זיו־ישראל
+2 SURN מושכל
 1 SEX M
-1 FAMC @F78@
-1 FAMS @F82@
-0 @I359@ INDI
-1 NAME יסכה /כץ/
-2 GIVN יסכה
-2 SURN כץ
+1 FAMC @F72@
+0 @I325@ INDI
+1 NAME שני־שולמית /מושכל/
+2 GIVN שני־שולמית
+2 SURN מושכל
 1 SEX F
-1 FAMS @F82@
-0 @I360@ INDI
-1 NAME יאיר /כץ/
-2 GIVN יאיר
-2 SURN כץ
+1 FAMC @F72@
+0 @I342@ INDI
+1 NAME אביב /מושכל/
+2 GIVN אביב
+2 SURN מושכל
+1 SEX U
+1 FAMC @F72@
+0 @I341@ INDI
+1 NAME ישראל־ברוך /מושכל/
+2 GIVN ישראל־ברוך
+2 SURN מושכל
 1 SEX M
-1 FAMC @F78@
-1 FAMS @F83@
-0 @I361@ INDI
-1 NAME מלכות /כץ/
-2 GIVN מלכות
-2 SURN כץ
+1 FAMC @F70@
+1 FAMS @F73@
+0 @I319@ INDI
+1 NAME אלה /מושכל/
+2 GIVN אלה
+2 SURN מושכל
 1 SEX F
-1 FAMS @F83@
-0 @I362@ INDI
-1 NAME דוד /כץ/
-2 GIVN דוד
-2 SURN כץ
+1 FAMS @F73@
+0 @I332@ INDI
+1 NAME מבשרת־שמחה /גלזר/
+2 GIVN מבשרת־שמחה
+2 SURN גלזר
+1 SEX F
+1 FAMC @F70@
+1 FAMS @F74@
+0 @I333@ INDI
+1 NAME ינון /גלזר/
+2 GIVN ינון
+2 SURN גלזר
 1 SEX M
-1 FAMC @F78@
-0 @I363@ INDI
-1 NAME אלקנה /כץ/
-2 GIVN אלקנה
-2 SURN כץ
+1 FAMS @F74@
+0 @I315@ INDI
+1 NAME עוז־משה /גלזר/
+2 GIVN עוז־משה
+2 SURN גלזר
 1 SEX M
-1 FAMC @F78@
-0 @I364@ INDI
-1 NAME מנחם /כץ/
+1 FAMC @F74@
+0 @I316@ INDI
+1 NAME שחר־שולמית /גלזר/
+2 GIVN שחר־שולמית
+2 SURN גלזר
+1 SEX F
+1 FAMC @F74@
+0 @I317@ INDI
+1 NAME גפן /גלזר/
+2 GIVN גפן
+2 SURN גלזר
+1 SEX U
+1 FAMC @F74@
+0 @I318@ INDI
+1 NAME רני־ציון /גלזר/
+2 GIVN רני־ציון
+2 SURN גלזר
+1 SEX U
+1 FAMC @F74@
+0 @I336@ INDI
+1 NAME פרחיה /נאמן/
+2 GIVN פרחיה
+2 SURN נאמן
+1 SEX F
+1 FAMC @F70@
+1 FAMS @F75@
+0 @I337@ INDI
+1 NAME נתנאל /נאמן/
+2 GIVN נתנאל
+2 SURN נאמן
+1 SEX M
+1 FAMS @F75@
+0 @I334@ INDI
+1 NAME הלל־אור /נאמן/
+2 GIVN הלל־אור
+2 SURN נאמן
+1 SEX U
+1 FAMC @F75@
+0 @I335@ INDI
+1 NAME ארבל /נאמן/
+2 GIVN ארבל
+2 SURN נאמן
+1 SEX U
+1 FAMC @F75@
+0 @I338@ INDI
+1 NAME לבנה /מושכל/
+2 GIVN לבנה
+2 SURN מושכל
+1 SEX F
+1 FAMC @F70@
+0 @I339@ INDI
+1 NAME שרה /מושכל/
+2 GIVN שרה
+2 SURN מושכל
+1 SEX F
+1 FAMC @F70@
+0 @I340@ INDI
+1 NAME מנחם /מושכל/
 2 GIVN מנחם
-2 SURN כץ
+2 SURN מושכל
 1 SEX M
-1 FAMC @F78@
-0 @I365@ INDI
-1 NAME חנה /כץ/
-2 GIVN חנה
-2 SURN כץ
-1 SEX F
-1 FAMC @F78@
-0 @I366@ INDI
-1 NAME אברהם /כץ/
-2 GIVN אברהם
-2 SURN כץ
-1 SEX M
-1 FAMC @F78@
-0 @I367@ INDI
-1 NAME מוריה־רחל /כץ/
-2 GIVN מוריה־רחל
-2 SURN כץ
-1 SEX F
-1 BIRT
-2 DATE 1971
-1 FAMC @F76@
-1 FAMS @F78@
-1 NOTE מקומות מגורים / מסלול: הר ברכה
-1 NOTE תאריכים ופרטים: רחל: 1971
-0 @I368@ INDI
-1 NAME חגי /כץ/
-2 GIVN חגי
-2 SURN כץ
-1 SEX M
-1 FAMS @F78@
-0 @I369@ INDI
-1 NAME אורי /כפיר/
-2 GIVN אורי
-2 SURN כפיר
-1 SEX M
-1 FAMC @F84@
-1 FAMS @F85@
-0 @I370@ INDI
-1 NAME שירה /כפיר/
-2 GIVN שירה
-2 SURN כפיר
-1 SEX F
+1 FAMC @F70@
 1 FAMS @F85@
 0 @I371@ INDI
 1 NAME יהודה־צבי /כפיר/
@@ -3711,17 +3559,6 @@
 2 SURN זיסנו
 1 SEX M
 1 FAMS @F95@
-0 @I439@ INDI
-1 NAME ישראל /כפיר/
-2 GIVN ישראל
-2 SURN כפיר
-1 SEX M
-1 BIRT
-2 DATE 1945
-1 FAMC @F15@
-1 FAMS @F76@
-1 NOTE מקומות מגורים / מסלול: קשת
-1 NOTE תאריכים ופרטים: 1945
 0 @I440@ INDI
 1 NAME בתיה /כפיר/
 2 GIVN בתיה
@@ -4186,7 +4023,7 @@
 2 PLAC צאנז, גליציה
 1 DEAT Y
 2 DATE 23 JAN 1953
-2 PLAC הר המנוחות, ירושלים
+2 PLAC הר המנוחות, גבעת שאול, ירושלים
 1 FAMC @F1@
 1 NOTE מקומות מגורים / מסלול: צאנז, גליציה > דוקלה, גליציה > אנטוורפן, בלגיה > לנדשטול, גרמניה > קלן, גרמניה > כפר פינס (1936-1940, אצל בנם מנחם־מנדל) > ירושלים (1940-1953)
 1 NOTE תאריך פטירה עברי: ז' בשבט תשי"ג.
@@ -4206,7 +4043,7 @@
 2 PLAC דוקלה, גליציה
 1 DEAT Y
 2 DATE 12 JAN 1970
-2 PLAC כפר פינס (נטמנה בהר המנוחות, ירושלים)
+2 PLAC כפר פינס (נטמנה בהר המנוחות, גבעת שאול, ירושלים)
 1 FAMC @F2@
 1 FAMS @F3@
 1 NOTE תאריך פטירה עברי: ה' בשבט תש"ל.
@@ -4339,7 +4176,6 @@
 1 CHIL @I236@
 1 CHIL @I313@
 1 CHIL @I343@
-1 CHIL @I439@
 0 @F16@ FAM
 1 HUSB @I167@
 1 WIFE @I166@
@@ -4706,85 +4542,45 @@
 1 HUSB @I343@
 1 WIFE @I344@
 1 CHIL @I326@
-1 CHIL @I341@
 0 @F70@ FAM
 1 HUSB @I327@
 1 WIFE @I326@
-1 CHIL @I317@
-1 CHIL @I324@
-0 @F71@ FAM
-1 HUSB @I317@
-1 WIFE @I318@
-1 CHIL @I315@
-1 CHIL @I316@
-0 @F72@ FAM
-1 HUSB @I324@
-1 WIFE @I325@
-1 CHIL @I319@
-1 CHIL @I320@
-1 CHIL @I321@
-1 CHIL @I322@
-1 CHIL @I323@
-0 @F73@ FAM
-1 HUSB @I341@
-1 WIFE @I342@
+1 CHIL @I328@
+1 CHIL @I330@
+1 CHIL @I341@
 1 CHIL @I332@
 1 CHIL @I336@
 1 CHIL @I338@
 1 CHIL @I339@
 1 CHIL @I340@
+0 @F71@ FAM
+1 HUSB @I328@
+1 WIFE @I329@
+1 CHIL @I320@
+1 CHIL @I321@
+0 @F72@ FAM
+1 HUSB @I330@
+1 WIFE @I331@
+1 CHIL @I322@
+1 CHIL @I323@
+1 CHIL @I324@
+1 CHIL @I325@
+1 CHIL @I342@
+0 @F73@ FAM
+1 HUSB @I341@
+1 WIFE @I319@
 0 @F74@ FAM
 1 HUSB @I333@
 1 WIFE @I332@
-1 CHIL @I328@
-1 CHIL @I329@
-1 CHIL @I330@
-1 CHIL @I331@
+1 CHIL @I315@
+1 CHIL @I316@
+1 CHIL @I317@
+1 CHIL @I318@
 0 @F75@ FAM
 1 HUSB @I337@
 1 WIFE @I336@
 1 CHIL @I334@
 1 CHIL @I335@
-0 @F76@ FAM
-1 HUSB @I439@
-1 WIFE @I440@
-1 CHIL @I350@
-1 CHIL @I367@
-1 CHIL @I378@
-1 CHIL @I387@
-1 CHIL @I398@
-1 CHIL @I410@
-1 CHIL @I412@
-1 CHIL @I413@
-1 CHIL @I421@
-1 CHIL @I425@
-1 CHIL @I431@
-1 CHIL @I437@
-0 @F77@ FAM
-1 HUSB @I350@
-1 WIFE @I351@
-1 CHIL @I345@
-1 CHIL @I346@
-1 CHIL @I347@
-1 CHIL @I348@
-1 CHIL @I349@
-0 @F78@ FAM
-1 HUSB @I368@
-1 WIFE @I367@
-1 CHIL @I352@
-1 CHIL @I354@
-1 CHIL @I356@
-1 CHIL @I358@
-1 CHIL @I360@
-1 CHIL @I362@
-1 CHIL @I363@
-1 CHIL @I364@
-1 CHIL @I365@
-1 CHIL @I366@
-0 @F79@ FAM
-1 HUSB @I353@
-1 WIFE @I352@
-0 @F80@ FAM
 1 HUSB @I355@
 1 WIFE @I354@
 0 @F81@ FAM
@@ -5298,6 +5094,8 @@
             flowZoom: 0.9,
             selectedBranch: 'all',
             showBranchStats: false,
+            showIsraelMap: false,
+            isPreparingPrint: false,
             searchQuery: '',
             activeSearchMatchIdx: 0,
             mapMode: 'routes', // 'routes' | 'israel'
@@ -5329,14 +5127,14 @@
         const YAHRZEIT_DATA = [
             { branch: 'all', name: 'אברהם־לייב פירר', hebDate: '-', gregDate: '-', relation: 'סבו של פנחס', place: 'צאנז' },
             { branch: 'all', name: 'רחל־פרומט פירר <span class="font-normal text-slate-600">(ברגמן)</span>', hebDate: '-', gregDate: '-', relation: 'סבתו של פנחס', place: 'צאנז' },
-            { branch: 'all', name: 'שמואל בן אברהם־לייב פירר', hebDate: 'ט"ז בכסלו תרע"ב', gregDate: '7.12.1911', relation: 'אביו של פנחס', place: 'צאנז' },
+            { branch: 'all', name: 'שמואל בן שמעון פירר', hebDate: 'ט"ז בכסלו תרע"ב', gregDate: '7.12.1911', relation: 'אביו של פנחס', place: 'צאנז' },
             { branch: 'all', name: 'מרים־בלומה פירר <span class="font-normal text-slate-600">(מנדל)</span>', hebDate: 'י"ב בתשרי תרצ"ו', gregDate: '9.10.1935', relation: 'אמו של פנחס', place: 'צאנז' },
-            { branch: 'all', name: 'דינה בת מנחם־מנדל ליפסקר <span class="font-normal text-slate-600">(פרידמן)</span>', hebDate: 'ז\' בכסלו תש"ג', gregDate: '16.11.1942', relation: 'אמה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
+            { branch: 'all', name: 'דינה ליפסקר <span class="font-normal text-slate-600">(פרידמן)</span>', hebDate: 'ז\' בכסלו תש"ג', gregDate: '16.11.1942', relation: 'אמה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
             { branch: 'all', name: 'בנימין־זאב־וולף בן משה־אריה ליפסקר', hebDate: 'י"ג בניסן תש"ה', gregDate: '27.3.1945', relation: 'אביה של אלטה־חנה', place: 'הר הזיתים, ירושלים' },
             { branch: 'all', name: 'פנחס בן שמואל פירר', hebDate: 'ז\' בשבט תשי"ג', gregDate: '23.1.1953', relation: 'אבי המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'all', name: 'אלטה־חנה בת בנימין־זאב־וולף פירר <span class="font-normal text-slate-600">(ליפסקר)</span>', hebDate: 'ה\' בשבט תש"ל', gregDate: '12.1.1970', relation: 'אם המשפחה', place: 'הר המנוחות, ירושלים' },
             { branch: 'rachel_goldberg', name: 'רחל לאופר <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ז\' באדר תשל"א', gregDate: '4.3.1971', relation: 'בת חמישית', place: 'הר המנוחות, ירושלים' },
-            { branch: 'toni_klotz', name: 'שלמה־זלמן קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע', place: 'הר המנוחות, ירושלים' },
+            { branch: 'toni_klotz', name: 'זלמן קלוץ', hebDate: 'י"ח באלול תשל"ב', gregDate: '28.8.1972', relation: 'בעלה של טויבע', place: 'הר המנוחות, ירושלים' },
             { branch: 'toni_klotz', name: 'טויבע קלוץ <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ד\' באב תשל"ט', gregDate: '28.7.1979', relation: 'בת בכורה', place: 'הר המנוחות, ירושלים' },
             { branch: 'liza_pitovsky', name: 'משה פיטובסקי הכהן', hebDate: 'ל\' בניסן תשמ"ד', gregDate: '2.5.1984', relation: 'בעלה של ליזה־לואיזה', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'שרה פירר <span class="font-normal text-slate-600">(מושקוביץ)</span>', hebDate: 'י"א בתמוז תשמ"ט', gregDate: '14.7.1989', relation: 'אשת מנחם־מנדל', place: 'כפר פינס' },
@@ -5347,11 +5145,11 @@
             { branch: 'liza_pitovsky', name: 'לואיזה (ליזה) פיטובסקי <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'כ"א באב תשס"ב', gregDate: '30.7.2002', relation: 'בת רביעית', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'יצחק לב', hebDate: 'י"ז בכסלו תשס"ט', gregDate: '14.12.2008', relation: 'בעלה של רות לב', place: 'עפרה' },
             { branch: 'avraham_fuhrer', name: 'אברהם־אריה־לייב פירר', hebDate: 'י\' באלול תשס"ט', gregDate: '30.8.2009', relation: 'בן שני', place: 'ניו ג\'רזי' },
-            { branch: 'liza_pitovsky', name: 'איתמר פיטובסקי הכהן', hebDate: 'כ"ז בשבט תש"ע', gregDate: '11.2.2010', relation: 'בן ליזה ומשה פיטובסקי', place: 'הר המנוחות, ירושלים' },
+            { branch: 'menachem_fuhrer', name: 'איתמר פיטובסקי הכהן', hebDate: 'כ"ז בשבט תש"ע', gregDate: '11.2.2010', relation: 'בן ליזה ומשה פיטובסקי', place: 'הר המנוחות, ירושלים' },
             { branch: 'yeshayahu_fuhrer', name: 'חנה פירר', hebDate: 'ט"ו בסיוון תשע"ב', gregDate: '5.6.2012', relation: 'אשת ישעיהו', place: '-' },
             { branch: 'menachem_fuhrer', name: 'נועה־תהילה כפיר', hebDate: 'כ"ט באלול תשע"ד', gregDate: '24.9.2014', relation: 'בת אליעזר ומיכל־שלי כפיר', place: 'מודיעין' },
             { branch: 'menachem_fuhrer', name: 'רות לב <span class="font-normal text-slate-600">(פירר)</span>', hebDate: 'ל\' בשבט תשע"ה', gregDate: '19.2.2015', relation: 'בת מנחם־מנדל ושרה פירר', place: 'עפרה' },
-            { branch: 'shmuel_fuhrer', name: 'גבריאלה־גולדה פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל', place: 'הר המנוחות, ירושלים' },
+            { branch: 'menachem_fuhrer', name: 'גבריאלה־גולדה פירר <span class="font-normal text-slate-600">(פרלמן)</span>', hebDate: 'ב\' בסיוון תשפ"ה', gregDate: '29.5.2025', relation: 'אשת שמואל', place: 'הר המנוחות, ירושלים' },
             { branch: 'menachem_fuhrer', name: 'יהודה פירר', hebDate: 'ט"ו בטבת תש"א', gregDate: '14.1.1941', relation: 'בן מנחם־מנדל ושרה פירר', place: 'נחלת יצחק, תל אביב' },
             { branch: 'menachem_fuhrer', name: 'בנימין־זאב כפיר הי"ד', hebDate: 'ט\' באב תש"ל', gregDate: '11.8.1970', relation: 'בן מנחם־מנדל ושרה פירר', place: 'כפר פינס' }
         ];
@@ -6044,10 +5842,10 @@
             'אשדוד': { name: 'אשדוד', region: 'מישור החוף הדרומי', x: 135, y: 243, lat: 31.8044, lng: 34.6553 },
             'רחובות': { name: 'רחובות', region: 'השפלה', x: 148, y: 229, lat: 31.8928, lng: 34.8113 },
             'עלי': { name: 'עלי', region: 'בנימין / שומרון', x: 196, y: 197, lat: 32.0694, lng: 35.2656 },
-            'תפוח': { name: 'תפוח', region: 'השומרון', x: 195, y: 191, lat: 32.1117, lng: 35.2508 },
-            'רבבה': { name: 'רבבה', region: 'השומרון', x: 184, y: 198, lat: 32.1319, lng: 35.1286 },
-            'הר ברכה': { name: 'הר ברכה', region: 'השומרון', x: 192, y: 181, lat: 32.1939, lng: 35.2225 },
-            'מגדלים': { name: 'מגדלים', region: 'השומרון', x: 204, y: 196, lat: 32.0736, lng: 35.3442 },
+            'תפוח': { name: 'תפוח', region: 'שומרון', x: 195, y: 191, lat: 32.1117, lng: 35.2508 },
+            'רבבה': { name: 'רבבה', region: 'שומרון', x: 184, y: 198, lat: 32.1319, lng: 35.1286 },
+            'הר ברכה': { name: 'הר ברכה', region: 'שומרון', x: 192, y: 181, lat: 32.1939, lng: 35.2225 },
+            'מגדלים': { name: 'מגדלים', region: 'שומרון', x: 204, y: 196, lat: 32.0736, lng: 35.3442 },
             'כוכב השחר': { name: 'כוכב השחר', region: 'מזרח בנימין', x: 204, y: 212, lat: 31.9597, lng: 35.3469 },
             'עפרה': { name: 'עפרה', region: 'בנימין', x: 197, y: 212, lat: 31.9578, lng: 35.2614 },
             'גבעת אסף': { name: 'גבעת אסף', region: 'בנימין', x: 194, y: 217, lat: 31.9233, lng: 35.2356 },
@@ -6055,7 +5853,7 @@
             'פסגות': { name: 'פסגות', region: 'בנימין', x: 192, y: 219, lat: 31.9089, lng: 35.2236 },
             'מבואות יריחו': { name: 'מבואות יריחו', region: 'בקעת הירדן', x: 212, y: 223, lat: 31.8944, lng: 35.4328 },
             'מעלה אדומים': { name: 'מעלה אדומים', region: 'מדבר יהודה / ירושלים', x: 200, y: 243, lat: 31.7774, lng: 35.2980 },
-            'חוות הר המלך': { name: 'חוות הר המלך', region: 'בנימין', x: 186, y: 278, lat: 31.9585, lng: 35.3350, mapUrl: 'https://maps.app.goo.gl/eRjmaJjDYSm6eV7c9' },
+            'חוות הר המלך': { name: 'הר המלך', region: 'מזרח בנימין', x: 186, y: 278, lat: 31.9585, lng: 35.3350, mapUrl: 'https://maps.app.goo.gl/eRjmaJjDYSm6eV7c9' },
             'מבשרת ציון': { name: 'מבשרת ציון', region: 'הרי ירושלים', x: 182, y: 240, lat: 31.8017, lng: 35.1567 },
             'מוצא עילית': { name: 'מוצא עילית', region: 'הרי ירושלים', x: 183, y: 241, lat: 31.7944, lng: 35.1619 },
             'בית זית': { name: 'בית זית', region: 'הרי ירושלים', x: 184, y: 242, lat: 31.7867, lng: 35.1642 },
@@ -6138,7 +5936,7 @@
                                     const entry = placeMap.get(placeKey);
                         const ISRAEL_RESIDENT_SHORT_NAMES = {
                             'מנחם־מנדל ושרה (מושקוביץ) פירר': 'מנחם ושרה פירר',
-                            'מיכאלה ויוסף (יוסי) סוויד': 'מיכאלה ויוסי סוויד',
+                            'מיכאלה ויוסף (יוסי) סוויד': 'מיכאלה ויוסף סוויד',
                             'ליאורה פיטובסקי [לוריא]': 'ליאורה פיטובסקי',
                             'פינחס־אליה (פיני) לב': 'פינחס לב',
                             'שמואל ורחל (פיק) כפיר': 'שמואל ורחל כפיר',
@@ -6148,7 +5946,7 @@
                             'יוסף־יואל (יוסי) ורינה כפיר': 'יוסי ורינה כפיר',
                             'מרדכי (מוטי) ואסתר לב': 'מוטי ואסתר לב',
                             'נועה־רבקה ואליהו־משה־אברהם (אלי) סינטס': 'נועה ואלי סינטס',
-                            'חננאל־מאיר ווורדית כפיר': 'חננאל ווורדית כפיר',
+                            'חננאל־מאיר וורדית כפיר': 'חננאל וורדית כפיר',
                             'בנימין־זאב (בני) ומלכה לב': 'בני ומלכה לב',
                             'בנימין (ביני) ואפרת כפיר': 'ביני ואפרת כפיר',
                             'תרצה ושמואל (שמוליק) צימרינג': 'תרצה ושמוליק צימרינג',
@@ -6164,7 +5962,8 @@
                             'שולמית ונתן־נטע דויטש': 'שולמית ונתן דויטש',
                             'שולמית ונתן־נטע (נתי) דויטש': 'שולמית ונתן דויטש',
                             'אורה־הדסה ושלומי וורמשטיין': 'אורה ושלומי וורמשטיין',
-                            'אורה־הדסה ושלמה (שלומי) וורמשטיין': 'אורה ושלומי וורמשטיין'
+                            'אורה־הדסה ושלמה (שלומי) וורמשטיין': 'אורה ושלומי וורמשטיין',
+                            'איילת־תהילה כפיר': 'איילת כפיר'
                         };
                         const displayLabel = ISRAEL_RESIDENT_SHORT_NAMES[coupleLabel] || coupleLabel;
                         if (!entry.residents.some(r => r.label === displayLabel && r.branchId === branch.id)) {
@@ -6193,13 +5992,25 @@
             });
 
             return Array.from(placeMap.values())
-                .map(place => ({
-                    ...place,
-                    residents: place.residents.slice().sort((a, b) => {
+                .map(place => {
+                    const sortedResidents = place.residents.slice().sort((a, b) => {
                         if (a.birthYear !== b.birthYear) return a.birthYear - b.birthYear;
                         return a.label.localeCompare(b.label, 'he');
-                    })
-                }))
+                    });
+                    if (place.key === 'ירושלים') {
+                        const lioraIdx = sortedResidents.findIndex(r => r.label === 'ליאורה פיטובסקי');
+                        const michaelaIdx = sortedResidents.findIndex(r => r.label === 'מיכאלה ויוסף סוויד');
+                        if (lioraIdx !== -1 && michaelaIdx !== -1 && michaelaIdx !== lioraIdx + 1) {
+                            const [michaelaEntry] = sortedResidents.splice(michaelaIdx, 1);
+                            const newLioraIdx = sortedResidents.findIndex(r => r.label === 'ליאורה פיטובסקי');
+                            sortedResidents.splice(newLioraIdx + 1, 0, michaelaEntry);
+                        }
+                    }
+                    return {
+                        ...place,
+                        residents: sortedResidents
+                    };
+                })
                 .sort((a, b) => a.name.localeCompare(b.name, 'he'));
         }
 
@@ -6244,7 +6055,7 @@
                 {
                     num: 'ב',
                     era: '1579–1654',
-                    titleHtml: `${wikiLink('יום-טוב ליפמן הלר', 'רבי גרשון שאול יום־טוב ליפמן סגל הלוי הלר ולרשטיין')} (בעל ה"תוספות יום־טוב")`,
+                    titleHtml: `${wikiLink('יום-טוב ליפמן הלר', 'רבי גרשון שאול יום־טוב ליפמן הלוי הלר ולרשטיין')} (בעל ה"תוספות יום־טוב")`,
                     bodyHtml: `<div class="space-y-2">
                             <p>התייתם מאביו עוד בהיות אמו בהיריון וגדל בבית סבו. בצעירותו למד אצל ${wikiLink('מהר"ל מפראג', 'המהר"ל')} מפראג, וכבר בגיל 18 התמנה לדיין בבית דינו של המהר"ל - תפקיד שבו כיהן במשך 28 שנים. ב־1623 התקבל לרבה של ניקלשבורג. בהמשך כיהן כאב"ד וכר"מ בפראג ובלודמיר, וב־1643 נקרא לכהן ברבנות קרקוב במקומו של הב"ח (רבי יואל סירקיש).</p>
                             <p>לאחר ${wikiLink('גזרות ת"ח–ת"ט', 'גזרות ת"ח–ת"ט')} (1648–1649), כאשר רבות מנשי ישראל נתעגנו, עמל מאוד להתירן. מלבד פירושו הגדול למשנה ("תוספות יום טוב"), חיבר עשרות ספרים - בהם <em>"מעדני מלך"</em>, <em>"לחם חמודות"</em>, <em>"פלפלא חריפתא"</em>, <em>"מלבושי יום טוב"</em>, <em>"טוב טעם"</em>, <em>"צורת בית המקדש"</em>, <em>"ברית מלח"</em>, <em>"דרכי הוראה"</em>, הגהות על טושו"ע אה"ע ו<em>"לקט שושנים"</em> - הכתובים בעברית צחה ובהירה ומשקפים ידיעות רחבות במתמטיקה, באסטרונומיה ובמדע.</p>
@@ -6255,7 +6066,7 @@
                     num: 'ג',
                     era: 'המאה ה־18',
                     titleHtml: `רבי יעקב ב"ר ברוך - אב"ד וראש ישיבה ב${externalLink('https://www.google.com/maps/search/?api=1&query=Tuchyn,+Rivne+Oblast,+Ukraine', 'טוטשין (Tuchyn) ב-Google Maps', 'טוטשין')}`,
-                    bodyHtml: `מחבר הספר "${externalLink('https://hebrewbooks.org/8594', 'ספר ברכת יעקב (HebrewBooks)', 'ברכת יעקב')}" - ביאור מעמיק על חלק מ"שולחן ערוך חושן משפט" (סימנים א'–צ"ו). נדפס לראשונה בלבוב (למברג) בשנת תקמ"ד (1784) - וסבו של רבי אליהו ברגמן ("אלי"ש דיין"). בשער ספרו מכונה "נין ונכד" (צאצא ישיר) לבעל ה"תוספות יום־טוב", וכן מוזכר ייחוסו אל "מוהר"ר יעקב הי"ד, אב"ד ור"מ בק"ק צויזמר (סנדומייז') שמסר נפשו על קידוש השם" - שעל שמו ככל הנראה נקרא.`,
+                    bodyHtml: `מחבר הספר "${externalLink('https://hebrewbooks.org/8594', 'ספר ברכת יעקב (HebrewBooks)', 'ברכת יעקב')}" - ביאור מעמיק על חלק משולחן ערוך חושן משפט (סימנים א'–צ"ו). נדפס לראשונה בלבוב (למברג) בשנת תקמ"ד (1784) - וסבו של רבי אליהו ברגמן ("אלי"ש דיין"). בשער ספרו מכונה "נין ונכד" (צאצא ישיר) לבעל ה"תוספות יום־טוב", וכן מוזכר ייחוסו אל "מוהר"ר יעקב הי"ד, אב"ד ור"מ בק"ק צויזמר (סנדומייז') שמסר נפשו על קידוש השם" - שעל שמו ככל הנראה נקרא.`,
                     bridge: '<mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">דור ביניים: <strong class="font-bold text-slate-700">ברוך ברגמן</strong> (בן או חתן של רבי יעקב ב"ר ברוך)</mark>'
                 },
                 {
@@ -6268,8 +6079,8 @@
                 {
                     num: 'ה',
                     era: '',
-                    titleHtml: `רחל־פרומט <span class="font-normal text-slate-600">(ברגמן)</span> <span class="font-normal text-slate-600">(1838)</span> ואברהם־לייב פירר <span class="font-normal text-slate-600">(1837)</span>`,
-                    bodyHtml: `בגיל 13 לערך עזב אברהם־לייב את ${externalLink('https://maps.app.goo.gl/BeCb3C8KZgN7NhKE9', 'גורליץ ב-Google Maps', "גורליץ'")} ועבר לצאנז לקראת נישואיו לרחל־פרומט, בתו של הרב "אלי"ש דיין". בני הזוג נישאו בסביבות 1859, השתקעו בצאנז ועסקו במסחר בחיטה ובקמח, ואברהם־לייב ייסד בכך את ענף משפחת פירר בעיר. לאביו, <strong>צבי־הירש פירר</strong> (~1814) מגורליץ', נולדו שישה ילדים, ובהם אשר־זעליג, שעיה־ברוך ונפתלי.`,
+                    titleHtml: `רחל־פרומה <span class="font-normal text-slate-600">(ברגמן)</span> <span class="font-normal text-slate-600">(1838)</span> ואברהם־לייב פירר <span class="font-normal text-slate-600">(1837)</span>`,
+                    bodyHtml: `בגיל 13 לערך עזב אברהם־לייב את ${externalLink('https://maps.app.goo.gl/BeCb3C8KZgN7NhKE9', 'גורליץ ב-Google Maps', "גורליץ'")} ועבר לצאנז לקראת נישואיו לרחל־פרומה, בתו של הרב "אלי"ש דיין". בני הזוג נישאו בסביבות 1859, השתקעו בצאנז ועסקו במסחר בחיטה ובקמח, ואברהם־לייב ייסד בכך את ענף משפחת פירר בעיר. לאביו, <strong>צבי־הירש פירר</strong> (~1814) מגורליץ', נולדו שישה ילדים, ובהם אשר־זעליג, שעיה־ברוך ונפתלי.`,
                     bridge: null
                 },
                 {
@@ -6347,7 +6158,7 @@
                             </div>
 
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                                <span class="font-extrabold text-slate-900">2. דוד פירר</span>
+                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs"><span class="font-extrabold text-slate-900">2. דוד פירר</span></mark>
                             </div>
 
                             <div class="p-3.5 rounded-xl bg-slate-50" style="border: 1.5px solid #A38B5F !important;">
@@ -6355,10 +6166,7 @@
                             </div>
 
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                                <span class="font-extrabold text-slate-900">6. זלְקֶע־אשר</span> <span class="text-slate-500 text-sm">(1887–1973)</span> <span class="font-bold text-slate-800">ואטל פירר</span>
-                                <p class="text-base text-slate-700 mt-1 leading-relaxed">
-                                    תל אביב (זלְקֶע נטמן בחולון). במלחמת העולם השנייה נמלט מגליציה יחד עם אשתו ושתי בנותיו אל סיביר, שרד את המלחמה, ולאחריה עלה לארץ ישראל ויצר קשר עם המשפחה בכפר פינס. בנותיו: פרידה (1922–1991; נטמנה בחולון) ומשה קרמר (1911–2007) (תל אביב; ילדיהם: אורי ומיכאל); ורלה והנך זילברברג (תל אביב; ילדיהם: אילנה ויורם).
-                                </p>
+                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs"><span class="font-extrabold text-slate-900">4. נתן פירר</span></mark>
                             </div>
 
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -6462,6 +6270,10 @@
                             </button>
                         </div>
 
+                        <p class="text-xs text-slate-500 text-left mb-3">
+                            * כל המסומן כרגע במרקר צהוב - מצריך אישור נוסף
+                        </p>
+
                         <div class="space-y-4 text-slate-700 leading-relaxed text-base">
                             <p>
                                 <strong>פנחס פירר</strong> נולד ב${mapLink('https://www.google.com/maps/search/?api=1&query=Nowy+S%C4%85cz,+Poland', 'צאנז (Nowy Sącz) ב-Google Maps', 'צאנז')} שבגליציה בכ"ג בשבט תרמ"ב (6.2.1882), ו<strong>אלטה־חנה</strong> <span class="font-normal text-slate-600">(ליפסקר)</span> נולדה ב${mapLink('https://www.google.com/maps/search/?api=1&query=Dukla,+Poland', 'דוקלה (Dukla) ב-Google Maps', 'דוקלה')} שבגליציה בי"ד בניסן תרמ"ג (21.4.1883). השניים נישאו בדוקלה בי"ג באלול תרס"ד (24.8.1904) והקימו את ביתם הראשון בצאנז, שם נולדו שלושת ילדיהם הבכורים: <strong>טויבע</strong> (1906), <strong>אברהם־אריה־לייב</strong> (1907) ו<strong>מנחם־מנדל</strong> (1909). משום שהשלטונות האוסטרו־הונגריים לא הכירו בנישואים דתיים יהודיים, נרשמו השלושה במרשם האוכלוסין תחת שם נעוריה של חנה, ליפסקר.
@@ -6477,18 +6289,6 @@
 
                             <p>
                                 <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בקלן נולדו שלושת ילדיהם הצעירים של בני הזוג: <strong>רחל</strong> (1918), <strong>שמואל</strong> (1920) ו<strong>ישעיהו</strong> (1922). במהלך מלחמת העולם הראשונה, חלק ניכר מבתי הספר בעיר הוסבו לבתי חולים, ובשל כך למדו ילדי המשפחה במשמרות בוקר ואחר הצהריים. במקביל הקימה חנה חנות לכלי מיטה, מוצרי כביסה וריהוט - שפעלה גם במתכונת של מכירה בתשלומים בדואר ובמזומן - ונסעה בעצמה ברחבי חבל הריין למכירה ולגבייה, בעוד פנחס מרכז את ניהול העסק והחשבונות מהבית. המשפחה בת תשע הנפשות נהנתה מרמת חיים נוחה של מעמד הביניים. במחצית השנייה של שנות העשרים, לאחר שהתייצבה הכלכלה והרייכסמרק נכנס למחזור, נאמדה הכנסתם החודשית מהעסק בכ־1,000 רייכסמרק – סכום שנחשב מכובד מאוד באותם ימים.</mark>
-                            </p>
-
-                            <p>
-                                סבו אברהם־לייב ואביו שמואל היו בעלי בית מסחר סיטונאי לחיטה ולקמח. פנחס הלך בעקבותיהם ופתח גם הוא עסק דומה, אך לנוכח התחרות העזה מצד הקואופרטיבים החל לשקול מעבר למערב אירופה. כבר בנובמבר 1909 הצטייד פנחס בתעודת יושר מעיריית צאנז לקראת חיפוש עבודה, <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">וב־1911 יצא ל${mapLink('https://maps.app.goo.gl/SFfS8p4LiRA4A9aV9', 'אנטוורפן ב-Google Maps', 'אנטוורפן')} שבבלגיה בעקבות אחיו הבכור, כדי ללמוד את מלאכת ליטוש היהלומים.</mark> בתקופת התאקלמותו שם שהתה חנה שנה נוספת עם הבנים אצל הוריה בדוקלה, <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">ואילו טויבע הקטנה נשארה בצאנז ולמדה בבית הספר המקומי גם בסתיו 1912.</mark> בהמשך הצטרפה המשפחה כולה לפנחס באנטוורפן, ושם נולדה בתם הרביעית, לואיזה־ליזה (1912).
-                            </p>
-
-                            <p>
-                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">עוד ב־1913 הקדימה חנה ועברה לעיירה ${mapLink('https://www.google.com/maps/search/?api=1&query=Landstuhl,+Germany', 'לנדשטול (Landstuhl) ב-Google Maps', 'לנדשטול')} שבגרמניה, שם פתחה עסק למכירות ולגביית תשלומים שבמסגרתו נסעה ברחבי חבל הריין. עם פרוץ מלחמת העולם הראשונה (אוגוסט 1914) פלש הצבא הגרמני לבלגיה חרף הכרזתה על נייטרליות, ובתגובה גירשו השלטונות הבלגיים את האזרחים האוסטרו־הונגרים שנחשבו ל"נתיני אויב" (מתוקף היותם בעלי בריתה של גרמניה). פנחס והילדים נאלצו להותיר את כל רכושם באנטוורפן, צעדו דרך ארוכה ברגל עד לגבול הולנד, ומשם הוסעו ברכבת לגרמניה - והתאחדו עם חנה בלנדשטול. מכיוון שבלנדשטול לא עמד לרשותם חינוך יהודי מספק, נאלצה המשפחה לנסוע לקהילות אחרות בכל חג. קושי זה, לצד העובדה שאחיה של חנה כבר התגורר ב${mapLink('https://maps.app.goo.gl/VCsR46aQp4ZPF3VQ6', 'קלן ב-Google Maps', 'קלן')}, הוביל למעברם לעיר בינואר 1917.</mark>
-                            </p>
-
-                            <p>
-                                <mark class="yellow-marker bg-yellow-50 text-slate-900 px-1 py-0.5 rounded-xs">בקלן נולדו שלושת ילדיהם הצעירים של בני הזוג: רחל (1918), שמואל (1920) וישעיהו (1922). במהלך מלחמת העולם הראשונה, חלק ניכר מבתי הספר בעיר הוסבו לבתי חולים, ובשל כך למדו ילדי המשפחה במשמרות בוקר ואחר הצהריים. במקביל הקימה חנה חנות לכלי מיטה, מוצרי כביסה וריהוט - שפעלה גם במתכונת של מכירה בתשלומים בדואר ובמזומן - ונסעה בעצמה ברחבי חבל הריין למכירה ולגבייה, בעוד פנחס מרכז את ניהול העסק והחשבונות מהבית. המשפחה בת תשע הנפשות נהנתה מרמת חיים נוחה של מעמד הביניים. במחצית השנייה של שנות העשרים, לאחר שהתייצבה הכלכלה והרייכסמרק נכנס למחזור, נאמדה הכנסתם החודשית מהעסק בכ־1,000 רייכסמרק – סכום שנחשב מכובד מאוד באותם ימים.</mark>
                             </p>
 
                             <p>
@@ -6549,7 +6349,7 @@
                         </div>
                     </div>
 
-                    <!-- Legacy & Double Connection to Sanz Hasidism -->
+                    <!-- Legacy: Sanz & Eretz Israel -->
                     <div class="p-6 sm:p-8 rounded-2xl bg-amber-50/90 border-2 border-[#C89D45]/70 shadow-sm space-y-4">
                         <h3 class="text-lg sm:text-xl font-extrabold text-[#1E3A5F]">
                             מורשתם לדורות: צאנז וארץ ישראל
@@ -6724,8 +6524,7 @@
 
             const attachVavPrefix = (htmlFragment) => {
                 const trimmed = htmlFragment.trim();
-                const needVav = /^[ו]/.test(trimmed) ? 'וו' : 'ו';
-                return `${needVav}${trimmed}`;
+                return `ו${trimmed}`;
             };
 
             if (validMarriages.length === 1) {
@@ -6802,16 +6601,16 @@
             const highlightedHeading = highlightText(headingHtml, q);
             let linkedHeadingHtml = highlightedHeading;
             if (node.id === '@I285@') {
-                linkedHeadingHtml = `<a href="https://memoriz.plus/he/site/%D7%A0%D7%95%D7%A2%D7%94-%D7%9B%D7%A4%D7%99%D7%A8/" target="_blank" rel="noopener noreferrer" title="אתר ההנצחה של נועה־תהילה כפיר ז&quot;ל" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 font-extrabold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-1.5 py-0.5 rounded-md transition"><span>${highlightedHeading}</span><span class="text-xs no-underline" aria-hidden="true">↗</span></a>`;
+                linkedHeadingHtml = `<a href="https://memoriz.plus/he/site/%D7%A0%D7%95%D7%A2%D7%94-%D7%9B%D7%A4%D7%99%D7%A8/" target="_blank" rel="noopener noreferrer" title="אתר ההנצחה של נועה־תהילה כפיר ז&quot;ל" class="inline-flex items-center text-emerald-700 hover:text-emerald-900 font-extrabold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-1.5 py-0.5 rounded-md transition"><span>${highlightedHeading}</span></a>`;
             } else if (node.id === '@I343@') {
                 linkedHeadingHtml = highlightedHeading.replace(
                     /(<mark[^>]*>)?בנימין־זאב כפיר(<\/mark>)?/,
-                    `<a href="https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=37745" target="_blank" rel="noopener noreferrer" title="אתר ההנצחה לחללי פעולות איבה - בנימין־זאב כפיר הי&quot;ד" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 font-extrabold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-1.5 py-0.5 rounded-md transition"><span>$&</span><span class="text-xs no-underline" aria-hidden="true">↗</span></a>`
+                    `<a href="https://laad.btl.gov.il/Web/He/TerrorVictims/Page/Default.aspx?ID=37745" target="_blank" rel="noopener noreferrer" title="אתר ההנצחה לחללי פעולות איבה - בנימין־זאב כפיר הי&quot;ד" class="inline-flex items-center text-emerald-700 hover:text-emerald-900 font-extrabold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-1.5 py-0.5 rounded-md transition"><span>$&</span></a>`
                 );
             }
 
             const routeLineHtml = (depth >= 1 && depth <= 3 && node.route)
-                ? `<div class="flex items-start gap-1.5 text-xs font-medium text-[#2C4563] leading-relaxed"><span class="shrink-0" aria-hidden="true">📍</span><span>${highlightText(node.route, q)}</span></div>`
+                ? `<div class="flex items-start gap-2 text-xs font-medium text-[#2C4563] leading-relaxed"><span>📍 ${highlightText(node.route, q)}</span></div>`
                 : '';
 
             const marriagesHtml = (node.marriages || []).map(m => {
@@ -7171,24 +6970,39 @@
 
                             <!-- View Mode Switcher: List vs Flowchart (Hidden on mobile so only List view is shown) -->
                             <div class="hidden sm:inline-flex items-center rounded-xl bg-[#D9E3F0] p-1 border-2 border-[#8BA3C1] shadow-xs shrink-0" role="group" aria-label="סגנון תצוגת עץ">
-                                <button type="button" data-tree-mode="list" class="tree-mode-btn px-3.5 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer ${
-                                    (!state.showBranchStats && state.treeMode === 'list')
+                                <button type="button" data-tree-mode="list" class="tree-mode-btn inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer ${
+                                    (!state.showBranchStats && !state.showIsraelMap && state.treeMode === 'list')
                                         ? 'bg-white text-[#1E3A5F] font-extrabold border-2 border-[#1E3A5F] shadow-sm'
                                         : 'text-[#1E3A5F] hover:bg-white/75 font-bold'
                                 }">
-                                    רשימה
+                                    <svg class="w-3.5 h-3.5 text-[#1E3A5F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="8" y1="6" x2="21" y2="6"></line>
+                                        <line x1="8" y1="12" x2="21" y2="12"></line>
+                                        <line x1="8" y1="18" x2="21" y2="18"></line>
+                                        <circle cx="4" cy="6" r="1.2" fill="currentColor"></circle>
+                                        <circle cx="4" cy="12" r="1.2" fill="currentColor"></circle>
+                                        <circle cx="4" cy="18" r="1.2" fill="currentColor"></circle>
+                                    </svg>
+                                    <span>רשימה</span>
                                 </button>
                                 <span class="w-px h-4 bg-[#8BA3C1] mx-1" aria-hidden="true"></span>
-                                <button type="button" data-tree-mode="flow" class="tree-mode-btn px-3.5 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer ${
-                                    (!state.showBranchStats && state.treeMode === 'flow')
+                                <button type="button" data-tree-mode="flow" class="tree-mode-btn inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg text-xs sm:text-sm transition cursor-pointer ${
+                                    (!state.showBranchStats && !state.showIsraelMap && state.treeMode === 'flow')
                                         ? 'bg-white text-[#1E3A5F] font-extrabold border-2 border-[#1E3A5F] shadow-sm'
                                         : 'text-[#1E3A5F] hover:bg-white/75 font-bold'
                                 }">
-                                    תרשים זרימה
+                                    <svg class="w-3.5 h-3.5 text-[#1E3A5F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+                                        <rect x="3" y="17" width="6" height="4" rx="1"></rect>
+                                        <rect x="15" y="17" width="6" height="4" rx="1"></rect>
+                                        <path d="M12 7v5"></path>
+                                        <path d="M6 17v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"></path>
+                                    </svg>
+                                    <span>תרשים זרימה</span>
                                 </button>
                             </div>
 
-                            ${(!state.showBranchStats && (state.expandedNodes.size > 0 || Boolean(q))) ? `
+                            ${(!state.showBranchStats && !state.showIsraelMap && !state.isPreparingPrint && (state.expandedNodes.size > 0 || Boolean(q))) ? `
                                 <button id="collapseAllTreeBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-transparent hover:bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200/90 text-xs sm:text-sm font-semibold transition cursor-pointer whitespace-nowrap shrink-0">
                                     ▴ סגור הכל
                                 </button>
@@ -7197,14 +7011,23 @@
                             <button id="toggleBranchStatsBtn" type="button" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
                                 state.showBranchStats
                                     ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
-                                    : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-slate-200/90'
+                                    : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]'
                             }">
                                 <span>📊</span>
                                 <span>סטטיסטיקה</span>
                             </button>
+
+                            <button id="toggleIsraelMapBtn" type="button" class="inline-flex px-3 py-1.5 rounded-xl text-xs sm:text-sm transition cursor-pointer items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                                state.showIsraelMap
+                                    ? 'bg-[#1E3A5F] text-white font-bold shadow-2xs'
+                                    : 'bg-transparent hover:bg-[#EEF3F9] text-[#2C4563] hover:text-[#1E3A5F] font-semibold border border-[#9BB3CF] hover:border-[#1E3A5F]'
+                            }">
+                                <span>📍</span>
+                                <span>מפת ארץ ישראל</span>
+                            </button>
                         </div>
 
-                        ${(!state.showBranchStats && state.treeMode === 'list') ? `
+                        ${(!state.showBranchStats && !state.showIsraelMap && state.treeMode === 'list') ? `
                             <button id="printTreeBtn" type="button" title="${printButtonAriaLabel} / שמירה כ־PDF" aria-label="${printButtonAriaLabel} / שמירה כ־PDF" class="hidden sm:inline-flex mr-auto px-3 py-1.5 rounded-xl bg-[#F4F7FB] hover:bg-[#E7EEF7] text-[#1E3A5F] border border-[#B9C8DC] transition cursor-pointer items-center gap-1.5 shrink-0">
                                 <svg class="w-4 h-4 text-[#1E3A5F] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="6 9 6 2 18 2 18 9" />
@@ -7217,7 +7040,7 @@
                         ` : ''}
                     </div>
 
-                    ${(!state.showBranchStats && q) ? `
+                    ${(!state.showBranchStats && !state.showIsraelMap && q) ? `
                         <div class="no-print sticky top-[134px] sm:top-[116px] z-30 bg-amber-50/95 backdrop-blur-md border-2 border-amber-400 shadow-md rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5">
                             <div class="text-xs sm:text-sm font-bold text-amber-950 flex items-center gap-2">
                                 <span>🔍 תוצאות חיפוש עבור <mark class="bg-sky-200/85 text-sky-950 px-1.5 py-0.5 rounded-md font-extrabold border border-sky-300/70">"${state.searchQuery}"</mark>:</span>
@@ -7239,11 +7062,13 @@
 
                     ${state.showBranchStats
                         ? renderBranchStatsCard()
-                        : state.treeMode === 'flow'
-                            ? renderFlowchartTree(branchesToShow, q)
-                            : `
+                        : state.showIsraelMap
+                            ? renderIsraelDescendantsMapView()
+                            : state.treeMode === 'flow'
+                                ? renderFlowchartTree(branchesToShow, q)
+                                : `
                         <!-- Patriarch & Matriarch Root Card -->
-                        <div class="patriarch-root-card bg-gradient-to-l from-[#EBF1F8] via-[#F5F8FC] to-white rounded-2xl p-5 sm:p-6 shadow-md border-2 border-[#B8862D] border-r-[6px] border-r-[#1E3A5F]">
+                        <div class="patriarch-root-card bg-gradient-to-r from-[#EFE5D8] via-[#F8F3EC] to-[#FFFEFC] rounded-2xl p-5 sm:p-6 shadow-md border-2 border-[#B8862D] border-r-[6px] border-r-[#1E3A5F]">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
                                 <div class="space-y-2 flex-1 min-w-0">
                                     <h2 class="text-xl sm:text-2xl font-extrabold text-[#132133]">
@@ -7308,7 +7133,7 @@
         }
 
         function renderIsraelDescendantsMapView() {
-            const places = collectIsraelDescendantResidences(state.mapBranch);
+            const places = collectIsraelDescendantResidences(state.selectedBranch);
             const selectedPlaceObj = state.israelSelectedPlace !== 'all'
                 ? places.find(p => p.key === state.israelSelectedPlace)
                 : null;
@@ -7328,9 +7153,9 @@
 
             return `
                 <div class="max-w-6xl mx-auto space-y-5">
-                    <!-- Top Header & Mode Switcher -->
+                    <!-- Top Header -->
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
-                        <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <h2 class="text-lg sm:text-xl xl:text-2xl font-extrabold text-slate-900 leading-tight flex items-center gap-2">
                                     <svg class="w-6 h-4 sm:w-7 sm:h-5 rounded-[3px] border border-slate-300 shadow-2xs shrink-0" viewBox="0 0 220 160" aria-label="דגל ישראל" role="img">
@@ -7343,40 +7168,8 @@
                                     <span>מקומות המגורים הנוכחיים של הצאצאים בארץ ישראל</span>
                                 </h2>
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                                    ${places.length} יישובים • ${totalFamiliesInIsrael} בתי אב
+                                    ${places.length} יישובים (לפי סדר אלפביתי) • ${totalFamiliesInIsrael} בתי אב
                                 </p>
-                            </div>
-
-                            <!-- Map View Switcher: Migration Routes vs Israel Map -->
-                            <div class="inline-flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label="סוג מפה">
-                                <button type="button" data-map-mode="routes" class="map-mode-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition cursor-pointer bg-[#EEF3F9] hover:bg-[#E2EAF4] text-[#1E3A5F] border border-[#8BA3C1] font-bold">
-                                    מסלולי נדודים
-                                </button>
-                                <button type="button" data-map-mode="israel" class="map-mode-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition cursor-pointer bg-[#1E3A5F] text-white font-extrabold border-2 border-[#D4A446] shadow-sm">
-                                    התיישבות בארץ ישראל
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
-                            <div class="relative flex items-center w-full sm:w-auto sm:min-w-[290px] sm:max-w-[390px]">
-                                <select id="mapBranchQuickSelect" aria-label="סינון לפי ענף במפת ארץ ישראל" class="appearance-none ${
-                                    state.mapBranch !== 'all'
-                                        ? 'bg-[#FBF7EE] hover:bg-[#F5EEDB] text-[#1E3A5F] border-2 border-[#B8862D] ring-1 ring-[#D4A446]/60'
-                                        : 'bg-[#EEF3F9] hover:bg-[#E2EAF4] text-[#1E3A5F] border-2 border-[#8BA3C1]'
-                                } focus:bg-white text-sm sm:text-base font-extrabold rounded-xl pr-3.5 pl-9 py-2 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]/40 cursor-pointer transition w-full truncate">
-                                    <option value="all" ${state.mapBranch === 'all' ? 'selected' : ''}>כל צאצאי העץ בארץ ישראל</option>
-                                    <option value="toni_klotz" ${state.mapBranch === 'toni_klotz' ? 'selected' : ''}>א. ענף טוני וזלמן קלוץ</option>
-                                    <option value="avraham_fuhrer" ${state.mapBranch === 'avraham_fuhrer' ? 'selected' : ''}>ב. ענף לייביש וגוסטי פירר</option>
-                                    <option value="menachem_fuhrer" ${state.mapBranch === 'menachem_fuhrer' ? 'selected' : ''}>ג. ענף מנחם ושרה פירר</option>
-                                    <option value="liza_pitovsky" ${state.mapBranch === 'liza_pitovsky' ? 'selected' : ''}>ד. ענף ליזה ומשה פיטובסקי</option>
-                                    <option value="rachel_goldberg" ${state.mapBranch === 'rachel_goldberg' ? 'selected' : ''}>ה. ענף רחל ואריה לאופר</option>
-                                    <option value="shmuel_fuhrer" ${state.mapBranch === 'shmuel_fuhrer' ? 'selected' : ''}>ו. ענף מוללו וגבי פירר</option>
-                                    <option value="yeshayahu_fuhrer" ${state.mapBranch === 'yeshayahu_fuhrer' ? 'selected' : ''}>ז. ענף איזי וחנה פירר</option>
-                                </select>
-                                <svg class="w-4 h-4 ${state.mapBranch !== 'all' ? 'text-[#8C6018]' : 'text-[#1E3A5F]'} pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polyline points="6 9 12 15 18 9"></polyline>
-                                </svg>
                             </div>
 
                             <div class="flex items-center gap-1.5 mr-auto">
@@ -7399,7 +7192,7 @@
                             ${selectedPlaceObj ? `
                                 <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 shrink-0">
                                     <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
-                                        📍 ${selectedPlaceObj.name}${['ירושלים', 'רחובות', 'נתניה', 'מרכז שפירא', 'מודיעין', 'מבשרת ציון', 'לוד', 'חריש', 'אשדוד', 'מעלה אדומים', 'רמת בית שמש', 'כפר פינס', 'פתח תקווה'].includes(selectedPlaceObj.key) ? '' : ` (${selectedPlaceObj.region})`}
+                                        📍 ${selectedPlaceObj.name}${['ירושלים', 'רחובות', 'נתניה', 'מרכז שפירא', 'מודיעין', 'מבשרת ציון', 'לוד', 'חריש', 'אשדוד', 'מעלה אדומים', 'רמת בית שמש', 'כפר פינס', 'פתח תקווה', 'נוף איילון'].includes(selectedPlaceObj.key) ? '' : ` (${selectedPlaceObj.region})`}
                                     </h3>
                                 </div>
                             ` : ''}
@@ -7418,7 +7211,7 @@
                                         <div class="flex items-center justify-between gap-2 mb-2">
                                             <button type="button" data-israel-place="${place.key}" class="israel-place-pin text-right font-extrabold text-sm sm:text-base text-[#132133] hover:text-[#1E3A5F] cursor-pointer flex items-center gap-1.5">
                                                 <span>📍 ${place.name}</span>
-                                                ${['ירושלים', 'רחובות', 'נתניה', 'מרכז שפירא', 'מודיעין', 'מבשרת ציון', 'לוד', 'חריש', 'אשדוד', 'מעלה אדומים', 'רמת בית שמש', 'כפר פינס', 'פתח תקווה'].includes(place.key) ? '' : `<span class="text-xs font-normal text-slate-500">(${place.region})</span>`}
+                                                ${['ירושלים', 'רחובות', 'נתניה', 'מרכז שפירא', 'מודיעין', 'מבשרת ציון', 'לוד', 'חריש', 'אשדוד', 'מעלה אדומים', 'רמת בית שמש', 'כפר פינס', 'פתח תקווה', 'נוף איילון'].includes(place.key) ? '' : `<span class="text-xs font-normal text-slate-500">(${place.region})</span>`}
                                             </button>
                                         </div>
                                         <ul class="space-y-1 pr-2">
@@ -7640,7 +7433,8 @@
             const container = document.getElementById('israelLeafletMap');
             if (!container || typeof L === 'undefined') return;
 
-            const places = collectIsraelDescendantResidences(state.mapBranch);
+            const branchId = state.view === 'tree' && state.showIsraelMap ? state.selectedBranch : state.mapBranch;
+            const places = collectIsraelDescendantResidences(branchId);
             const branchColors = {
                 toni_klotz: '#0284c7',
                 avraham_fuhrer: '#059669',
@@ -7754,7 +7548,7 @@
 
             return `
                 <div class="max-w-6xl mx-auto space-y-5">
-                    <!-- Top Header & Mode Switcher -->
+                    <!-- Top Header -->
                     <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
@@ -7764,16 +7558,6 @@
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">
                                     ${journey.subtitle}
                                 </p>
-                            </div>
-
-                            <!-- Map View Switcher -->
-                            <div class="inline-flex flex-wrap items-center gap-2 shrink-0" role="group" aria-label="סוג מפה">
-                                <button type="button" data-map-mode="routes" class="map-mode-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition cursor-pointer bg-[#1E3A5F] text-white font-extrabold border-2 border-[#D4A446] shadow-sm">
-                                    מסלולי נדודים
-                                </button>
-                                <button type="button" data-map-mode="israel" class="map-mode-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition cursor-pointer bg-[#EEF3F9] hover:bg-[#E2EAF4] text-[#1E3A5F] border border-[#8BA3C1] font-bold">
-                                    התיישבות בארץ ישראל
-                                </button>
                             </div>
                         </div>
 
@@ -7844,24 +7628,9 @@
                                     ${activeStop.region ? `<p class="text-xs text-slate-500 mt-0.5">${activeStop.region}</p>` : ''}
                                 </div>
 
-                                ${activeStop.role ? `
-                                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-[#1E3A5F]">
-                                        ${activeStop.role}
-                                    </div>
-                                ` : ''}
-
                                 <div class="text-sm text-slate-700 leading-relaxed">
                                     ${activeStop.desc}
                                 </div>
-
-                                ${activeStop.highlights && activeStop.highlights.length > 0 ? `
-                                    <div class="pt-2 border-t border-slate-100 space-y-1.5">
-                                        <p class="text-xs font-extrabold text-slate-800">נקודות ציון:</p>
-                                        <ul class="space-y-1 pr-4 list-disc text-xs sm:text-sm text-slate-700">
-                                            ${activeStop.highlights.map(h => `<li>${h}</li>`).join('')}
-                                        </ul>
-                                    </div>
-                                ` : ''}
 
                                 ${mapLinksHtml ? `
                                     <div class="pt-2 flex flex-wrap gap-2">
@@ -8125,6 +7894,36 @@
                                     `).join('')}
                                 </tbody>
                             </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderArchiveView() {
+            return `
+                <div class="max-w-5xl mx-auto space-y-6">
+                    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-amber-100/80 text-amber-900 border border-amber-300/80 shrink-0" aria-hidden="true">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="5" rx="1"></rect>
+                                    <path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"></path>
+                                    <path d="M10 13h4"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                                    ארכיון משפחתי
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-500">
+                                    תמונות, תעודות, מכתבים ומסמכים היסטוריים של משפחת פירר
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-slate-600 text-sm sm:text-base">
+                            אזור הארכיון מוכן להוספת תמונות, תעודות, מכתבים ומסמכים היסטוריים.
                         </div>
                     </div>
                 </div>
@@ -8479,10 +8278,12 @@
             } else if (state.view === 'tree') {
                 main.innerHTML = renderTreeView();
                 bindTreeEvents();
-                if (state.treeMode === 'flow' && !state.searchQuery.trim()) {
+                if (state.showIsraelMap) {
+                    initOrUpdateIsraelLeafletMap();
+                } else if (state.treeMode === 'flow' && !state.searchQuery.trim()) {
                     requestAnimationFrame(() => fitFlowchartToScreen());
                 }
-                if (state.searchQuery.trim()) {
+                if (state.searchQuery.trim() && !state.showIsraelMap) {
                     setTimeout(() => scrollToActiveSearchMatch(state.activeSearchMatchIdx), 40);
                 }
             } else if (state.view === 'map') {
@@ -8517,6 +8318,8 @@
                         triggerCleanPrint();
                     });
                 }
+            } else if (state.view === 'archive') {
+                main.innerHTML = renderArchiveView();
             }
 
             if (preserveScroll && prevScrollY > 0) {
@@ -8583,8 +8386,9 @@
             document.querySelectorAll('.tree-mode-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const nextMode = btn.getAttribute('data-tree-mode');
-                    if (nextMode && (nextMode !== state.treeMode || state.showBranchStats)) {
+                    if (nextMode && (nextMode !== state.treeMode || state.showBranchStats || state.showIsraelMap)) {
                         state.showBranchStats = false;
+                        state.showIsraelMap = false;
                         state.treeMode = nextMode;
                         if (nextMode === 'flow' && state.selectedBranch !== 'all' && state.expandedNodes.size === 0) {
                             const b = BRANCH_DEFS.find(item => item.id === state.selectedBranch);
@@ -8640,8 +8444,22 @@
             if (toggleStatsBtn) {
                 toggleStatsBtn.addEventListener('click', () => {
                     state.showBranchStats = !state.showBranchStats;
+                    if (state.showBranchStats) state.showIsraelMap = false;
                     renderCurrentView();
                 });
+            }
+
+            const toggleIsraelMapBtn = document.getElementById('toggleIsraelMapBtn');
+            if (toggleIsraelMapBtn) {
+                toggleIsraelMapBtn.addEventListener('click', () => {
+                    state.showIsraelMap = !state.showIsraelMap;
+                    if (state.showIsraelMap) state.showBranchStats = false;
+                    renderCurrentView();
+                });
+            }
+
+            if (state.showIsraelMap) {
+                bindMapEvents();
             }
 
             document.querySelectorAll('[data-select-stats-branch]').forEach(btn => {
@@ -8709,10 +8527,12 @@
                 printTreeBtn.addEventListener('click', () => {
                     const prevExpanded = new Set(state.expandedNodes);
                     const prevMode = state.treeMode;
+                    state.isPreparingPrint = true;
                     state.treeMode = 'list';
                     Object.keys(PARSED_GEDCOM.indis).forEach(id => state.expandedNodes.add(id));
                     renderCurrentView();
                     triggerCleanPrint(() => {
+                        state.isPreparingPrint = false;
                         state.expandedNodes = prevExpanded;
                         state.treeMode = prevMode;
                         renderCurrentView();
@@ -8858,13 +8678,6 @@
                 });
             }
 
-            const applyIsraelTransform = () => {
-                const svgEl = document.getElementById('israelCleanSvg');
-                if (svgEl) {
-                    svgEl.style.transform = `translate(${state.israelPanX}px, ${state.israelPanY}px) scale(${state.israelZoom})`;
-                }
-            };
-
             const izIn = document.getElementById('israelZoomInBtn');
             if (izIn) {
                 izIn.addEventListener('click', () => {
@@ -8967,6 +8780,7 @@
                     state.selectedBranch = 'all';
                     state.treeMode = 'list';
                     state.showBranchStats = false;
+                    state.showIsraelMap = false;
                     state.mapBranch = 'all';
                     state.mapStepIndex = 0;
                     state.mapOverviewMode = false;
@@ -9002,6 +8816,7 @@
                     if (nextView === 'tree') {
                         state.treeMode = 'list';
                         state.showBranchStats = false;
+                        state.showIsraelMap = false;
                         state.expandedNodes = new Set();
                     }
                     if (nextView === 'map' && !wasInMapView) {
@@ -9046,6 +8861,7 @@
                     const trimmed = state.searchQuery.trim();
                     if (trimmed) {
                         state.showBranchStats = false;
+                        state.showIsraelMap = false;
                         const inTree = hasTreeSearchMatch(trimmed);
                         const inHistory = hasHistorySearchMatch(trimmed);
                         if (!inTree && inHistory) {
@@ -9180,5 +8996,4 @@
             renderCurrentView();
         });
     </script>
-
 </body></html>
