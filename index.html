@@ -637,7 +637,7 @@
     </div>
 
     <!-- Mobile Desktop-Tip Floating Banner (Mobile Only) -->
-    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232]" role="dialog" aria-label="טיפ">
+    <div id="mobileDesktopTip" class="no-print sm:hidden fixed bottom-4 left-3 right-3 z-40 rounded-2xl bg-[#F8F3E6] border-2 border-[#B8862D] shadow-2xl p-4 text-[#162232] hidden" role="dialog" aria-label="טיפ">
         <button id="closeMobileTipXBtn" type="button" title="סגור" aria-label="סגור" class="absolute top-2.5 left-2.5 w-7 h-7 rounded-full bg-[#E8DCC3] hover:bg-[#DECDA9] text-[#152842] text-xs font-extrabold flex items-center justify-center cursor-pointer transition border border-[#B8862D]/70">✕</button>
         <div class="flex items-start gap-2.5 pl-6">
             <span class="text-lg leading-none shrink-0 mt-0.5" aria-hidden="true">💡</span>
@@ -2932,10 +2932,10 @@
 2 SURN כפיר
 1 SEX M
 1 BIRT
-2 DATE 5 OCT 1945
+2 DATE 4 OCT 1945
 1 DEAT Y
 2 DATE 11 AUG 1970
-1 NOTE תאריכים ופרטים: בנימין־זאב: 5.10.1945 - 11.8.1970 (ט' אב תש"ל) • נפל ברמת מגשימים, רמת הגולן
+1 NOTE תאריכים ופרטים: בנימין־זאב: 4.10.1945 - 11.8.1970 (ט' אב תש"ל) • נפל ברמת מגשימים, רמת הגולן
 1 NOTE תואר: הי"ד
 1 FAMS @F69@
 0 @I344@ INDI
@@ -6192,23 +6192,41 @@
                     },
                     {
                         year: "1946",
-                        pillName: "רפיח ולטרון",
-                        name: "מחנות המעצר ברפיח ובלטרון",
+                        pillName: "רפיח",
+                        name: "מחנה המעצר ברפיח",
                         mapQuery: "Rafah",
-                        region: "רפיח ולטרון (המנדט הבריטי)",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Rafah",
+                        region: "רפיח (המנדט הבריטי)",
                         role: "מעצר בידי הבריטים (11.9.1946)",
-                        desc: "ב־11.9.1946 נעצר בעוצר בריטי בתל אביב ונכלא במחנה המעצר ברפיח (לצד יצחק רבין ושמואל טולדנו; טופל שם ע\"י ד\"ר חיים שיבא) ובהמשך בלטרון.",
+                        desc: "ב־11.9.1946 נעצר בעוצר בריטי בתל אביב ונכלא תחילה במחנה המעצר ברפיח (לצד יצחק רבין ושמואל טולדנו; טופל שם ע\"י ד\"ר חיים שיבא).",
                         highlights: [
-                            "מעצר בידי הבריטים (11.9.1946) וכליאה במחנות המעצר ברפיח ובלטרון"
+                            "מעצר בידי הבריטים (11.9.1946) וכליאה במחנה המעצר ברפיח"
                         ],
                         lat: 31.2969,
                         lng: 34.2436,
-                        zoom: 8
+                        zoom: 9
+                    },
+                    {
+                        year: "1946",
+                        pillName: "לטרון",
+                        name: "מחנה המעצר בלטרון",
+                        mapQuery: "Latrun, Israel",
+                        mapUrl: "https://www.google.com/maps/search/?api=1&query=Latrun,+Israel",
+                        region: "לטרון (המנדט הבריטי)",
+                        role: "העברה ללטרון לקראת השחרור (1946)",
+                        desc: "לאחר תקופת המעצר ברפיח הועבר שמואל ללטרון לעשרת הימים האחרונים לפני שחרורו.",
+                        highlights: [
+                            "העברה למחנה המעצר בלטרון לפני השחרור (1946)"
+                        ],
+                        lat: 31.8389,
+                        lng: 34.9781,
+                        zoom: 10
                     },
                     {
                         year: "1947–1949",
                         name: "תל אביב",
                         mapQuery: "Tel Aviv, Israel",
+                        mapUrl: "https://maps.app.goo.gl/ZYzNz8CmoQzNiPuE9",
                         region: "תל אביב, חזית הדרום והגליל",
                         role: "מגורים ברחוב ריינס ולחימה במלחמת העצמאות (1948–1949)",
                         desc: "ב־1947 התגורר ברחוב ריינס בתל אביב, ובמלחמת העצמאות לחם כתותחן אנטי־טנקי בחזית הדרום מול הצבא המצרי (קיבוץ ניר עם), היה עד להפגזת ה\"<a href=\"https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%98%D7%9C%D7%A0%D7%94\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"ערך בוויקיפדיה: אלטלנה\" class=\"text-emerald-700 hover:text-emerald-900 font-bold underline decoration-emerald-500/70 hover:decoration-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 px-0.5 py-0.5 rounded-md transition\">אלטלנה</a>\" בחוף תל אביב, ולחם בגליל העליון (מחניים) ובנגב מול רפיח עד שחרורו ב־1949 בדרגת סמל.",
@@ -6241,7 +6259,7 @@
                         mapQuery: "Ra'anana, Israel",
                         region: "השרון, ישראל",
                         role: "השיבה ארצה (ספטמבר 1969) והתיישבות ברעננה",
-                        desc: "בספטמבר 1969 חזרו שמואל וגבי לישראל יחד עם שתי בנותיהם מוניקה ודפנה, והתיישבו ברעננה. שמואל נפטר ב־2017 וגבי נפטרה ב־2025. שניהם טמונים בהר המנוחות בירושלים.",
+                        desc: "בספטמבר 1969 חזרו שמואל וגבי לישראל עם הבנות מוניקה ודפנה, והתיישבו ברעננה. שמואל נפטר ב־2017 וגבי נפטרה ב־2025. שניהם טמונים בהר המנוחות בירושלים.",
                         highlights: [
                             "ספטמבר 1969: שיבה לישראל עם גבי והבנות מוניקה ודפנה והתיישבות ברעננה",
                             "פטירת שמואל (11.7.2017) ופטירת גבי (29.5.2025)"
@@ -8576,8 +8594,7 @@
 
             const filteredItems = ARCHIVE_ITEMS.filter(item => {
                 const matchBranch = state.archiveBranch === 'all' || item.branch === state.archiveBranch;
-                const matchType = state.archiveType === 'all' || item.type === state.archiveType;
-                return matchBranch && matchType;
+                return matchBranch;
             });
 
             const getBranchLabel = (branchId) => (branchOptions.find(b => b.id === branchId) || { label: 'אזור כללי' }).label;
@@ -8613,18 +8630,6 @@
                                 <svg class="w-4 h-4 ${state.archiveBranch !== 'all' ? 'text-[#8C6018]' : 'text-[#1E3A5F]'} pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="6 9 12 15 18 9"></polyline>
                                 </svg>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="סינון לפי סוג פריט">
-                                ${typeTabs.map(t => `
-                                    <button type="button" data-archive-type="${t.id}" class="archive-type-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
-                                        state.archiveType === t.id
-                                            ? 'bg-[#1E3A5F] text-white border-[#1E3A5F] shadow-2xs'
-                                            : 'bg-slate-50 hover:bg-slate-100 text-[#1E3A5F] border-slate-300'
-                                    }">
-                                        ${t.label}
-                                    </button>
-                                `).join('')}
                             </div>
                         </div>
 
@@ -9126,15 +9131,6 @@
                         renderCurrentView();
                     });
                 }
-                document.querySelectorAll('.archive-type-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const nextType = btn.getAttribute('data-archive-type');
-                        if (nextType && nextType !== state.archiveType) {
-                            state.archiveType = nextType;
-                            renderCurrentView();
-                        }
-                    });
-                });
                 document.querySelectorAll('.archive-open-btn').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const itemId = btn.getAttribute('data-archive-open');
